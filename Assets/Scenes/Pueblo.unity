@@ -1181,6 +1181,9 @@ MonoBehaviour:
   - 'No des tantas vueltas, que me tapas el Sol. '
   - "(Qu\xE9 cantidad de energ\xEDa.) \xBFHm? Qu\xE9. "
   selectedText: 0
+  animarEscala: 1
+  amplitudEscala: 0.07
+  velocidadEscala: 2
 --- !u!1 &308540362
 GameObject:
   m_ObjectHideFlags: 0
@@ -1742,6 +1745,9 @@ MonoBehaviour:
   - "Deber\xEDa buscar un huequito para ir al bar\u2026 Ah, \xA1Mem\xF2ria! \xBFC\xF3mo
     estamos hoy?  "
   selectedText: 0
+  animarEscala: 1
+  amplitudEscala: 0.07
+  velocidadEscala: 2
 --- !u!1 &473012707
 GameObject:
   m_ObjectHideFlags: 0
@@ -3690,6 +3696,9 @@ MonoBehaviour:
   - 'Aliquam erat volutpat. Mauris lacinia eget turpis non placerat. Vestibulum imperdiet
     ex hendrerit sapien sollicitudin lobortis. '
   selectedText: 0
+  animarEscala: 1
+  amplitudEscala: 0.07
+  velocidadEscala: 2
 --- !u!1 &875688168
 GameObject:
   m_ObjectHideFlags: 0
@@ -4056,6 +4065,9 @@ MonoBehaviour:
   - 'Hola. Habla. '
   - (No me pagan lo suficiente)
   selectedText: 0
+  animarEscala: 1
+  amplitudEscala: 0.07
+  velocidadEscala: 2
 --- !u!1001 &1021158639
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7542,6 +7554,9 @@ MonoBehaviour:
     ojo!, tambi\xE9n es m\xE1s dif\xEDcil enterarse de ellas. No  sabr\xEDa decirte
     si a m\xED personalmente me compensa, la verdad "
   selectedText: 0
+  animarEscala: 1
+  amplitudEscala: 0.07
+  velocidadEscala: 2
 --- !u!61 &1880539227
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8722,6 +8737,9 @@ MonoBehaviour:
   - "\xBF? "
   - "Me llaman\u2026 El Cepa. "
   selectedText: 0
+  animarEscala: 1
+  amplitudEscala: 0.07
+  velocidadEscala: 2
 --- !u!1001 &2115852399
 PrefabInstance:
   m_ObjectHideFlags: 0
