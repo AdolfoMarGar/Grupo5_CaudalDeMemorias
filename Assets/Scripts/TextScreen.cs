@@ -11,8 +11,9 @@ public class CloseUpPair
 {
     public string groupName;
     public Image partUp;
-    public Image partDown; // Déjalo en None si este close-up es de 1 sola parte
-    public TextMeshProUGUI closeUpText; // Déjalo en None si este close-up no lleva texto
+    public Image partDown; // Nullable
+    public Image wink; // Nullable
+    public TextMeshProUGUI closeUpText; // Nullable
 }
 
 public class TextScreen : MonoBehaviour
@@ -24,6 +25,7 @@ public class TextScreen : MonoBehaviour
     public event Action OnDialogosTerminados;
 
     private Coroutine rutinaActual;
+    private Coroutine rutinaParpadeo;
     private bool estaMostrando = false;
 
     void Start()
@@ -62,10 +64,36 @@ public class TextScreen : MonoBehaviour
         if (pair.partUp != null) pair.partUp.enabled = true;
         if (pair.partDown != null) pair.partDown.enabled = true;
         if (pair.closeUpText != null) pair.closeUpText.enabled = true;
+
+        if (pair.wink != null)
+        {
+            rutinaParpadeo = StartCoroutine(RutinaParpadeo(pair));
+        }
+    }
+
+    private IEnumerator RutinaParpadeo(CloseUpPair pair)
+    {
+        while (true)
+        {
+            float esperaAleatoria = UnityEngine.Random.Range(1.5f, 3f);
+            yield return new WaitForSeconds(esperaAleatoria);
+
+            pair.wink.enabled = true;
+
+            yield return new WaitForSeconds(0.75f);
+
+            pair.wink.enabled = false;
+        }
     }
 
     public void HideAllCloseUps()
     {
+        if (rutinaParpadeo != null)
+        {
+            StopCoroutine(rutinaParpadeo);
+            rutinaParpadeo = null;
+        }
+
         if (closeUps == null) return;
 
         foreach (CloseUpPair pair in closeUps)
@@ -73,6 +101,7 @@ public class TextScreen : MonoBehaviour
             if (pair == null) continue;
             if (pair.partUp != null) pair.partUp.enabled = false;
             if (pair.partDown != null) pair.partDown.enabled = false;
+            if (pair.wink != null) pair.wink.enabled = false;
             if (pair.closeUpText != null) pair.closeUpText.enabled = false;
         }
     }
@@ -123,6 +152,8 @@ public class TextScreen : MonoBehaviour
         {
             imageText.enabled = false;
         }
+
+        HideAllCloseUps();
 
         estaMostrando = false;
 
