@@ -78,11 +78,15 @@ public class TextScreen : MonoBehaviour
             float esperaAleatoria = UnityEngine.Random.Range(1.5f, 3f);
             yield return new WaitForSeconds(esperaAleatoria);
 
+            // Se oculta partUp únicamente mientras wink está activo
+            if (pair.partUp != null) pair.partUp.enabled = false;
             pair.wink.enabled = true;
 
             yield return new WaitForSeconds(0.75f);
 
+            // Vuelve a mostrarse partUp al terminar el wink
             pair.wink.enabled = false;
+            if (pair.partUp != null) pair.partUp.enabled = true;
         }
     }
 

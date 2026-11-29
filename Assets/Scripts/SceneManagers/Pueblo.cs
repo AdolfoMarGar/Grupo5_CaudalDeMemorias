@@ -117,6 +117,7 @@ public class Pueblo : GameplayManager
     private IEnumerator TextoInteractable(Interactable interact, Canvas canva, TextScreen textScreen, int closeUpId, int endTextId)
     {
         playerMovementScript.canMove = false;
+        interactuable = false;
         playerInteractableScript.puedeInteractuar = false;
         Debug.Log("textoSeleccionado: " + interact.GetSelectedText());
         bool dialogosTerminados = false;
