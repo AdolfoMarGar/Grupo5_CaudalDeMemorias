@@ -1,0 +1,481 @@
+fileFormatVersion: 2
+guid: 80111dcd91c7bc44b813975a2645ee5c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3821920891519584163
+    second: bc iglesia_superior_0
+  - first:
+      213: 7761650061628457187
+    second: bc iglesia_superior_1
+  - first:
+      213: 1334462470119679883
+    second: bc iglesia_superior_2
+  - first:
+      213: 4954557011039886051
+    second: bc iglesia_superior_3
+  - first:
+      213: -2517782036672983547
+    second: bc iglesia_superior_4
+  - first:
+      213: 5561673724650282332
+    second: bc iglesia_superior_5
+  - first:
+      213: -4274554117644869802
+    second: bc iglesia_superior_6
+  - first:
+      213: -4127687168687265924
+    second: bc iglesia_superior_7
+  - first:
+      213: 4720675801692192020
+    second: bc iglesia_superior_8
+  - first:
+      213: -2770280707882275013
+    second: bc iglesia_superior_9
+  - first:
+      213: -181749119191025518
+    second: bc iglesia_superior_10
+  - first:
+      213: 7961612808078121946
+    second: bc iglesia_superior_11
+  - first:
+      213: -8568595455235974930
+    second: bc iglesia_superior_12
+  - first:
+      213: 8592458469739604734
+    second: bc iglesia_superior_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bc iglesia_superior_0
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 299
+        width: 608
+        height: 2181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a74baa2dc03a0530800000000000000
+      internalID: 3821920891519584163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bc iglesia_superior_1
+      rect:
+        serializedVersion: 2
+        x: 3451
+        y: 2471
+        width: 40
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e0c04aab9be6bb60800000000000000
+      internalID: 7761650061628457187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bc iglesia_superior_2
+      rect:
+        serializedVersion: 2
+        x: 1908
+        y: 2354
+        width: 26
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b87e299db86f48210800000000000000
+      internalID: 1334462470119679883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bc iglesia_superior_3
+      rect:
+        serializedVersion: 2
+        x: 2447
+        y: 2117
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ea1476e95f12c440800000000000000
+      internalID: 4954557011039886051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bc iglesia_superior_4
+      rect:
+        serializedVersion: 2
+        x: 2455
+        y: 2116
+        width: 89
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50e4f32d39a0f0dd0800000000000000
+      internalID: -2517782036672983547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bc iglesia_superior_5
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 1896
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5d576a19c80f2d40800000000000000
+      internalID: 5561673724650282332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bc iglesia_superior_6
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 1873
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65f18947dabbda4c0800000000000000
+      internalID: -4274554117644869802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bc iglesia_superior_7
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 1836
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c772576b36287b6c0800000000000000
+      internalID: -4127687168687265924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bc iglesia_superior_8
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 1764
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41d35a361a5338140800000000000000
+      internalID: 4720675801692192020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bc iglesia_superior_9
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 1733
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3f2f8eaf5cfd89d0800000000000000
+      internalID: -2770280707882275013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bc iglesia_superior_10
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 1173
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 298f068932c4a7df0800000000000000
+      internalID: -181749119191025518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bc iglesia_superior_11
+      rect:
+        serializedVersion: 2
+        x: 2290
+        y: 407
+        width: 893
+        height: 365
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adb52b0aaa45d7e60800000000000000
+      internalID: 7961612808078121946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bc iglesia_superior_12
+      rect:
+        serializedVersion: 2
+        x: 3482
+        y: 244
+        width: 26
+        height: 254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee812a2f4db361980800000000000000
+      internalID: -8568595455235974930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bc iglesia_superior_13
+      rect:
+        serializedVersion: 2
+        x: 3465
+        y: 0
+        width: 43
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efa2024147b8e3770800000000000000
+      internalID: 8592458469739604734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bc iglesia_superior_0: 3821920891519584163
+      bc iglesia_superior_1: 7761650061628457187
+      bc iglesia_superior_10: -181749119191025518
+      bc iglesia_superior_11: 7961612808078121946
+      bc iglesia_superior_12: -8568595455235974930
+      bc iglesia_superior_13: 8592458469739604734
+      bc iglesia_superior_2: 1334462470119679883
+      bc iglesia_superior_3: 4954557011039886051
+      bc iglesia_superior_4: -2517782036672983547
+      bc iglesia_superior_5: 5561673724650282332
+      bc iglesia_superior_6: -4274554117644869802
+      bc iglesia_superior_7: -4127687168687265924
+      bc iglesia_superior_8: 4720675801692192020
+      bc iglesia_superior_9: -2770280707882275013
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
