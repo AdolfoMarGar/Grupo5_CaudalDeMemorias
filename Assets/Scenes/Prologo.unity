@@ -1081,6 +1081,9 @@ MonoBehaviour:
   - 'Ve. '
   - "Ve, y conf\xEDa en tu coraz\xF3n. "
   selectedText: 0
+  animarEscala: 1
+  amplitudEscala: 0.07
+  velocidadEscala: 2
 --- !u!1 &922421261
 GameObject:
   m_ObjectHideFlags: 0
@@ -1165,8 +1168,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 12
-  m_fontSizeBase: 12
+  m_fontSize: 8
+  m_fontSizeBase: 8
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2054,6 +2057,7 @@ MonoBehaviour:
   - groupName: mc
     partUp: {fileID: 446102592}
     partDown: {fileID: 1525111515}
+    wink: {fileID: 0}
     closeUpText: {fileID: 0}
 --- !u!1 &1525111513
 GameObject:
@@ -2505,6 +2509,9 @@ MonoBehaviour:
   - "\xBF...Iaio?"
   - '"..."'
   selectedText: 0
+  animarEscala: 1
+  amplitudEscala: 0.07
+  velocidadEscala: 2
 --- !u!114 &1689782280
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2662,10 +2669,12 @@ MonoBehaviour:
   - groupName: Ab
     partUp: {fileID: 1109168559}
     partDown: {fileID: 1059855648}
+    wink: {fileID: 0}
     closeUpText: {fileID: 516544702}
   - groupName: "\xBF?"
     partUp: {fileID: 2145125487}
     partDown: {fileID: 0}
+    wink: {fileID: 0}
     closeUpText: {fileID: 996572121}
 --- !u!1 &1968226187
 GameObject:
@@ -2946,8 +2955,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 12
-  m_fontSizeBase: 12
+  m_fontSize: 8
+  m_fontSizeBase: 8
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2985,7 +2994,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 12.959991, y: 8.099976, z: -66.6355, w: -9.214691}
+  m_margin: {x: 6.9930725, y: 8.099976, z: -66.6355, w: -9.214691}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
