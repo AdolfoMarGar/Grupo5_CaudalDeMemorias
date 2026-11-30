@@ -70,6 +70,15 @@ public class GameplayManager : MonoBehaviour
         {
             Debug.LogError("¡No se encontró PlayerInteractable en la escena!");
         }
+        //ponemos min y max scale del escenario actual al player depth scaling
+        if (playerMovementScript != null && scenarios.Count > 0)//el id 0 es el del puente
+        {
+            playerMovementScript.SetScaleValue(scenarios[0].maxScale, scenarios[0].minScale);
+        }
+        else
+        {
+            Debug.LogError("No se pudo establecer el valor de escala en PlayerDepthScaling. Asegúrate de que PlayerMovement y Scenarios estén correctamente asignados.");
+        }
 
 
         RegistrarInteractables();
@@ -139,6 +148,7 @@ public class GameplayManager : MonoBehaviour
         this.gameObject.transform.position = nuevaPosicion;
 
         playerMovementScript.SetLimitsPosition(topPositions[idCamaraTo - 1], bottomPositions[idCamaraTo - 1]);
+        playerMovementScript.SetScaleValue(scenarios[idCamaraTo - 1].maxScale, scenarios[idCamaraTo - 1].minScale);
 
         camaraDestino.transform.position = new Vector3(
             nuevaPosicion.x,

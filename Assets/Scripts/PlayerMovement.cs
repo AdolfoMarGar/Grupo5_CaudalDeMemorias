@@ -110,6 +110,15 @@ public class PlayerMovement : MonoBehaviour
             depthScaling.SetLimitsPosition(top, bottom);
         }
     }
+    public void SetScaleValue(float maxScale, float minScale)
+    {
+        if (depthScaling == null) depthScaling = GetComponent<PlayerDepthScaling>();
+        if (depthScaling != null)
+        {
+            depthScaling.MaxScale = maxScale;
+            depthScaling.MinScale = minScale;
+        }
+    }
 
     public void SetLimits(float topY, float bottomY)
     {

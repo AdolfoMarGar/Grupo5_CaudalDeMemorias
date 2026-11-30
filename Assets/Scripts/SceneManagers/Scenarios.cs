@@ -8,6 +8,8 @@ public class Scenarios : MonoBehaviour
     [SerializeField] private List<Npcs> npcs = new List<Npcs>();
     [SerializeField] private List<SceneObject> sceneObjects = new List<SceneObject>();
     [SerializeField] private List<Exits> exits = new List<Exits>();
+    public float maxScale = 1f;
+    public float minScale = 1f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
