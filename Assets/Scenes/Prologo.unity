@@ -2053,12 +2053,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TextScreen
   textoUI: {fileID: 2010035183}
   imageText: {fileID: 1166919329}
-  closeUps:
-  - groupName: mc
-    partUp: {fileID: 446102592}
-    partDown: {fileID: 1525111515}
-    wink: {fileID: 0}
-    closeUpText: {fileID: 0}
+  closeUps: []
 --- !u!1 &1525111513
 GameObject:
   m_ObjectHideFlags: 0
@@ -2665,17 +2660,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TextScreen
   textoUI: {fileID: 922421263}
   imageText: {fileID: 1972569312}
-  closeUps:
-  - groupName: Ab
-    partUp: {fileID: 1109168559}
-    partDown: {fileID: 1059855648}
-    wink: {fileID: 0}
-    closeUpText: {fileID: 516544702}
-  - groupName: "\xBF?"
-    partUp: {fileID: 2145125487}
-    partDown: {fileID: 0}
-    wink: {fileID: 0}
-    closeUpText: {fileID: 996572121}
+  closeUps: []
 --- !u!1 &1968226187
 GameObject:
   m_ObjectHideFlags: 0
