@@ -696,7 +696,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 430, y: -64}
+  m_AnchoredPosition: {x: 429.3, y: -64}
   m_SizeDelta: {x: 132, y: 115.75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1008343244527144335
@@ -2202,31 +2202,43 @@ MonoBehaviour:
     partDown: {fileID: 1075486577888365343}
     wink: {fileID: 6610603058186913194}
     closeUpText: {fileID: 4415642883905040906}
+    espera: 3000
+    parpadeo: 250
   - groupName: Cepa
     partUp: {fileID: 8764307308859211882}
     partDown: {fileID: 5053246401552376218}
     wink: {fileID: 1504632716501631832}
     closeUpText: {fileID: 4443454803901496305}
+    espera: 500
+    parpadeo: 2000
   - groupName: J
     partUp: {fileID: 1153578829972471695}
     partDown: {fileID: 3230106714763894893}
     wink: {fileID: 689254153248440287}
     closeUpText: {fileID: 8306215653353911989}
+    espera: 1500
+    parpadeo: 100
   - groupName: Lara
     partUp: {fileID: 1389522072198106050}
     partDown: {fileID: 8952823040738918067}
     wink: {fileID: 7361417353297261767}
     closeUpText: {fileID: 2019164579050362187}
+    espera: 2000
+    parpadeo: 100
   - groupName: Maite
     partUp: {fileID: 5763880220113423317}
     partDown: {fileID: 1109540762609547754}
     wink: {fileID: 2330421843932574440}
     closeUpText: {fileID: 4235236703726970133}
+    espera: 2000
+    parpadeo: 100
   - groupName: Ellut
     partUp: {fileID: 4544458394441268584}
     partDown: {fileID: 0}
     wink: {fileID: 2042054839896016481}
     closeUpText: {fileID: 2004044571104024122}
+    espera: 2000
+    parpadeo: 150
 --- !u!1 &6800014630819799213
 GameObject:
   m_ObjectHideFlags: 0

@@ -14,10 +14,17 @@ public class CloseUpPair
     public Image partDown; // Nullable
     public Image wink; // Nullable
     public TextMeshProUGUI closeUpText; // Nullable
+
+    [Header("Parpadeo (en milisegundos)")]
+    public float espera;   // tiempo de espera antes de parpadear (ms)
+    public float parpadeo; // duración del parpadeo (ms)
 }
 
 public class TextScreen : MonoBehaviour
 {
+    private const float ESPERA_BASE_MS = 2000f;   
+    private const float PARPADEO_BASE_MS = 750f; 
+
     public TextMeshProUGUI textoUI;
     [SerializeField] private Image imageText;
     [SerializeField] private List<CloseUpPair> closeUps = new List<CloseUpPair>();
@@ -71,18 +78,38 @@ public class TextScreen : MonoBehaviour
         }
     }
 
+    private float MsToSeconds(float ms) => ms / 1000f;
+
     private IEnumerator RutinaParpadeo(CloseUpPair pair)
     {
+        string nombreGrupo = string.IsNullOrEmpty(pair.groupName) ? "Sin nombre" : pair.groupName;
+
+        if (pair.espera <= 0f)
+        {
+            Debug.LogError($"[{nombreGrupo}] Falta asignar 'espera' (ms) o es <= 0. Usando valor base: {ESPERA_BASE_MS} ms.", this);
+            pair.espera = ESPERA_BASE_MS;
+        }
+
+        if (pair.parpadeo <= 0f)
+        {
+            Debug.LogError($"[{nombreGrupo}] Falta asignar 'parpadeo' (ms) o es <= 0. Usando valor base: {PARPADEO_BASE_MS} ms.", this);
+            pair.parpadeo = PARPADEO_BASE_MS;
+        }
+
         while (true)
         {
-            float esperaAleatoria = UnityEngine.Random.Range(1.5f, 3f);
+            // 1er valor: tiempo de espera (de ms a segundos)
+            float tiempoEspera = MsToSeconds(pair.espera);
+            float esperaAleatoria = UnityEngine.Random.Range(tiempoEspera-0.25f, tiempoEspera+0.5f);
             yield return new WaitForSeconds(esperaAleatoria);
 
             // Se oculta partUp únicamente mientras wink está activo
             if (pair.partUp != null) pair.partUp.enabled = false;
             pair.wink.enabled = true;
 
-            yield return new WaitForSeconds(0.75f);
+            // 2do valor: duración del parpadeo (de ms a segundos)
+            float duracionParpadeo = MsToSeconds(pair.parpadeo);
+            yield return new WaitForSeconds(duracionParpadeo);
 
             // Vuelve a mostrarse partUp al terminar el wink
             pair.wink.enabled = false;
