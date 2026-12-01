@@ -114,80 +114,52 @@ public class Pueblo : GameplayManager
 
 
     }
-    private IEnumerator TextoInteractable(Interactable interact, Canvas canva, TextScreen textScreen, int closeUpId, int endTextId)
+    private IEnumerator TextoInteractable(
+    Interactable interact,
+    Canvas canva,
+    TextScreen textScreen,
+    int closeUpId,
+    int endTextId,
+    bool mantenerAbierto = false)
     {
         playerMovementScript.canMove = false;
         interactuable = false;
         playerInteractableScript.puedeInteractuar = false;
         Debug.Log("textoSeleccionado: " + interact.GetSelectedText());
         bool dialogosTerminados = false;
-
-        // Nos suscribimos temporalmente al evento de que el texto terminó
         textScreen.OnDialogosTerminados += TerminoElTexto;
-        if(closeUpId >= 0)
+
+        if (closeUpId >= 0)
         {
             textScreen.ShowCloseUp(closeUpId);
         }
+        else
+        {
+            textScreen.HideAllCloseUps();
+        }
 
-        canva.gameObject.SetActive(true);
-        yield return null;
-
-        // Mostramos los diálogos
         textScreen.MostrarDialogos(interact.GetTexts(), interact.GetSelectedText(), endTextId);
 
-        // Pausamos la ejecución de este código hasta que el evento devuelva true
+        // 2. Esperamos a que el jugador termine de leer
         yield return new WaitUntil(() => dialogosTerminados);
 
-        // Desuscribimos el evento para evitar bugs
         textScreen.OnDialogosTerminados -= TerminoElTexto;
-
-        // --- A PARTIR DE AQUÍ SE EJECUTA CUANDO EL JUGADOR TERMINA DE LEER ---
-        Debug.Log("textoSeleccionado: " + interact.GetSelectedText());
-        //interact.SetSelectedText(endTextId + 1);
+        //interact.SetSelectedText(endTextId + 1); para cambiar textos ahora mismo no es necesario
         canva.gameObject.SetActive(false);
         textScreen.HideAllCloseUps();
         interactuable = true;
         playerMovementScript.canMove = true;
         playerInteractableScript.puedeInteractuar = true;
 
-
+        // 3. Si NO se mantiene abierto (ej. viene una cinemática o fundido), ocultamos todo
+        if (!mantenerAbierto)
+        {
+            textScreen.OcultarTodo(); // <-- Método nuevo en TextScreen (ver abajo)
+        }
 
         void TerminoElTexto()
         {
             dialogosTerminados = true;
         }
-
-    }
-    private IEnumerator TextoNpc(Npcs npc)
-    {
-        playerMovementScript.canMove = false;
-        playerInteractableScript.puedeInteractuar = false;
-        Debug.Log("textoSeleccionado: " + npc.GetSelectedText());
-        bool dialogosTerminados = false;
-
-        // Nos suscribimos temporalmente al evento de que el texto terminó
-        textScreen.OnDialogosTerminados += TerminoElTexto;
-        canvas.gameObject.SetActive(true);
-
-        // Mostramos los diálogos
-        textScreen.MostrarDialogos(npc.GetTexts(), 0, npc.GetTexts().Count - 1);
-
-        // Pausamos la ejecución de este código hasta que el evento devuelva true
-        yield return new WaitUntil(() => dialogosTerminados);
-
-        // Desuscribimos el evento para evitar bugs
-        textScreen.OnDialogosTerminados -= TerminoElTexto;
-        canvas.gameObject.SetActive(false);
-
-        // --- A PARTIR DE AQUÍ SE EJECUTA CUANDO EL JUGADOR TERMINA DE LEER ---
-        Debug.Log("textoSeleccionado: " + npc.GetSelectedText());
-        interactuable = true;
-        playerMovementScript.canMove = true;
-        playerInteractableScript.puedeInteractuar = true;
-        void TerminoElTexto()
-        {
-            dialogosTerminados = true;
-        }
-
     }
 }

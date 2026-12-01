@@ -5,16 +5,12 @@ using UnityEngine;
 public class Prologo : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    [Tooltip("CanvasMc")]
-    [Header("=== Pantalla MC ===")]
-    [SerializeField] private Canvas canvaMc;
-    [SerializeField] private TextScreen textScreenMc;
+    [Tooltip("CanvasBase texto")]
+    [SerializeField] private Canvas canvaText;
+    [SerializeField] private TextScreen textScreen;
 
 
-    [Tooltip("CanvasAb")]
-    [Header("=== Pantalla AB ===")]
-    [SerializeField] private Canvas canvaAb;
-    [SerializeField] private TextScreen textScreenAb;
+
 
     [Header("=== Otros ===")]
 
@@ -39,9 +35,8 @@ public class Prologo : MonoBehaviour
 
     void Start()
     {
-        canvaMc.gameObject.SetActive(false);
-        canvaAb.gameObject.SetActive(false);
-        canvaFondoNegro.gameObject.SetActive(false);
+        //canvaText.gameObject.SetActive(false);
+        //canvaFondoNegro.gameObject.SetActive(false);
         ab.gameObject.SetActive(false);
         arbol.gameObject.SetActive(false);
         StartCoroutine(SecuenciaPrologo());
@@ -58,11 +53,11 @@ public class Prologo : MonoBehaviour
 
         yield return new WaitForSeconds(1.5f);
 
-        yield return StartCoroutine(TextoInteractable(mc, canvaMc, textScreenMc, 0, 0));
+        yield return StartCoroutine(TextoInteractable(mc, canvaText, textScreen, 0, 0));
         yield return new WaitForSeconds(3f);//pausa drama
-        yield return StartCoroutine(TextoInteractable(mc, canvaMc, textScreenMc, 0, 4));
+        yield return StartCoroutine(TextoInteractable(mc, canvaText, textScreen, 0, 4));
         yield return StartCoroutine(IntroducirArbol());//aparece arbol en escena y paramos el scroll
-        yield return StartCoroutine(TextoInteractable(mc, canvaMc, textScreenMc, 0, 5));
+        yield return StartCoroutine(TextoInteractable(mc, canvaText, textScreen, 0, 5));
         yield return StartCoroutine(AndarMcAlArbol());//mc anda al arbol
         yield return new WaitForSeconds(1f);
         yield return StartCoroutine(FundidoNegroSprite(cuadradoNegro, 1f, 1.5f));//fundido a negro
@@ -73,31 +68,31 @@ public class Prologo : MonoBehaviour
 
         ab.gameObject.SetActive(true);//activamos abuelo en posicion
 
-        yield return StartCoroutine(TextoInteractable(ab, canvaAb, textScreenAb, 1, 0));//texto fundido negro
+        yield return StartCoroutine(TextoInteractable(ab, canvaText, textScreen, 2, 0));//texto fundido negro
         yield return StartCoroutine(FundidoNegroSprite(cuadradoNegro, 0f, 0.3f));//deshacemos fundido a negro
 
         yield return new WaitForSeconds(1f);//pausa drama
 
-        yield return StartCoroutine(TextoInteractable(mc, canvaMc, textScreenMc, 0, 9));//texto mc
+        yield return StartCoroutine(TextoInteractable(mc, canvaText, textScreen, 0, 9, true));//texto mc
         mc.gameObject.GetComponent<SpriteRenderer>().flipX = true;
 
-        yield return StartCoroutine(TextoInteractable(mc, canvaMc, textScreenMc, 0, 10));//texto mc
+        yield return StartCoroutine(TextoInteractable(mc, canvaText, textScreen, 0, 10, true));//texto mc
         StartCoroutine(CorrerMcAlAb());//corre al abuelo mientras texto mc
-        yield return StartCoroutine(TextoInteractable(mc, canvaMc, textScreenMc, 0, 11));
-        yield return StartCoroutine(TextoInteractable(ab, canvaAb, textScreenAb, 0, 1));//texto abuelo
+        yield return StartCoroutine(TextoInteractable(mc, canvaText, textScreen, 0, 11, true));
+        yield return StartCoroutine(TextoInteractable(ab, canvaText, textScreen, 1, 1, true));//texto abuelo
         yield return StartCoroutine(SepararMcAlAb());//
-        yield return StartCoroutine(TextoInteractable(mc, canvaMc, textScreenMc, 0, 12));
-        yield return StartCoroutine(TextoInteractable(ab, canvaAb, textScreenAb, 0, 4));//texto abuelo
-        yield return StartCoroutine(TextoInteractable(mc, canvaMc, textScreenMc, 0, 13));
-        yield return StartCoroutine(TextoInteractable(ab, canvaAb, textScreenAb, 0, 6));//texto abuelo
-        yield return StartCoroutine(TextoInteractable(mc, canvaMc, textScreenMc, 0, 14));
-        yield return StartCoroutine(TextoInteractable(ab, canvaAb, textScreenAb, 0, 8));//texto abuelo
-        yield return StartCoroutine(TextoInteractable(mc, canvaMc, textScreenMc, 0, 15));
-        yield return StartCoroutine(TextoInteractable(ab, canvaAb, textScreenAb, 0, 9));//texto abuelo
-        yield return StartCoroutine(TextoInteractable(mc, canvaMc, textScreenMc, 0, 16));
-        yield return StartCoroutine(TextoInteractable(ab, canvaAb, textScreenAb, 0, 10));//texto abuelo
+        yield return StartCoroutine(TextoInteractable(mc, canvaText, textScreen, 0, 12, true));
+        yield return StartCoroutine(TextoInteractable(ab, canvaText, textScreen, 1, 4, true));//texto abuelo
+        yield return StartCoroutine(TextoInteractable(mc, canvaText, textScreen, 0, 13, true));
+        yield return StartCoroutine(TextoInteractable(ab, canvaText, textScreen, 1, 6, true));//texto abuelo
+        yield return StartCoroutine(TextoInteractable(mc, canvaText, textScreen, 0, 14, true));
+        yield return StartCoroutine(TextoInteractable(ab, canvaText, textScreen, 1, 8, true));//texto abuelo
+        yield return StartCoroutine(TextoInteractable(mc, canvaText, textScreen, 0, 15, true));
+        yield return StartCoroutine(TextoInteractable(ab, canvaText, textScreen, 1, 9, true ));//texto abuelo
+        yield return StartCoroutine(TextoInteractable(mc, canvaText, textScreen, 0, 16, true));
+        yield return StartCoroutine(TextoInteractable(ab, canvaText, textScreen, 1, 10, true));//texto abuelo
         //mc tiembla
-        yield return StartCoroutine(TextoInteractable(mc, canvaMc, textScreenMc, 0, 20));
+        yield return StartCoroutine(TextoInteractable(mc, canvaText, textScreen, 0, 20));
         //fundido a negro
         yield return StartCoroutine(FundidoNegroSprite(cuadradoNegro, 1f, 1.5f));//fundido a negro
         yield return StartCoroutine(TextoInteractable(mc, canvaFondoNegro, textScreenFondoNegro, -1, 25));
@@ -132,13 +127,13 @@ public class Prologo : MonoBehaviour
 
 
         //Luz tenue del arbol
-        yield return StartCoroutine(TextoInteractable(mc, canvaMc, textScreenMc, 0, 39));
-        yield return StartCoroutine(TextoInteractable(ab, canvaAb, textScreenAb, 0, 11));//texto abuelo
-        yield return StartCoroutine(TextoInteractable(mc, canvaMc, textScreenMc, 0, 40));
-        yield return StartCoroutine(TextoInteractable(ab, canvaAb, textScreenAb, 0, 12));//texto abuelo
-        yield return StartCoroutine(TextoInteractable(mc, canvaMc, textScreenMc, 0, 41));
-        yield return StartCoroutine(TextoInteractable(ab, canvaAb, textScreenAb, 0, 14));//texto abuelo
-        yield return StartCoroutine(TextoInteractable(mc, canvaMc, textScreenMc, 0, 42));
+        yield return StartCoroutine(TextoInteractable(mc, canvaText, textScreen, 0, 39));
+        yield return StartCoroutine(TextoInteractable(ab, canvaText, textScreen, 1, 11));//texto abuelo
+        yield return StartCoroutine(TextoInteractable(mc, canvaText, textScreen, 0, 40));
+        yield return StartCoroutine(TextoInteractable(ab, canvaText, textScreen, 1, 12));//texto abuelo
+        yield return StartCoroutine(TextoInteractable(mc, canvaText, textScreen, 0, 41));
+        yield return StartCoroutine(TextoInteractable(ab, canvaText, textScreen, 1, 14));//texto abuelo
+        yield return StartCoroutine(TextoInteractable(mc, canvaText, textScreen, 0, 42));
         // mc se acerca al arbol
         mc.gameObject.GetComponent<SpriteRenderer>().flipX = false;
         yield return CorrerMcAlArbol();
@@ -198,7 +193,7 @@ public class Prologo : MonoBehaviour
     {
         float velocidad = 4f;
         Vector3 destino = new Vector3(
-            ab.transform.position.x+0.3f,
+            ab.transform.position.x + 0.3f,
             mc.transform.position.y,
             mc.transform.position.z
         );
@@ -282,54 +277,45 @@ public class Prologo : MonoBehaviour
         mc.transform.position = destino;
 
     }
-    private IEnumerator TextoInteractable(Interactable interact, Canvas canva, TextScreen textScreen, int closeUpId, int endTextId)
+    private IEnumerator TextoInteractable(
+    Interactable interact,
+    Canvas canva,
+    TextScreen textScreen,
+    int closeUpId,
+    int endTextId,
+    bool mantenerAbierto = false)
     {
-        Debug.Log("textoSeleccionado: " + interact.GetSelectedText());
-        Debug.Log("canva: " + canva.name);
-        Debug.Log("textScreen: " + textScreen.name);
-        Debug.Log("closeUpId: " + closeUpId);
-        Debug.Log("endTextId: " + endTextId);
-
-
-
         bool dialogosTerminados = false;
-
-        // Nos suscribimos temporalmente al evento de que el texto terminó
         textScreen.OnDialogosTerminados += TerminoElTexto;
 
-
-        canva.gameObject.SetActive(true);
-        yield return null;
+        // 1. Se preparan CloseUp y Diálogo en el MISMO frame (sin yield return null entre medias)
         if (closeUpId >= 0)
         {
-            Debug.Log("Mostrando closeup con id: " + closeUpId);
             textScreen.ShowCloseUp(closeUpId);
         }
-        yield return null;
+        else
+        {
+            textScreen.HideAllCloseUps();
+        }
 
-        // Mostramos los diálogos
         textScreen.MostrarDialogos(interact.GetTexts(), interact.GetSelectedText(), endTextId);
 
-        // Pausamos la ejecución de este código hasta que el evento devuelva true
+        // 2. Esperamos a que el jugador termine de leer
         yield return new WaitUntil(() => dialogosTerminados);
 
-        // Desuscribimos el evento para evitar bugs
         textScreen.OnDialogosTerminados -= TerminoElTexto;
-
-        // --- A PARTIR DE AQUÍ SE EJECUTA CUANDO EL JUGADOR TERMINA DE LEER ---
-        Debug.Log("textoSeleccionado: " + interact.GetSelectedText());
         interact.SetSelectedText(endTextId + 1);
-        canva.gameObject.SetActive(false);
-        textScreen.HideAllCloseUps();
 
-
-
+        // 3. Si NO se mantiene abierto (ej. viene una cinemática o fundido), ocultamos todo
+        if (!mantenerAbierto)
+        {
+            textScreen.OcultarTodo(); // <-- Método nuevo en TextScreen (ver abajo)
+        }
 
         void TerminoElTexto()
         {
             dialogosTerminados = true;
         }
-
     }
     IEnumerator FundidoNegroSprite(SpriteRenderer cuadradoNegro, float alphaObjetivo, float duracion)
     {
