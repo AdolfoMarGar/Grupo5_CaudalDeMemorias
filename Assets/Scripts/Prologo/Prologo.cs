@@ -247,7 +247,7 @@ public class Prologo : MonoBehaviour
         var rendererFg = scroll2DFg[0].GetComponent<Renderer>();
         Material matFg = rendererFg.material;
 
-        yield return new WaitUntil(() => matFg.mainTextureOffset.x >= 0.25f && matFg.mainTextureOffset.y < 0.26f);
+        yield return new WaitUntil(() => matFg.mainTextureOffset.x >= 0.55f && matFg.mainTextureOffset.y < 0.57f);
 
         arbol.gameObject.SetActive(true);
 
