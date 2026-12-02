@@ -63,6 +63,9 @@ TagManager:
   - name: Frontground
     uniqueID: 3002213205
     locked: 0
+  - name: FG2
+    uniqueID: 1797818107
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []
