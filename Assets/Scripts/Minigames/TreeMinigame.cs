@@ -12,6 +12,12 @@ public class TreeMinigame : MonoBehaviour
     [SerializeField] private List<DirtSpots> dirtSpots = new List<DirtSpots>();
     [SerializeField] private List<Glyphs> glyphs = new List<Glyphs>();
     int glyphPosition = 0;
+    // preparado para sonidos y musica
+    [SerializeField] private AudioSource musicSource;
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip minigameMusic;
+    [SerializeField] private AudioClip interactSfx;
+    [SerializeField] private AudioClip victorySfx;
 
     private List<int> idsAleatorios = new List<int>();
     //[SerializeField] protected TextScreen textScreen;

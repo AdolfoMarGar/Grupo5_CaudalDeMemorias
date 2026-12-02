@@ -13,6 +13,11 @@ public class PauseMenuController : MonoBehaviour
     [SerializeField] private Button optionsButton;
     [SerializeField] private Button quitButton;
     [SerializeField] private bool isPaused = false;
+    // preparado para sonidos y musica
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip pauseSfx;
+    [SerializeField] private AudioClip resumeSfx;
+    [SerializeField] private AudioClip buttonClickSfx;
 
     public bool IsPaused => isPaused;
 
@@ -91,6 +96,8 @@ public class PauseMenuController : MonoBehaviour
     {
         isPaused = true;
         Time.timeScale = 0f;
+        // preparado para sonidos y musica
+        GameAudioHooks.PlaySfx(sfxSource, pauseSfx);
 
         if (pausePanel != null)
         {
@@ -112,6 +119,8 @@ public class PauseMenuController : MonoBehaviour
     {
         isPaused = false;
         Time.timeScale = 1f;
+        // preparado para sonidos y musica
+        GameAudioHooks.PlaySfx(sfxSource, resumeSfx);
 
         if (pausePanel != null)
         {
@@ -131,7 +140,7 @@ public class PauseMenuController : MonoBehaviour
             var omc = optionsPanel.GetComponent<OptionsMenuController>();
             if (omc != null)
             {
-                omc.OpenOptions();
+                omc.OpenOptions(true);
             }
             else
             {

@@ -11,6 +11,9 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private bool autoFlipX = true;
     [SerializeField] public PlayerDepthScaling depthScaling;
     public bool canMove = true;
+    // preparado para sonidos y musica
+    [SerializeField] private AudioSource footstepSource;
+    [SerializeField] private AudioClip footstepSfx;
 
 
     private Rigidbody2D rb;

@@ -36,6 +36,15 @@ public class Aljibe3GameController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI endTitleText;
     [SerializeField] private TextMeshProUGUI endSubtitleText;
     [SerializeField] private Button retryButton;
+    // preparado para sonidos y musica
+    [SerializeField] private AudioSource musicSource;
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip minigameMusic;
+    [SerializeField] private AudioClip castHookSfx;
+    [SerializeField] private AudioClip catchItemSfx;
+    [SerializeField] private AudioClip wishCoinSfx;
+    [SerializeField] private AudioClip hazardSfx;
+    [SerializeField] private AudioClip victorySfx;
 
     private int currentScore;
     private int comboStreak;
@@ -419,6 +428,8 @@ public class Aljibe3GameController : MonoBehaviour
 
         if (victory)
         {
+            // preparado para sonidos y musica
+            GameAudioHooks.PlaySfx(sfxSource, victorySfx);
             Debug.Log("Victoria en Pesca en el pozo");
         }
 

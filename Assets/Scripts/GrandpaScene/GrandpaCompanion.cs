@@ -25,6 +25,12 @@ public class GrandpaCompanion : MonoBehaviour
     [SerializeField] private bool isPlayerInRange = false;
     [SerializeField] private float currentTiredTimer = 0f;
     [SerializeField] private float currentStillTimer = 0f;
+    // preparado para sonidos y musica
+    [SerializeField] private AudioSource musicSource;
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip sceneMusic;
+    [SerializeField] private AudioClip grabHandSfx;
+    [SerializeField] private AudioClip releaseHandSfx;
 
     private bool targetSideIsLeft = true;
     private Rigidbody2D rb;
@@ -340,6 +346,8 @@ public class GrandpaCompanion : MonoBehaviour
 
     private bool CheckInteractInput()
     {
+        if (Time.timeScale == 0f) return false;
+
         if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
             return true;

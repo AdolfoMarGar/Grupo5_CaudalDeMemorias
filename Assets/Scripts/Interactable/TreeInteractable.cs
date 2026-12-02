@@ -15,7 +15,7 @@ public class TreeInteractable : Interactable
     }
     private void OnMouseDown()
     {
-        if (!IsActive()) return;
+        if (Time.timeScale == 0f || !IsActive()) return;
 
         Interact();
     }

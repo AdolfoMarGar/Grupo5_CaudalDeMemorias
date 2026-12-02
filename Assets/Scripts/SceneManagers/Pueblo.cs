@@ -7,12 +7,17 @@ public class Pueblo : GameplayManager
     private bool interactuable = true;
     public ReproductorSonido sonidoExit;
     public ReproductorSonido sonidoNpc;
+    // preparado para sonidos y musica
+    [SerializeField] private AudioSource musicSource;
+    [SerializeField] private AudioClip puebloMusic;
     protected override void Start()
     {
         Debug.Log("Iniciando Pueblo");
         base.Start();
         playerMovementScript.canMove = true;
         playerInteractableScript.puedeInteractuar = true;
+        // preparado para sonidos y musica
+        GameAudioHooks.PlayMusic(musicSource, puebloMusic);
     }
 
     public override void ManejarInteractable(Interactable objetoClickeado)

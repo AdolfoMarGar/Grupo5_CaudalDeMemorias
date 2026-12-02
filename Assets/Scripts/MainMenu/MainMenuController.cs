@@ -27,9 +27,16 @@ public class MainMenuController : MonoBehaviour
     public Button creditsButton;
     public Button restartButton;
     public bool isAdvancedOptionsOpen = false;
+    // preparado para sonidos y musica
+    [SerializeField] private AudioSource musicSource;
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip menuMusic;
+    [SerializeField] private AudioClip buttonClickSfx;
 
     private void Start()
     {
+        // preparado para sonidos y musica
+        GameAudioHooks.PlayMusic(musicSource, menuMusic);
         SetupButtonListener(startButton, OnStartClicked);
         SetupButtonListener(fantasiaButton, OnFantasiaClicked);
         SetupButtonListener(optionsButton, OnOptionsClicked);
@@ -79,7 +86,7 @@ public class MainMenuController : MonoBehaviour
             var omc = optionsPanel.GetComponent<OptionsMenuController>();
             if (omc != null)
             {
-                omc.OpenOptions();
+                omc.OpenOptions(false);
             }
             else
             {
