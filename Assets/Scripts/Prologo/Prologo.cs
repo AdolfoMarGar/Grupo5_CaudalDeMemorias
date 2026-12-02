@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -17,8 +18,8 @@ public class Prologo : MonoBehaviour
     [SerializeField] private Npcs mc;
     [SerializeField] private Npcs ab;
     [SerializeField] private SceneObject arbol;
-    [SerializeField] private InfiniteQuadScroll scroll2D;
-    [SerializeField] private InfiniteQuadScroll scroll2D2;
+    [SerializeField] private List<InfiniteQuadScroll> scroll2DBg;
+    [SerializeField] private List<InfiniteQuadScroll> scroll2DFg;
     [SerializeField] private SpriteRenderer cuadradoNegro;
     [SerializeField] private SpriteRenderer cuadradoBlanco;
     [SerializeField] private SpriteRenderer cuadradoAmarillo;
@@ -29,7 +30,7 @@ public class Prologo : MonoBehaviour
     [SerializeField] private Camera cam;
     private enum CloseUp
     {
-        Ninguno = -1,
+        Ninguno = -1, 
         Mc = 0,
         Ab = 1,
         AbPre = 2
@@ -243,11 +244,16 @@ public class Prologo : MonoBehaviour
     }
     IEnumerator IntroducirArbol()
     {
+        var rendererFg = scroll2DFg[0].GetComponent<Renderer>();
+        Material matFg = rendererFg.material;
+
+        yield return new WaitUntil(() => matFg.mainTextureOffset.x >= 0.25f && matFg.mainTextureOffset.y < 0.26f);
+
         arbol.gameObject.SetActive(true);
 
         // La velocidad real en unidades del mundo equivale a: scrollSpeed * ancho del Quad
-        float anchoEscenario = scroll2D.GetComponent<Renderer>().bounds.size.x;
-        float velocidad = scroll2D.scrollSpeed * anchoEscenario;
+        float anchoEscenario = rendererFg.bounds.size.x;
+        float velocidad = scroll2DBg[0].scrollSpeed * anchoEscenario;
 
         float tiempo = 0f;
         while (tiempo < 4.5f)
@@ -256,8 +262,16 @@ public class Prologo : MonoBehaviour
             tiempo += Time.deltaTime;
             yield return null;
         }
-        scroll2D.scrollSpeed = 0f;
-        scroll2D2.scrollSpeed = 0f;
+
+        foreach (var scroll2D in scroll2DFg)
+        {
+            scroll2D.scrollSpeed = 0f;
+        }
+
+        foreach (var scroll2D in scroll2DBg)
+        {
+            scroll2D.scrollSpeed = 0f;
+        }
     }
 
     IEnumerator AndarMcAlArbol()
