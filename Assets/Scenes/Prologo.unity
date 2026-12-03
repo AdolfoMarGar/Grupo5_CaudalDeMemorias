@@ -760,7 +760,7 @@ Transform:
   m_GameObject: {fileID: 338341816}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 11.43, y: -0.120000005, z: 0}
+  m_LocalPosition: {x: 12.53, y: -0.120000005, z: 0}
   m_LocalScale: {x: 0.49389353, y: 0.49389353, z: 11}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -927,6 +927,7 @@ GameObject:
   - component: {fileID: 850775293}
   - component: {fileID: 850775292}
   - component: {fileID: 850775294}
+  - component: {fileID: 850775295}
   m_Layer: 0
   m_Name: Ab
   m_TagString: Untagged
@@ -979,9 +980,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 1394936523
-  m_SortingLayer: 1
-  m_SortingOrder: 0
+  m_SortingLayerID: 1306923307
+  m_SortingLayer: 4
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -7230723411314220647, guid: 08a0bb911e9c20441882c77cf2f9a89e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1003,7 +1004,7 @@ Transform:
   m_GameObject: {fileID: 850775291}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.4, y: -1.6500001, z: 0}
+  m_LocalPosition: {x: -3.0700002, y: -1.8100001, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 11}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1043,14 +1044,54 @@ MonoBehaviour:
   - "El olivo... te est\xE1 llamando. Ve."
   - 'Ve. '
   - "Ve, y conf\xEDa en tu coraz\xF3n. "
-  - Fin textos
-  - Fin textos
-  - Fin textos
-  - Fin textos
+  - "Peque, el arbol ha sido descuidado a lo largo de los a\xF1os"
+  - Hazme el favor de quitarle las ramas secas
+  - Son glifos magicos, prueba a tocarlos.
+  - Confio en que lo conseguiras
+  - "\xA1Lo has conseguido memoria!"
+  - Vuelve a probar, no te preocupes. Confio en ti, se que lo conseguiras
   selectedText: 0
   animarEscala: 0
   amplitudEscala: 0.07
   velocidadEscala: 2
+--- !u!114 &850775295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 850775291}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec56bdbd51600544bb90f667f51341bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimatorController
+  Andando: 1
+  Juntos: 0
+  right: 1
+  baseIzquierda: {fileID: 0}
+  baseDerecha: {fileID: 0}
+  andandoIzquierda:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  andandoDerecha:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  juntosIzquierda:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  juntosDerecha:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  frameDuration: 0.4
 --- !u!1 &895368472
 GameObject:
   m_ObjectHideFlags: 0
@@ -2438,6 +2479,135 @@ RectTransform:
   m_AnchoredPosition: {x: -585.24, y: -178.4}
   m_SizeDelta: {x: 133.25, y: 137.25}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1453966592
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1453966594}
+  - component: {fileID: 1453966593}
+  m_Layer: 0
+  m_Name: MusicaAmbiental
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &1453966593
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1453966592}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: aac6ef279ab972e46836c700c1543c7d, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0.148
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &1453966594
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1453966592}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 44.91162, y: -16.4073, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1525111513
 GameObject:
   m_ObjectHideFlags: 0
@@ -2812,6 +2982,7 @@ GameObject:
   - component: {fileID: 1689782277}
   - component: {fileID: 1689782280}
   - component: {fileID: 1689782279}
+  - component: {fileID: 1689782281}
   m_Layer: 0
   m_Name: Mc
   m_TagString: Untagged
@@ -2888,7 +3059,7 @@ Transform:
   m_GameObject: {fileID: 1689782276}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4, y: -1.65, z: 0}
+  m_LocalPosition: {x: -3.67, y: -1.81, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 11}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2961,8 +3132,8 @@ MonoBehaviour:
   - "\xBF...Iaio? \xBFQu\xE9 est\xE1\u2026?"
   - "\xBF...Iaio?"
   - '"..."'
-  - fin textos
-  - fin textos
+  - "\xA1Alli voy!"
+  - "\xBFQu\xE9 son esos simbolos, abuelo?"
   - fin textos
   - fin textos
   - fin textos
@@ -3006,6 +3177,50 @@ MonoBehaviour:
   treeMinigame: {fileID: 179506332}
   normalCamera: {fileID: 1542645029}
   secondaryCamera: {fileID: 1374111906}
+  mcAndando: 1
+  abAndando: 1
+  mcJuntos: 1
+  abJuntos: 1
+  animatorMc: {fileID: 1689782281}
+  animatorAb: {fileID: 850775295}
+--- !u!114 &1689782281
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1689782276}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec56bdbd51600544bb90f667f51341bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimatorController
+  Andando: 1
+  Juntos: 0
+  right: 1
+  baseIzquierda: {fileID: 6293502881581436391, guid: 4e1035e73ab118a4894c308a4b445d24, type: 3}
+  baseDerecha: {fileID: 5111180785686552583, guid: 3a277d0ec8069b046bfa7c55055e96af, type: 3}
+  andandoIzquierda:
+  - {fileID: 8446382828409484704, guid: 71e2f280f21259240865903f91fa7d18, type: 3}
+  - {fileID: -5204238280121229587, guid: e62737ab817c9d04b9583071261cb2a6, type: 3}
+  - {fileID: -7595904015434052274, guid: 84ff80f506e959546b2659a515513ecd, type: 3}
+  - {fileID: -8357372876043082791, guid: e30aa784c61b61f4c8af5efa5a0e9c01, type: 3}
+  andandoDerecha:
+  - {fileID: -7772017280185089188, guid: fb7094e443abfef4aad690b12b42cbf4, type: 3}
+  - {fileID: 3188782746573485658, guid: 1bc9446c198bbe84ca1fa4c4d7107e93, type: 3}
+  - {fileID: -5760919005780111530, guid: ed97035cd87f124429da88384463f6aa, type: 3}
+  - {fileID: 840245268767413615, guid: 597d7079918ff1b40911850837ca3b2e, type: 3}
+  juntosIzquierda:
+  - {fileID: -2802518413959342454, guid: d561358ce83d76746b135ae2eb3f056e, type: 3}
+  - {fileID: -2171256560783340955, guid: 73c0be47c76a37a48a6fd959ee81149c, type: 3}
+  - {fileID: -2376194390736970390, guid: b9daf08606b29264088f0e67c16c7d14, type: 3}
+  - {fileID: 2109249258247154257, guid: 255c35c81af76d942922797e9ec317e7, type: 3}
+  juntosDerecha:
+  - {fileID: 531243980453737845, guid: 1b987bdf189972548b0f012425e2a2fa, type: 3}
+  - {fileID: 3071657101969446922, guid: b4b6e96451d1cca4ca38683ea97aed5e, type: 3}
+  - {fileID: 8635028857746368476, guid: 6cda0a1ff8746a04a9167dc2959aa2b9, type: 3}
+  - {fileID: 2842846653168148385, guid: 7b57769bebf865f438b939c96feefe15, type: 3}
+  frameDuration: 0.4
 --- !u!1 &1968226187
 GameObject:
   m_ObjectHideFlags: 0
@@ -3489,7 +3704,7 @@ SpriteRenderer:
   m_SortingOrder: 1001
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 1, g: 0.91176474, b: 0, a: 1}
+  m_Color: {r: 0.8396226, g: 0.7657519, b: 0.0039604935, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -3612,3 +3827,4 @@ SceneRoots:
   - {fileID: 62239280}
   - {fileID: 1968226192}
   - {fileID: 1303612365}
+  - {fileID: 1453966594}

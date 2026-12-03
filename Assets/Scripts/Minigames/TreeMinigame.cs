@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -12,18 +13,31 @@ public class TreeMinigame : MonoBehaviour
     [SerializeField] private List<DirtSpots> dirtSpots = new List<DirtSpots>();
     [SerializeField] private List<Glyphs> glyphs = new List<Glyphs>();
     public bool ramasLimpias = false;
+
+    [SerializeField] private bool _textOngoing = false;
+    private bool _ultimoTextOngoing = false;
+
+    public bool textOngoing
+    {
+        get => _textOngoing;
+        set
+        {
+            if (_textOngoing == value) return;
+            _textOngoing = value;
+            _ultimoTextOngoing = value;
+            PropagarTextOngoingATodos(_textOngoing);
+        }
+    }
+
     public int fallosGlyphs = 0;
     int glyphPosition = 0;
     [SerializeField] private ReproductorSonido sonidoErrorGlyph;
 
     private List<int> idsAleatorios = new List<int>();
-    //[SerializeField] protected TextScreen textScreen;
-    //[SerializeField] protected Canvas canvas;
 
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
     {
+        _ultimoTextOngoing = _textOngoing;
         RegistrarEventosInteractables();
         foreach (var glyph in glyphs)
         {
@@ -33,12 +47,15 @@ public class TreeMinigame : MonoBehaviour
                 glyph.EnableBoxCollider2D(false);
             }
         }
+        //PropagarTextOngoingATodos(_textOngoing);
     }
+
     private void OnEnable()
     {
         ReiniciarMinijuego();
-
+        //PropagarTextOngoingATodos(_textOngoing);
     }
+
     public void ReiniciarMinijuego()
     {
         ended = false;
@@ -49,7 +66,6 @@ public class TreeMinigame : MonoBehaviour
         dirtCount = dirtSpots.Count;
         Debug.Log("treebranch count= " + treeCount + " dirtcount: " + dirtCount);
 
-        // Reactivamos componentes si el minijuego fue jugado antes
         foreach (var branch in treeBranch)
         {
             if (branch != null) branch.SetActive(true);
@@ -59,74 +75,92 @@ public class TreeMinigame : MonoBehaviour
         {
             if (dirt != null) dirt.SetActive(true);
         }
+
         foreach (var glyph in glyphs)
         {
             if (glyph != null) glyph.gameObject.GetComponent<Collider2D>().enabled = false;
         }
+
     }
+
+    private void PropagarTextOngoingATodos(bool estado)
+    {
+        foreach (var branch in treeBranch)
+        {
+            if (branch != null)
+            {
+                // Aquí puedes llamar al método o propiedad que tenga TreeBranch para textOngoing
+                // Ejemplo: branch.SetTextOngoing(estado); o branch.textOngoing = estado;
+                branch.textOngoing = estado;
+            }
+        }
+
+        foreach (var dirt in dirtSpots)
+        {
+            if (dirt != null)
+            {
+                // Ejemplo: dirt.SetTextOngoing(estado); o dirt.textOngoing = estado;
+            }
+        }
+
+        foreach (var glyph in glyphs)
+        {
+            if (glyph != null)
+            {
+                // Ejemplo: glyph.SetTextOngoing(estado); o glyph.textOngoing = estado;
+            }
+        }
+    }
+
     private void RegistrarEventosInteractables()
     {
-
-        //Debug.Log("Registrando eventos de interactuables para minijuegoTree: ");
         if (treeBranch != null && dirtSpots != null && glyphs != null)
         {
-
-
-            //Debug.Log("Minijuego arbol tiene " + treeBranch.Count + " NPCs.");
-            //Debug.Log("Minijuego arbol tiene " + dirtSpots.Count + " DirtSpotss.");
-            //Debug.Log("Minijuego arbol tiene " + glyphs.Count + " Glyphs.");
-
-            // 1. Registrar DirtSpotss
             foreach (var dirtSpot in dirtSpots)
             {
                 if (dirtSpot != null)
                 {
                     Interactable interactableComponent = dirtSpot.GetComponent<Interactable>();
                     interactableComponent.OnClicked += ManejarInteractable;
-                    
                 }
             }
 
-            // 2. Registrar NPCs
-            // Dentro de RegistrarEventosInteractables, en el bucle de NPCs:
             foreach (var branch in treeBranch)
             {
                 if (branch != null)
                 {
                     Interactable interactableComponent = branch.GetComponent<Interactable>();
                     interactableComponent.OnClicked += ManejarInteractable;
-                    
                 }
             }
 
-            // 3. Registrar Glyphs
             foreach (var glyph in glyphs)
             {
                 if (glyph != null)
                 {
                     Interactable interactableComponent = glyph.GetComponent<Interactable>();
                     interactableComponent.OnClicked += ManejarInteractable;
-                    
                 }
-
             }
         }
-
     }
 
     public void ManejarInteractable(Interactable objetoClickeado)
     {
+        Debug.Log("textOngoing: " + textOngoing);
+        if (textOngoing) return;
+        Debug.Log("Manejando interactuable: " + objetoClickeado.name + " con ID: " + objetoClickeado.GetId());
+
         Debug.Log("Se hizo clic en un objeto interactuable: " + objetoClickeado.name);
         if (objetoClickeado is TreeBranch treeBranch)
         {
+            if (textOngoing) return;
             treeBranch.SetActive(false);
-            //Debug.Log("Se hizo clic en un TreeBranch: " + objetoClickeado.name);
             treeCount--;
         }
         else if (objetoClickeado is DirtSpots dirtSpot)
         {
             dirtSpot.SetActive(false);
-            //Debug.Log("Se hizo clic en un DirtSpots: " + objetoClickeado.name);
             dirtCount--;
         }
         else if (objetoClickeado is Glyphs glyphClickeado)
@@ -154,18 +188,16 @@ public class TreeMinigame : MonoBehaviour
                 }
                 glyphClickeado.FlashRed(0.3f);
                 sonidoErrorGlyph.ReproducirUnaVez();
-
             }
         }
         Debug.Log("Contadores actuales - TreeCount: " + treeCount + ", DirtCount: " + dirtCount);
-
     }
 
     private void OnDestroy()
     {
         foreach (var dirtSpot in dirtSpots)
         {
-            if (dirtSpot.gameObject != null)
+            if (dirtSpot != null && dirtSpot.gameObject != null)
             {
                 Interactable interactableComponent = dirtSpot.GetComponent<Interactable>();
                 if (interactableComponent != null)
@@ -174,11 +206,11 @@ public class TreeMinigame : MonoBehaviour
                 }
             }
         }
-        foreach (var treeBranch in treeBranch)
+        foreach (var branch in treeBranch)
         {
-            if (treeBranch.gameObject != null)
+            if (branch != null && branch.gameObject != null)
             {
-                Interactable interactableComponent = treeBranch.GetComponent<Interactable>();
+                Interactable interactableComponent = branch.GetComponent<Interactable>();
                 if (interactableComponent != null)
                 {
                     interactableComponent.OnClicked -= ManejarInteractable;
@@ -187,7 +219,7 @@ public class TreeMinigame : MonoBehaviour
         }
         foreach (var glyph in glyphs)
         {
-            if (glyph.gameObject != null)
+            if (glyph != null && glyph.gameObject != null)
             {
                 Interactable interactableComponent = glyph.GetComponent<Interactable>();
                 if (interactableComponent != null)
@@ -198,15 +230,19 @@ public class TreeMinigame : MonoBehaviour
         }
     }
 
-
-    // Update is called once per frame
     void Update()
     {
+        // Respaldo por si se modifica _textOngoing desde el Inspector en tiempo de ejecución
+        if (_textOngoing != _ultimoTextOngoing)
+        {
+            _ultimoTextOngoing = _textOngoing;
+            PropagarTextOngoingATodos(_textOngoing);
+            Debug.Log("textOngoing actualizado desde Inspector: " + _textOngoing);
+        }
 
         if (glyphsActivated == false && treeCount <= 0 && dirtCount <= 0)
         {
             ramasLimpias = true;
-            //Debug.Log("Se han completado todas las tareas del minijuego del árbol. Activando Glyphs.");
             foreach (var glyph in glyphs)
             {
                 if (glyph != null)
@@ -226,9 +262,16 @@ public class TreeMinigame : MonoBehaviour
         }
     }
 
-
     private IEnumerator RutinaAlternarEstado()
     {
+        Debug.Log("Activando glifos");
+
+        Debug.Log("textOngoing: " + textOngoing);
+        yield return new WaitUntil(() => !textOngoing);
+        yield return new WaitForSeconds(0.5f);
+        yield return new WaitUntil(() => !textOngoing);
+        Debug.Log("textOngoing: " + textOngoing);
+
         foreach (var glyph in glyphs)
         {
             if (glyph != null) glyph.EnableBoxCollider2D(false);
@@ -264,19 +307,14 @@ public class TreeMinigame : MonoBehaviour
             listaIds.Add(i);
         }
 
-        // 2. Mezclar la lista (Algoritmo Fisher-Yates)
         for (int i = 0; i < listaIds.Count; i++)
         {
-            int indiceAleatorio = Random.Range(i, listaIds.Count);
-
-            // Intercambiar los elementos de posición
+            int indiceAleatorio = UnityEngine.Random.Range(i, listaIds.Count);
             int temp = listaIds[i];
-
             listaIds[i] = listaIds[indiceAleatorio];
             listaIds[indiceAleatorio] = temp;
         }
         Debug.Log("IDs aleatorios generados: " + string.Join(", ", listaIds));
         idsAleatorios = listaIds;
     }
-
 }

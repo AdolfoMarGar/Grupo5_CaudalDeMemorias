@@ -101,9 +101,17 @@ public class Prologo : MonoBehaviour
         yield return Hablar(mc, CloseUp.Mc, 0);
         yield return new WaitForSeconds(3f);//pausa drama
         yield return Hablar(mc, CloseUp.Mc, 4);
-        yield return StartCoroutine(IntroducirArbol());//aparece arbol en escena y paramos el scroll
+        var rend = scroll2DFg[0].GetComponent<Renderer>();
+
+        yield return new WaitUntil(() =>
+        {
+            float x = rend.material.mainTextureOffset.x;
+            return Mathf.Abs(x - 0.7f) <= 0.01f || x >= 0.7f && x<0.75 ;
+        }); yield return StartCoroutine(IntroducirArbol());//aparece arbol en escena y paramos el scroll
         yield return Hablar(mc, CloseUp.Mc, 5);
         yield return StartCoroutine(AndarMcAlArbol());//mc anda al arbol
+        animatorMc.BaseR();
+
         yield return new WaitForSeconds(1f);
         yield return StartCoroutine(FundidoNegroSprite(cuadradoNegro, 1f, 1.5f));//fundido a negro
         yield return new WaitForSeconds(1f);
@@ -119,10 +127,14 @@ public class Prologo : MonoBehaviour
         yield return new WaitForSeconds(1f);//pausa drama
 
         yield return Hablar(mc, CloseUp.Mc, 9, true);//texto mc
-        mc.gameObject.GetComponent<SpriteRenderer>().flipX = true;
+        animatorMc.BaseL();
+        //mc.gameObject.GetComponent<SpriteRenderer>().flipX = true;
 
         yield return Hablar(mc, CloseUp.Mc, 10, true);//texto mc
+        animatorMc.AndarL();
+
         yield return StartCoroutine(CorrerMcAlAb());//corre al abuelo
+        animatorMc.BaseL();
         yield return Hablar(mc, CloseUp.Mc, 11, true);
         yield return Hablar(ab, CloseUp.Ab, 1, true);//texto abuelo
         yield return StartCoroutine(SepararMcAlAb());//
@@ -178,19 +190,31 @@ public class Prologo : MonoBehaviour
         yield return Hablar(ab, CloseUp.Ab, 12);//texto abuelo
         yield return Hablar(mc, CloseUp.Mc, 41);
         yield return Hablar(ab, CloseUp.Ab, 14);//texto abuelo
-        //yield return Hablar(mc, CloseUp.Mc, 42);
+        yield return Hablar(mc, CloseUp.Mc, 42);
         // mc se acerca al arbol
-        mc.gameObject.GetComponent<SpriteRenderer>().flipX = false;
+        animatorMc.AndarR();
         yield return CorrerMcAlArbol();
+        animatorMc.BaseR();
+
         //flash into fundido a a marillo
         yield return StartCoroutine(LuzCrecienteWaves(CirculoAmarilloArbol, 50, 4));
         //yield return StartCoroutine(FundidoNegroSprite(cuadradoAmarillo, 1f, 1.5f));//fundido a negro
         ToggleCamera();
 
         yield return StartCoroutine(FundidoNegroSprite(CirculoAmarilloArbol, 0f, 1.5f));//fundido a negro
+        yield return Hablar(ab, CloseUp.Ab, 16);//texto abuelo
+
+        yield return new WaitUntil(() => treeMinigame.ramasLimpias);
+
+
+        yield return Hablar(mc, CloseUp.Mc, 43);//texto mc
+        yield return Hablar(ab, CloseUp.Ab, 18);//texto abuelo
 
         yield return new WaitUntil(() => treeMinigame.ended);
-        ToggleCamera();
+        yield return Hablar(ab, CloseUp.Ab, 19);//texto abuelo
+        yield return StartCoroutine(FundidoNegroSprite(cuadradoNegro, 1f, 1.5f));//fundido a negro
+
+        //ToggleCamera();
         SceneManager.LoadScene("Pueblo");
 
     }
@@ -277,9 +301,6 @@ public class Prologo : MonoBehaviour
     IEnumerator IntroducirArbol()
     {
         var rendererFg = scroll2DFg[0].GetComponent<Renderer>();
-        Material matFg = rendererFg.material;
-
-        yield return new WaitUntil(() => matFg.mainTextureOffset.x >= 1- 0.2412345f && matFg.mainTextureOffset.y < 1-0.239876f);
 
         arbol.gameObject.SetActive(true);
 
@@ -337,6 +358,7 @@ public class Prologo : MonoBehaviour
     int endTextId,
     bool mantenerAbierto = false)
     {
+        treeMinigame.textOngoing = true;
         bool dialogosTerminados = false;
         textScreen.OnDialogosTerminados += TerminoElTexto;
 
@@ -357,6 +379,7 @@ public class Prologo : MonoBehaviour
 
         textScreen.OnDialogosTerminados -= TerminoElTexto;
         interact.SetSelectedText(endTextId + 1);
+        treeMinigame.textOngoing = false;
 
         // 3. Si NO se mantiene abierto (ej. viene una cinemática o fundido), ocultamos todo
         if (!mantenerAbierto)

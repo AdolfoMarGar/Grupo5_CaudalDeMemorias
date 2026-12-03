@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class TreeInteractable : Interactable
 {
+    public bool textOngoing = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -15,8 +17,10 @@ public class TreeInteractable : Interactable
     }
     private void OnMouseDown()
     {
+        Debug.Log("OnMouseDown called on " + gameObject.name);
+        Debug.Log("IsActive: " + IsActive() + ", textOngoing: " + textOngoing);
         if (!IsActive()) return;
-
+        if(textOngoing) return;
         Interact();
     }
     public override void Interact()
