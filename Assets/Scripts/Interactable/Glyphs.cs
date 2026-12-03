@@ -6,6 +6,7 @@ public class Glyphs : TreeInteractable
     [Header("Sprites del glifo")]
     [SerializeField] private Sprite spriteOff;
     [SerializeField] private Sprite spriteOn;
+    [SerializeField] private ReproductorSonido sonidoGlyph;
 
     private bool glowing = false; // Variable para controlar si el glifo está brillando
 
@@ -27,6 +28,7 @@ public class Glyphs : TreeInteractable
             {
                 if (spriteOn != null)
                     sr.sprite = spriteOn;
+                    sonidoGlyph.ReproducirUnaVez();
             }
             else
             {

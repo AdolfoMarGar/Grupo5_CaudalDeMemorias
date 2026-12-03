@@ -14,6 +14,7 @@ public class TreeMinigame : MonoBehaviour
     public bool ramasLimpias = false;
     public int fallosGlyphs = 0;
     int glyphPosition = 0;
+    [SerializeField] private ReproductorSonido sonidoErrorGlyph;
 
     private List<int> idsAleatorios = new List<int>();
     //[SerializeField] protected TextScreen textScreen;
@@ -152,6 +153,8 @@ public class TreeMinigame : MonoBehaviour
                     }
                 }
                 glyphClickeado.FlashRed(0.3f);
+                sonidoErrorGlyph.ReproducirUnaVez();
+
             }
         }
         Debug.Log("Contadores actuales - TreeCount: " + treeCount + ", DirtCount: " + dirtCount);

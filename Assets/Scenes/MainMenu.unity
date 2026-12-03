@@ -1154,7 +1154,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b8cf240d11e2ab4c8445e485d389ec5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
-  demoSceneName: Pueblo
+  demoSceneName: Prologo
   minigamesSceneName: MinigamesMenu
   startButton: {fileID: 158747966}
   fantasiaButton: {fileID: 1158345587}
@@ -1668,8 +1668,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Benlloch
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: a047348e4d2553748b88c663a6fd0f96, type: 2}
-  m_sharedMaterial: {fileID: -6231816607480219154, guid: a047348e4d2553748b88c663a6fd0f96, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 183050644}
   m_fontMaterials: []

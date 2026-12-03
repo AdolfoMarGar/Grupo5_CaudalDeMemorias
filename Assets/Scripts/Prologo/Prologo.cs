@@ -25,6 +25,7 @@ public class Prologo : MonoBehaviour
     [SerializeField] private SpriteRenderer cuadradoNegro;
     [SerializeField] private SpriteRenderer cuadradoBlanco;
     [SerializeField] private SpriteRenderer cuadradoAmarillo;
+    [SerializeField] private SpriteRenderer CirculoAmarilloArbol;
     [SerializeField] private Canvas canvaFondoNegro;
     [SerializeField] private Canvas canvaFondoBlanco;
     [SerializeField] private TextScreen textScreenFondoNegro;
@@ -33,9 +34,16 @@ public class Prologo : MonoBehaviour
     [SerializeField] private TreeMinigame treeMinigame;
     [SerializeField] private Camera normalCamera;
     [SerializeField] private Camera secondaryCamera;
+    public bool mcAndando = true;
+    public bool abAndando = true;
+    public bool mcJuntos = true;
+    public bool abJuntos = true;
+    [SerializeField] private AnimatorController animatorMc;
+    [SerializeField] private AnimatorController animatorAb;
+
     private enum CloseUp
     {
-        Ninguno = -1, 
+        Ninguno = -1,
         Mc = 0,
         Ab = 1,
         AbPre = 2
@@ -82,11 +90,13 @@ public class Prologo : MonoBehaviour
     {
         yield return TextoInteractable(mc, canvaFondoBlanco, textScreenFondoBlanco, -1, hastaLinea, mantenerAbierto);
     }
-    
+
     IEnumerator SecuenciaPrologo()
     {
-
+        animatorMc.AndarR();
         yield return new WaitForSeconds(1.5f);
+        //        ToggleCamera();
+        //yield return new WaitForSeconds(10000.5f);
 
         yield return Hablar(mc, CloseUp.Mc, 0);
         yield return new WaitForSeconds(3f);//pausa drama
@@ -155,7 +165,7 @@ public class Prologo : MonoBehaviour
         yield return TextoBlanco(37);
         //Desfundio de amarillo 
         CentrarCamaraEnX(cam, arbol.gameObject.transform);        //se centra en arbol
-
+        yield return new WaitForSeconds(0.5f);
 
         yield return StartCoroutine(FundidoNegroSprite(cuadradoNegro, 0f, 0f));//fundido a negro
         yield return StartCoroutine(FundidoNegroSprite(cuadradoAmarillo, 0f, 1.5f));//fundido a amarillo
@@ -168,15 +178,17 @@ public class Prologo : MonoBehaviour
         yield return Hablar(ab, CloseUp.Ab, 12);//texto abuelo
         yield return Hablar(mc, CloseUp.Mc, 41);
         yield return Hablar(ab, CloseUp.Ab, 14);//texto abuelo
-        yield return Hablar(mc, CloseUp.Mc, 42);
+        //yield return Hablar(mc, CloseUp.Mc, 42);
         // mc se acerca al arbol
         mc.gameObject.GetComponent<SpriteRenderer>().flipX = false;
         yield return CorrerMcAlArbol();
         //flash into fundido a a marillo
-        yield return StartCoroutine(FundidoNegroSprite(cuadradoAmarillo, 1f, 1.5f));//fundido a negro
-        yield return StartCoroutine(FundidoNegroSprite(cuadradoAmarillo, 0f, 1.5f));//fundido a negro
-
+        yield return StartCoroutine(LuzCrecienteWaves(CirculoAmarilloArbol, 50, 4));
+        //yield return StartCoroutine(FundidoNegroSprite(cuadradoAmarillo, 1f, 1.5f));//fundido a negro
         ToggleCamera();
+
+        yield return StartCoroutine(FundidoNegroSprite(CirculoAmarilloArbol, 0f, 1.5f));//fundido a negro
+
         yield return new WaitUntil(() => treeMinigame.ended);
         ToggleCamera();
         SceneManager.LoadScene("Pueblo");
@@ -267,7 +279,7 @@ public class Prologo : MonoBehaviour
         var rendererFg = scroll2DFg[0].GetComponent<Renderer>();
         Material matFg = rendererFg.material;
 
-        yield return new WaitUntil(() => matFg.mainTextureOffset.x >= 0.55f && matFg.mainTextureOffset.y < 0.57f);
+        yield return new WaitUntil(() => matFg.mainTextureOffset.x >= 1- 0.2412345f && matFg.mainTextureOffset.y < 1-0.239876f);
 
         arbol.gameObject.SetActive(true);
 
@@ -276,7 +288,7 @@ public class Prologo : MonoBehaviour
         float velocidad = scroll2DBg[0].scrollSpeed * anchoEscenario;
 
         float tiempo = 0f;
-        while (tiempo < 4.5f)
+        while (tiempo < 3f)
         {
             arbol.gameObject.transform.Translate(Vector3.left * velocidad * Time.deltaTime, Space.World);
             tiempo += Time.deltaTime;
@@ -381,4 +393,52 @@ public class Prologo : MonoBehaviour
         }
     }
 
+    public IEnumerator LuzCrecienteWaves(
+        SpriteRenderer circulo,
+        float escalaObjetivo = 60f,
+        float duracion = 5.5f,
+        float frecuenciaOndas = 5f,
+        float amplitudOnda = 0.3f)
+    {
+        if (circulo == null) yield break;
+
+        circulo.gameObject.SetActive(true);
+
+        Transform tr = circulo.transform;
+        float zInicial = tr.localScale.z;
+
+        // Asegura alpha = 1f en todo momento
+        Color colorBase = circulo.color;
+        colorBase.a = 1f;
+        circulo.color = colorBase;
+
+        // Empieza en escala 0
+        tr.localScale = new Vector3(0f, 0f, zInicial);
+
+        float duracionSegura = Mathf.Max(0.0001f, duracion);
+        float tiempo = 0f;
+
+        while (tiempo < duracionSegura)
+        {
+            tiempo += Time.deltaTime;
+            float t = Mathf.Clamp01(tiempo / duracionSegura);
+
+            // Avance base lento y progresivo hasta escalaObjetivo
+            float escalaBase = Mathf.Lerp(0f, escalaObjetivo, t);
+
+            // Olas marcadas: sube un poco y baja un pelín mientras crece
+            float atenuacion = Mathf.Lerp(1f, 0.45f, t);
+            float onda = Mathf.Sin(t * frecuenciaOndas * Mathf.PI * 2f) * amplitudOnda * atenuacion;
+
+            float escalaActual = Mathf.Max(0f, escalaBase * (1f + onda));
+            tr.localScale = new Vector3(escalaActual, escalaActual, zInicial);
+
+            yield return null;
+        }
+
+        // Valor final exacto con alpha 1
+        tr.localScale = new Vector3(escalaObjetivo, escalaObjetivo, zInicial);
+        colorBase.a = 1f;
+        circulo.color = colorBase;
+    }
 }
