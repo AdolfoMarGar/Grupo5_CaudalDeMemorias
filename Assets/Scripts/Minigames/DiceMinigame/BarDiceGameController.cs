@@ -27,6 +27,13 @@ public class BarDiceGameController : MonoBehaviour
     [SerializeField] private Button buttonPares;
     [SerializeField] private Button buttonNones;
     [SerializeField] private Button buttonPlayAgain;
+    // preparado para sonidos y musica
+    [SerializeField] private AudioSource musicSource;
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip minigameMusic;
+    [SerializeField] private AudioClip diceRollSfx;
+    [SerializeField] private AudioClip winSfx;
+    [SerializeField] private AudioClip loseSfx;
 
     private int currentStreak;
     private int totalWins;
@@ -169,6 +176,8 @@ public class BarDiceGameController : MonoBehaviour
             buttonPlayAgain.onClick.AddListener(StartNewGame);
         }
 
+        // preparado para sonidos y musica
+        GameAudioHooks.PlayMusic(musicSource, minigameMusic);
         StartNewGame();
     }
 
@@ -308,6 +317,8 @@ public class BarDiceGameController : MonoBehaviour
 
     private void HandleVictory(int machineValue, int playerValue, int total, string parityLabel)
     {
+        // preparado para sonidos y musica
+        GameAudioHooks.PlaySfx(sfxSource, winSfx);
         Debug.Log("Victoria en los dados");
         SetDialogue($"<color=#FFD700>¡VICTORIA!</color> {machineValue} + {playerValue} = <b>{total} ({parityLabel})</b>.\n¡Has ganado {targetStreak} rondas seguidas!");
         SetChoiceButtonsVisible(false);

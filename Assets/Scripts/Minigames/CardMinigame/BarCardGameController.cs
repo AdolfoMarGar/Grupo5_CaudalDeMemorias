@@ -26,6 +26,13 @@ public class BarCardGameController : MonoBehaviour
     [SerializeField] private Button buttonCashOut;
     [SerializeField] private Button buttonNewHand;
     [SerializeField] private Button buttonExit;
+    // preparado para sonidos y musica
+    [SerializeField] private AudioSource musicSource;
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip minigameMusic;
+    [SerializeField] private AudioClip flipCardSfx;
+    [SerializeField] private AudioClip winSfx;
+    [SerializeField] private AudioClip loseSfx;
 
     private bool isRoundActive = false;
     private bool isAnimating = false;
@@ -87,6 +94,8 @@ public class BarCardGameController : MonoBehaviour
             buttonExit.onClick.AddListener(RequestExit);
         }
 
+        // preparado para sonidos y musica
+        GameAudioHooks.PlayMusic(musicSource, minigameMusic);
         StartNewRound();
     }
 
@@ -137,6 +146,8 @@ public class BarCardGameController : MonoBehaviour
     {
         isAnimating = true;
         UpdateButtonStates(false);
+        // preparado para sonidos y musica
+        GameAudioHooks.PlaySfx(sfxSource, flipCardSfx);
 
         SetDialogue("El tabernero voltea la siguiente carta...");
 
@@ -271,13 +282,29 @@ public class BarCardGameController : MonoBehaviour
 
     private void UpdateButtonStates(bool inGame)
     {
-        if (buttonHigher != null) buttonHigher.interactable = inGame;
-        if (buttonLower != null) buttonLower.interactable = inGame;
-        if (buttonCashOut != null) buttonCashOut.interactable = inGame && currentPot > initialBet;
+        bool showChoiceButtons = isRoundActive;
+
+        if (buttonHigher != null)
+        {
+            buttonHigher.gameObject.SetActive(showChoiceButtons);
+            buttonHigher.interactable = inGame;
+        }
+
+        if (buttonLower != null)
+        {
+            buttonLower.gameObject.SetActive(showChoiceButtons);
+            buttonLower.interactable = inGame;
+        }
+
+        if (buttonCashOut != null)
+        {
+            buttonCashOut.gameObject.SetActive(showChoiceButtons);
+            buttonCashOut.interactable = inGame && currentPot > initialBet;
+        }
 
         if (buttonNewHand != null)
         {
-            buttonNewHand.gameObject.SetActive(!inGame);
+            buttonNewHand.gameObject.SetActive(!isRoundActive);
         }
     }
 

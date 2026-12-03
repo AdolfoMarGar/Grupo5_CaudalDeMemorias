@@ -1644,7 +1644,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: BLOQUEADO
+  m_text: DISPONIBLE
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
   m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
@@ -1654,7 +1654,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4283190463
-  m_fontColor: {r: 0.75, g: 0.3, b: 0.3, a: 1}
+  m_fontColor: {r: 0.85, g: 0.75, b: 0.35, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2479,7 +2479,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: BLOQUEADO
+  m_text: JUGAR
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
   m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
@@ -3046,18 +3046,18 @@ MonoBehaviour:
     sceneName: AljibeFishingMinigame
     thumbnail: {fileID: 0}
     isUnlocked: 1
-  - id: Test2
-    title: TEXTO DE EJEMPLO
-    description: "Minijuego en desarrollo. Pr\xF3ximamente disponible..."
-    sceneName: 
+  - id: senia
+    title: "S\xE9nia"
+    description: TEXTO DE EJEMPLO
+    sceneName: SeniaRhythmMinigame
     thumbnail: {fileID: 0}
-    isUnlocked: 0
-  - id: Test3
-    title: TEXTO DE EJEMPLO
-    description: "Minijuego en desarrollo. Pr\xF3ximamente disponible..."
-    sceneName: 
+    isUnlocked: 1
+  - id: molinet
+    title: El Molinet
+    description: TEXTO DE EJEMPLO
+    sceneName: MolinetTetrisMinigame
     thumbnail: {fileID: 0}
-    isUnlocked: 0
+    isUnlocked: 1
 --- !u!114 &507839494
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4017,7 +4017,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &613070465
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4208,7 +4208,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Minijuego en desarrollo. Pr\xF3ximamente disponible..."
+  m_text: TEXTO DE EJEMPLO
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -4713,7 +4713,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Minijuego en desarrollo. Pr\xF3ximamente disponible..."
+  m_text: TEXTO DE EJEMPLO
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -5519,7 +5519,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: BLOQUEADO
+  m_text: JUGAR
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
   m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
@@ -6849,7 +6849,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: TEXTO DE EJEMPLO
+  m_text: "S\xE9nia"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
   m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
@@ -6986,7 +6986,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: BLOQUEADO
+  m_text: DISPONIBLE
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
   m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
@@ -6996,7 +6996,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4283190463
-  m_fontColor: {r: 0.75, g: 0.3, b: 0.3, a: 1}
+  m_fontColor: {r: 0.85, g: 0.75, b: 0.35, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -7695,7 +7695,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 0
+  m_Interactable: 1
   m_TargetGraphic: {fileID: 1291503478}
   m_OnClick:
     m_PersistentCalls:
@@ -8398,7 +8398,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 0
+  m_Interactable: 1
   m_TargetGraphic: {fileID: 1432474676}
   m_OnClick:
     m_PersistentCalls:
@@ -10495,7 +10495,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: TEXTO DE EJEMPLO
+  m_text: El Molinet
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
   m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
@@ -10821,7 +10821,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1933549211
 RectTransform:
   m_ObjectHideFlags: 0

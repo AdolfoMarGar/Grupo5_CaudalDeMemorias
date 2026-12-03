@@ -552,7 +552,7 @@ MonoBehaviour:
   m_text: <  MINIJUEGOS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
-  m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: e1f3886a054f3f240aeafc162628c43d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -716,9 +716,57 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 23515044205835692, guid: 8961f30c744a93a4cbd2d82ccc816593, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4292604151
+      objectReference: {fileID: 0}
+    - target: {fileID: 1580617600779250438, guid: 8961f30c744a93a4cbd2d82ccc816593, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4292604151
+      objectReference: {fileID: 0}
+    - target: {fileID: 1836686715932814652, guid: 8961f30c744a93a4cbd2d82ccc816593, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4292604151
+      objectReference: {fileID: 0}
+    - target: {fileID: 1868435342082951033, guid: 8961f30c744a93a4cbd2d82ccc816593, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4292604151
+      objectReference: {fileID: 0}
+    - target: {fileID: 3585983858597740647, guid: 8961f30c744a93a4cbd2d82ccc816593, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4292604151
+      objectReference: {fileID: 0}
+    - target: {fileID: 4600109638999101593, guid: 8961f30c744a93a4cbd2d82ccc816593, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4287945195
+      objectReference: {fileID: 0}
+    - target: {fileID: 4600109638999101593, guid: 8961f30c744a93a4cbd2d82ccc816593, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 5388291782592862292, guid: 8961f30c744a93a4cbd2d82ccc816593, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4292604151
+      objectReference: {fileID: 0}
+    - target: {fileID: 5661179400256574245, guid: 8961f30c744a93a4cbd2d82ccc816593, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4292604151
+      objectReference: {fileID: 0}
     - target: {fileID: 5880889814651798165, guid: 8961f30c744a93a4cbd2d82ccc816593, type: 3}
       propertyPath: m_Name
       value: Canvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 6992338072251444741, guid: 8961f30c744a93a4cbd2d82ccc816593, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4292604151
+      objectReference: {fileID: 0}
+    - target: {fileID: 7549995964011457309, guid: 8961f30c744a93a4cbd2d82ccc816593, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4292604151
+      objectReference: {fileID: 0}
+    - target: {fileID: 8106677452451221155, guid: 8961f30c744a93a4cbd2d82ccc816593, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4292604151
       objectReference: {fileID: 0}
     - target: {fileID: 9178905544871563147, guid: 8961f30c744a93a4cbd2d82ccc816593, type: 3}
       propertyPath: m_Pivot.x

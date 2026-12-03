@@ -10,6 +10,11 @@ public class MinigameSelectorController : MonoBehaviour
     [SerializeField] private Transform cardsContainer;
     [SerializeField] private GameObject cardPrefab;
     [SerializeField] private List<MinigameItemData> minigames = new List<MinigameItemData>();
+    // preparado para sonidos y musica
+    [SerializeField] private AudioSource musicSource;
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip selectorMusic;
+    [SerializeField] private AudioClip selectCardSfx;
 
     public string MainMenuSceneName
     {
@@ -46,6 +51,8 @@ public class MinigameSelectorController : MonoBehaviour
         }
 
         SetupCards();
+        // preparado para sonidos y musica
+        GameAudioHooks.PlayMusic(musicSource, selectorMusic);
     }
 
     [ContextMenu("Actualizar Tarjetas")]

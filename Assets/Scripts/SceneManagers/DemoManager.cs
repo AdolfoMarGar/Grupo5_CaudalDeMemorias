@@ -12,10 +12,17 @@ public class DemoManager : GameplayManager
     [SerializeField] private TreeMinigame treeMinigame;
     [SerializeField] private BarCardGameController cardScript;
     [SerializeField] private Canvas canvaCard;
+    // preparado para sonidos y musica
+    [SerializeField] private AudioSource musicSource;
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip demoMusic;
+    [SerializeField] private AudioClip interactSfx;
     protected override void Start()
     {
         Debug.Log("Iniciando DemoManager");
         base.Start();
+        // preparado para sonidos y musica
+        GameAudioHooks.PlayMusic(musicSource, demoMusic);
         treeMinigame.gameObject.SetActive(false);
 
         

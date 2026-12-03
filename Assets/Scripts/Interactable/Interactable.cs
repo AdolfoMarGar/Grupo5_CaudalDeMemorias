@@ -105,6 +105,7 @@ public class Interactable : MonoBehaviour
 
     public virtual void Interact()
     {
+        if (Time.timeScale == 0f) return;
         //Debug.Log("Interactuando con objeto genérico ID : " + id);
         OnClicked?.Invoke(this);
     }

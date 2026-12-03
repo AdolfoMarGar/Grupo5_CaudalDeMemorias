@@ -24,6 +24,14 @@ public class AljibeGameController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI endTitleText;
     [SerializeField] private TextMeshProUGUI endSubtitleText;
     [SerializeField] private Button retryButton;
+    // preparado para sonidos y musica
+    [SerializeField] private AudioSource musicSource;
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip minigameMusic;
+    [SerializeField] private AudioClip waterDropSfx;
+    [SerializeField] private AudioClip trashHitSfx;
+    [SerializeField] private AudioClip contaminationSfx;
+    [SerializeField] private AudioClip victorySfx;
 
     private int cleanWaterCount;
     private int contaminationCount;
@@ -225,6 +233,8 @@ public class AljibeGameController : MonoBehaviour
 
         if (victory)
         {
+            // preparado para sonidos y musica
+            GameAudioHooks.PlaySfx(sfxSource, victorySfx);
             Debug.Log("Victoria en Aljibe 1");
         }
 
