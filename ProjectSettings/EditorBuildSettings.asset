@@ -47,5 +47,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Prologo.unity
     guid: d30d70a8f77e72c4a91b439c864a504c
+  - enabled: 1
+    path: Assets/Scenes/Minigames/MolinetTetrisMinigame.unity
+    guid: 439d1aa4632f07541b83929b508733a2
+  - enabled: 1
+    path: Assets/Scenes/Minigames/SeniaRhythmMinigame.unity
+    guid: b93d79f83958eba4da7ee9d67260cb94
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
