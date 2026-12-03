@@ -3,12 +3,15 @@ using UnityEngine;
 
 public class Glyphs : TreeInteractable
 {
+    [Header("Sprites del glifo")]
+    [SerializeField] private Sprite spriteOff;
+    [SerializeField] private Sprite spriteOn;
+
     private bool glowing = false; // Variable para controlar si el glifo está brillando
+
     public override void Interact()
     {
         base.Interact(); // Opcional: ejecuta primero lo que tuviera la base
-
-
     }
 
     public void GlowGlyph()
@@ -22,14 +25,17 @@ public class Glyphs : TreeInteractable
 
             if (glowing)
             {
-                sr.color = Color.yellow; // Se enciende (amarillo)
+                if (spriteOn != null)
+                    sr.sprite = spriteOn;
             }
             else
             {
-                sr.color = defaultColor; // Se apaga (color original)
+                if (spriteOff != null)
+                    sr.sprite = spriteOff;
             }
         }
     }
+
     public void FlashRed(float duracion = 0.3f)
     {
         StartCoroutine(RutinaParpadeoRojo(duracion));
@@ -42,21 +48,22 @@ public class Glyphs : TreeInteractable
 
         if (sr != null)
         {
-            Color colorPrevio = sr.color; // Guardamos el color que tenía justo antes del fallo
             sr.color = Color.red;
 
             yield return new WaitForSeconds(duracion);
 
-            sr.color = colorPrevio; // Restauramos su color original
+            sr.color = Color.white; // Restauramos su color original
         }
     }
+
     public bool IsGlowing()
     {
         return glowing;
     }
+
     public bool EnableBoxCollider2D(bool enable)
     {
-        var col = GetComponent<BoxCollider2D>();
+        var col = GetComponent<Collider2D>();
         if (col != null)
         {
             col.enabled = enable;

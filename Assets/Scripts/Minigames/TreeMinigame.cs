@@ -22,6 +22,14 @@ public class TreeMinigame : MonoBehaviour
     private void Awake()
     {
         RegistrarEventosInteractables();
+        foreach (var glyph in glyphs)
+        {
+            if (glyph != null)
+            {
+                glyph.SetActive(false);
+                glyph.EnableBoxCollider2D(false);
+            }
+        }
     }
     private void OnEnable()
     {
@@ -50,7 +58,7 @@ public class TreeMinigame : MonoBehaviour
         }
         foreach (var glyph in glyphs)
         {
-            if (glyph != null) glyph.SetActive(false);
+            if (glyph != null) glyph.gameObject.GetComponent<Collider2D>().enabled = false;
         }
     }
     private void RegistrarEventosInteractables()
@@ -106,13 +114,15 @@ public class TreeMinigame : MonoBehaviour
     public void ManejarInteractable(Interactable objetoClickeado)
     {
         Debug.Log("Se hizo clic en un objeto interactuable: " + objetoClickeado.name);
-        if (objetoClickeado is TreeBranch)
+        if (objetoClickeado is TreeBranch treeBranch)
         {
+            treeBranch.SetActive(false);
             //Debug.Log("Se hizo clic en un TreeBranch: " + objetoClickeado.name);
             treeCount--;
         }
-        else if (objetoClickeado is DirtSpots)
+        else if (objetoClickeado is DirtSpots dirtSpot)
         {
+            dirtSpot.SetActive(false);
             //Debug.Log("Se hizo clic en un DirtSpots: " + objetoClickeado.name);
             dirtCount--;
         }

@@ -29,7 +29,7 @@ public class Interactable : MonoBehaviour
 
         if (this.active == false && sr != null)
         {
-            sr.color = Color.gray;
+            //sr.color = Color.gray;
         }
         if (active == false)
         {
