@@ -11,6 +11,8 @@ public class TreeMinigame : MonoBehaviour
     [SerializeField] private List<TreeBranch> treeBranch = new List<TreeBranch>();
     [SerializeField] private List<DirtSpots> dirtSpots = new List<DirtSpots>();
     [SerializeField] private List<Glyphs> glyphs = new List<Glyphs>();
+    public bool ramasLimpias = false;
+    public int fallosGlyphs = 0;
     int glyphPosition = 0;
 
     private List<int> idsAleatorios = new List<int>();
@@ -139,7 +141,7 @@ public class TreeMinigame : MonoBehaviour
             else
             {
                 Debug.Log("Glyph incorrecto. Reiniciando secuencia.");
-                
+                fallosGlyphs++;
                 glyphPosition = 0;
                 foreach (var glyph in glyphs)
                 {
@@ -200,6 +202,7 @@ public class TreeMinigame : MonoBehaviour
 
         if (glyphsActivated == false && treeCount <= 0 && dirtCount <= 0)
         {
+            ramasLimpias = true;
             //Debug.Log("Se han completado todas las tareas del minijuego del árbol. Activando Glyphs.");
             foreach (var glyph in glyphs)
             {

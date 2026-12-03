@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VectorGraphics;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Prologo : MonoBehaviour
 {
@@ -28,6 +30,9 @@ public class Prologo : MonoBehaviour
     [SerializeField] private TextScreen textScreenFondoNegro;
     [SerializeField] private TextScreen textScreenFondoBlanco;
     [SerializeField] private Camera cam;
+    [SerializeField] private TreeMinigame treeMinigame;
+    [SerializeField] private Camera normalCamera;
+    [SerializeField] private Camera secondaryCamera;
     private enum CloseUp
     {
         Ninguno = -1, 
@@ -46,8 +51,16 @@ public class Prologo : MonoBehaviour
         //canvaFondoNegro.gameObject.SetActive(false);
         ab.gameObject.SetActive(false);
         arbol.gameObject.SetActive(false);
+        secondaryCamera.enabled = false;
         StartCoroutine(SecuenciaPrologo());
 
+
+    }
+    public void ToggleCamera()
+    {
+        bool useSecondary = secondaryCamera != null && !secondaryCamera.enabled;
+        if (secondaryCamera != null) secondaryCamera.enabled = useSecondary;
+        if (normalCamera != null) normalCamera.enabled = !useSecondary;
     }
 
     // Update is called once per frame
@@ -99,7 +112,7 @@ public class Prologo : MonoBehaviour
         mc.gameObject.GetComponent<SpriteRenderer>().flipX = true;
 
         yield return Hablar(mc, CloseUp.Mc, 10, true);//texto mc
-        StartCoroutine(CorrerMcAlAb());//corre al abuelo mientras texto mc
+        yield return StartCoroutine(CorrerMcAlAb());//corre al abuelo
         yield return Hablar(mc, CloseUp.Mc, 11, true);
         yield return Hablar(ab, CloseUp.Ab, 1, true);//texto abuelo
         yield return StartCoroutine(SepararMcAlAb());//
@@ -139,7 +152,7 @@ public class Prologo : MonoBehaviour
         //Pantalla en  amarillo
         yield return StartCoroutine(FundidoNegroSprite(cuadradoAmarillo, 1f, 1.5f));//fundido a amarillo
 
-        yield return TextoNegro(37);
+        yield return TextoBlanco(37);
         //Desfundio de amarillo 
         CentrarCamaraEnX(cam, arbol.gameObject.transform);        //se centra en arbol
 
@@ -161,6 +174,13 @@ public class Prologo : MonoBehaviour
         yield return CorrerMcAlArbol();
         //flash into fundido a a marillo
         yield return StartCoroutine(FundidoNegroSprite(cuadradoAmarillo, 1f, 1.5f));//fundido a negro
+        yield return StartCoroutine(FundidoNegroSprite(cuadradoAmarillo, 0f, 1.5f));//fundido a negro
+
+        ToggleCamera();
+        yield return new WaitUntil(() => treeMinigame.ended);
+        ToggleCamera();
+        SceneManager.LoadScene("Pueblo");
+
     }
     IEnumerator CorrerMcAlArbol()
     {
