@@ -146,7 +146,7 @@ public class Prologo : MonoBehaviour
 
         yield return new WaitForSeconds(1f);
 
-        yield return Hablar(mc, CloseUp.Mc, true); // mc [6]
+        yield return Hablar(mc, CloseUp.Mc); // mc [6]
                                                    //!TO DO¡ Mc se gira lentamente, incrédula, hacia su Iaio (hacer giro lento / animación de sorpresa)
         animatorMc.BaseL();
 
@@ -158,36 +158,40 @@ public class Prologo : MonoBehaviour
         animatorMc.BaseL();
         //!TO DO¡ Mc abraza al Iaio con energía y él la rodea con ternura (animación de abrazo mutuo)
 
-        yield return Hablar(mc, CloseUp.Mc, true); // mc [8]
-        yield return Hablar(ab, CloseUp.Ab, true); // ab [1]
+        yield return Hablar(mc, CloseUp.Mc); // mc [8]
+        yield return Hablar(ab, CloseUp.Ab); // ab [1]
 
         // Mc se aparta un poco del abrazo, aún sujetando al Iaio por los brazos
         yield return StartCoroutine(SepararMcAlAb());
 
-        yield return Hablar(mc, CloseUp.Mc, true); // mc [9]
-        yield return Hablar(ab, CloseUp.Ab, true); // ab [2]
+        yield return Hablar(mc, CloseUp.Mc); // mc [9]
+        yield return Hablar(ab, CloseUp.Ab); // ab [2]
                                                    //!TO DO¡ El Iaio la observa en silencio con una sonrisa; Mc mantiene la mirada expectante y confusa (pausa / expresiones)
-        yield return Hablar(ab, CloseUp.Ab, true); // ab [3]
-        yield return Hablar(mc, CloseUp.Mc, true); // mc [10]
+        yield return Hablar(ab, CloseUp.Ab); // ab [3]
+        yield return Hablar(mc, CloseUp.Mc); // mc [10]
                                                    //!TO DO¡ El Iaio ríe con ternura y posa una mano sobre la cabeza de la niña (animación abuelo)
                                                    //!TO DO¡ El Iaio mira al árbol tras Mc (orientar/animar vista del abuelo)
-        yield return Hablar(ab, CloseUp.Ab, true); // ab [4]
-        yield return Hablar(mc, CloseUp.Mc, true); // mc [11]
-        yield return Hablar(ab, CloseUp.Ab, true); // ab [5]
+        yield return Hablar(ab, CloseUp.Ab); // ab [4]
+        yield return Hablar(mc, CloseUp.Mc); // mc [11]
+        yield return Hablar(ab, CloseUp.Ab); // ab [5]
 
-        //!TO DO¡ El Iaio camina lentamente hacia el árbol mientras Mc permanece quieta observándolo (mover a 'ab' hacia el árbol)
-        yield return Hablar(ab, CloseUp.Ab, true); // ab [6]
+        // El Iaio camina lentamente hacia el árbol mientras Mc permanece quieta observándolo
+        yield return StartCoroutine(AndarAbAlArbol());
+        yield return Hablar(ab, CloseUp.Ab); // ab [6]
 
-        //!TO DO¡ Mc se acerca al árbol y a su Iaio (mover a 'mc' hacia el árbol/abuelo)
-        yield return Hablar(mc, CloseUp.Mc, true); // mc [12]
+        // Mc se acerca al árbol y a su Iaio colocándose detrás de él
+        yield return StartCoroutine(AcercarMcDetrasDeAb());
+        yield return Hablar(mc, CloseUp.Mc); // mc [12]
                                                    //!TO DO¡ El Iaio no aparta la mirada del árbol, sus ojos se tornan un poco cristalinos (expresión / retrato)
-        yield return Hablar(ab, CloseUp.Ab, true); // ab [7]
+        yield return Hablar(ab, CloseUp.Ab); // ab [7]
                                                    //!TO DO¡ Mc mira a su alrededor, apenada (animación de mirar alrededor)
-        yield return Hablar(mc, CloseUp.Mc, true); // mc [13]
-        yield return Hablar(ab, CloseUp.Ab, true); // ab [8]
+        yield return Hablar(mc, CloseUp.Mc); // mc [13]
+        yield return Hablar(ab, CloseUp.Ab); // ab [8]
 
-        //!TO DO¡ Mientras su Iaio le sonríe, Mc no puede parar de temblar (efecto/animación de temblor en 'mc')
+        // Mientras su Iaio le sonríe, Mc no puede parar de temblar (±0.01 en X durante 2s)
+        yield return StartCoroutine(TemblarMc(2f, 0.01f));
         yield return Hablar(mc, CloseUp.Mc); // mc [14]
+
                                              //!TO DO¡ Mc se lanza una vez más en brazos de su Iaio llorando desconsoladamente (mover 'mc' al abuelo y animación de abrazo/llanto)
 
         // Fundido a negro
@@ -227,6 +231,7 @@ public class Prologo : MonoBehaviour
 
         //!TO DO¡ El olivo emite una tenue luz (activar brillo/partículas/luz en el árbol)
         yield return Hablar(mc, CloseUp.Mc); // mc [20]
+        animatorAb.BaseL();
         yield return Hablar(ab, CloseUp.Ab); // ab [10]
         yield return Hablar(mc, CloseUp.Mc); // mc [21]
         yield return Hablar(ab, CloseUp.Ab); // ab [11]
@@ -236,6 +241,7 @@ public class Prologo : MonoBehaviour
 
         // Mc se acerca al árbol
         animatorMc.AndarR();
+        animatorAb.BaseR();
         yield return CorrerMcAlArbol();
         animatorMc.BaseR();
 
@@ -244,11 +250,11 @@ public class Prologo : MonoBehaviour
         ToggleCamera(); // Cambio a pantalla de minijuego
 
         yield return StartCoroutine(FundidoBloque(CirculoAmarilloArbol, 0f, 1.5f));
-        yield return Hablar(ab, CloseUp.Ab, false, 16); // texto abuelo
+        yield return Hablar(ab, CloseUp.Ab,false ,16); // texto abuelo
 
         yield return new WaitUntil(() => treeMinigame.ramasLimpias);
 
-        yield return Hablar(mc, CloseUp.Mc, false, 28); // texto mc
+        yield return Hablar(mc, CloseUp.Mc,false ,28); // texto mc
         yield return Hablar(ab, CloseUp.Ab, false, 17); // texto abuelo
 
         // Mientras el minijuego no haya terminado, avisa cada vez que fallosGlyphs sea un múltiplo nuevo de 3
@@ -617,5 +623,95 @@ public class Prologo : MonoBehaviour
         tr.localScale = new Vector3(escalaObjetivo, escalaObjetivo, zInicial);
         colorBase.a = 1f;
         circulo.color = colorBase;
+    }
+    IEnumerator AndarAbAlArbol()
+    {
+        animatorMc.BaseR();
+        float velocidad = 1.8f; // Paso lento del abuelo
+                                // Se detiene un poco a la izquierda del árbol mirando hacia él
+        Vector3 destino = new Vector3(
+            arbol.transform.position.x - 2.5f,
+            ab.transform.position.y,
+            ab.transform.position.z
+        );
+
+        if (animatorAb != null)
+        {
+            if (destino.x >= ab.transform.position.x) animatorAb.AndarR();
+            else animatorAb.AndarL();
+        }
+
+        while (Mathf.Abs(ab.transform.position.x - destino.x) > 0.01f)
+        {
+            ab.transform.position = Vector3.MoveTowards(
+                ab.transform.position,
+                destino,
+                velocidad * Time.deltaTime
+            );
+            yield return null;
+        }
+
+        ab.transform.position = destino;
+
+        if (animatorAb != null)
+        {
+            if (arbol.transform.position.x >= ab.transform.position.x) animatorAb.BaseR();
+            else animatorAb.BaseL();
+        }
+    }
+
+    IEnumerator AcercarMcDetrasDeAb()
+    {
+        float velocidad = 2.2f;
+        // Se coloca ligeramente detrás del abuelo (a su izquierda, asumiendo que ambos miran al árbol a la derecha)
+        float offsetDetras = (arbol.transform.position.x >= ab.transform.position.x) ? -0.8f : 0.8f;
+        Vector3 destino = new Vector3(
+            ab.transform.position.x + offsetDetras,
+            mc.transform.position.y,
+            mc.transform.position.z
+        );
+
+        if (animatorMc != null)
+        {
+            if (destino.x >= mc.transform.position.x) animatorMc.AndarR();
+            else animatorMc.AndarL();
+        }
+
+        while (Mathf.Abs(mc.transform.position.x - destino.x) > 0.01f)
+        {
+            mc.transform.position = Vector3.MoveTowards(
+                mc.transform.position,
+                destino,
+                velocidad * Time.deltaTime
+            );
+            yield return null;
+        }
+
+        mc.transform.position = destino;
+
+        if (animatorMc != null)
+        {
+            if (ab.transform.position.x >= mc.transform.position.x) animatorMc.BaseR();
+            else animatorMc.BaseL();
+        }
+    }
+
+    IEnumerator TemblarMc(float duracion = 2f, float amplitud = 0.001f)
+    {
+        Vector3 posBase = mc.transform.position;
+        float tiempo = 0f;
+
+        while (tiempo < duracion)
+        {
+            // Oscilación rápida en X entre -amplitud y +amplitud
+            float offsetX = Mathf.Sin(tiempo * 45f) * amplitud;
+            mc.transform.position = new Vector3(posBase.x + offsetX, posBase.y, posBase.z);
+
+            tiempo += Time.deltaTime;
+            yield return null;
+        }
+
+        // Restauramos su posición exacta al terminar
+        mc.transform.position = posBase;
     }
 }
