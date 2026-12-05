@@ -1653,7 +1653,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4283190463
+    rgba: 4284071897
   m_fontColor: {r: 0.85, g: 0.75, b: 0.35, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -3058,6 +3058,10 @@ MonoBehaviour:
     sceneName: MolinetTetrisMinigame
     thumbnail: {fileID: 0}
     isUnlocked: 1
+  musicSource: {fileID: 0}
+  sfxSource: {fileID: 0}
+  selectorMusic: {fileID: 0}
+  selectCardSfx: {fileID: 0}
 --- !u!114 &507839494
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6995,7 +6999,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4283190463
+    rgba: 4284071897
   m_fontColor: {r: 0.85, g: 0.75, b: 0.35, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -11051,8 +11055,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "<  VOLVER AL MEN\xDA"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
-  m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 015f163d3dd00b345a2f0e8ecebb0205, type: 2}
+  m_sharedMaterial: {fileID: 6089729962151287127, guid: 015f163d3dd00b345a2f0e8ecebb0205, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

@@ -34,6 +34,7 @@ public class Prologo : MonoBehaviour
     [SerializeField] private TreeMinigame treeMinigame;
     [SerializeField] private Camera normalCamera;
     [SerializeField] private Camera secondaryCamera;
+    [SerializeField] private GameObject luzPostMinigame;
     public bool mcAndando = true;
     public bool abAndando = true;
     public bool mcJuntos = true;
@@ -61,6 +62,7 @@ public class Prologo : MonoBehaviour
         arbol.gameObject.SetActive(false);
         secondaryCamera.enabled = false;
         StartCoroutine(SecuenciaPrologo());
+        luzPostMinigame.SetActive(false);
 
 
     }
@@ -246,15 +248,18 @@ public class Prologo : MonoBehaviour
         animatorMc.BaseR();
 
         // Círculo de luz amarilla crece desde el árbol cubriendo la pantalla
-        yield return StartCoroutine(LuzCrecienteWaves(CirculoAmarilloArbol, 50, 4));
+        yield return StartCoroutine(LuzCreciente(CirculoAmarilloArbol, 50, 4));
+        if (treeMinigame != null) treeMinigame.textOngoing = true;
+
         ToggleCamera(); // Cambio a pantalla de minijuego
 
         yield return StartCoroutine(FundidoBloque(CirculoAmarilloArbol, 0f, 1.5f));
+
         yield return Hablar(ab, CloseUp.Ab,false ,16); // texto abuelo
 
         yield return new WaitUntil(() => treeMinigame.ramasLimpias);
 
-        yield return Hablar(mc, CloseUp.Mc,false ,28); // texto mc
+        yield return Hablar(mc, CloseUp.Mc,false ,29); // texto mc
         yield return Hablar(ab, CloseUp.Ab, false, 17); // texto abuelo
 
         // Mientras el minijuego no haya terminado, avisa cada vez que fallosGlyphs sea un múltiplo nuevo de 3
@@ -262,7 +267,7 @@ public class Prologo : MonoBehaviour
         while (!treeMinigame.ended)
         {
             int fallosActuales = treeMinigame.fallosGlyphs;
-            if (fallosActuales > 0 && fallosActuales % 3 == 0 && fallosActuales != ultimoAvisoFallos)
+            if (fallosActuales > 0 && fallosActuales % 5 == 0 && fallosActuales != ultimoAvisoFallos)
             {
                 ultimoAvisoFallos = fallosActuales;
                 yield return Hablar(ab, CloseUp.Ab, false, 18);
@@ -270,9 +275,14 @@ public class Prologo : MonoBehaviour
             yield return null;
         }
         yield return new WaitUntil(() => treeMinigame.ended);
+        yield return Hablar(ab, CloseUp.Ab, false, 19); // texto abuelo
+        yield return StartCoroutine(FundidoBloque(cuadradoAmarillo, 1f, 1.5f));
 
-        //!TO DO¡ Fade Out de vuelta a [ LA RUTA - ÁRBOL CENTENARIO ] y cambiar sprite/estado del olivo a brillante y sano
+        //!TO DO¡ Cambiar sprite/estado del olivo a brillante y sano
         ToggleCamera();
+        StartCoroutine(PulsoLuz(luzPostMinigame, 3f, 2f));
+        yield return StartCoroutine(FundidoBloque(cuadradoAmarillo, 0f, 1.5f));
+
 
         yield return Hablar(mc, CloseUp.Mc); // mc [24]
         yield return Hablar(ab, CloseUp.Ab); // ab [13]
@@ -287,10 +297,7 @@ public class Prologo : MonoBehaviour
         yield return Hablar(mc, CloseUp.Mc); // mc [27]
 
         //!TO DO¡ MUSIC IN [ INTRO BG ] (iniciar música de introducción)
-        // Mc camina hacia la izquierda mientras su Iaio la observa
-        animatorMc.AndarL();
-        //!TO DO¡ Desplazar realmente la posición de Mc hacia la izquierda (actualmente solo reproduce la animación durante 1.5s)
-        yield return new WaitForSeconds(1.5f);
+      
         animatorMc.BaseL();
 
         yield return Hablar(ab, CloseUp.Ab); // ab [15]
@@ -298,8 +305,15 @@ public class Prologo : MonoBehaviour
         //!TO DO¡ La niña se gira sonriendo y le tiende la mano a su Iaio (girar hacia ab y animación)
         yield return Hablar(mc, CloseUp.Mc); // mc [28]
 
-        //!TO DO¡ El Iaio toma la mano de su nieta y caminan juntos hacia Benlloch (animación y desplazamiento conjunto)
-        //!TO DO¡ CAMERA VERTICAL [ TÍTULO ] (movimiento vertical de cámara hacia el título)
+        yield return StartCoroutine(AcercarMcAlAbueloParaIrse());
+
+        // 2. Se van andando juntos
+        StartCoroutine(CaminarJuntosIzquierda(10f, 2.2f));
+        yield return new WaitForSeconds(1.5f); // Breve margen para verlos caminar juntos antes del fundido
+
+        yield return StartCoroutine(FundidoBloque(cuadradoNegro, 1f, 1.5f)); // Fundido a negro
+
+        SceneManager.LoadScene("Pueblo");
         yield return StartCoroutine(FundidoBloque(cuadradoNegro, 1f, 1.5f)); // Fundido a negro
 
         SceneManager.LoadScene("Pueblo");
@@ -576,12 +590,10 @@ public class Prologo : MonoBehaviour
         }
     }
 
-    public IEnumerator LuzCrecienteWaves(
-        SpriteRenderer circulo,
-        float escalaObjetivo = 60f,
-        float duracion = 5.5f,
-        float frecuenciaOndas = 5f,
-        float amplitudOnda = 0.3f)
+    public IEnumerator LuzCreciente(
+    SpriteRenderer circulo,
+    float escalaObjetivo = 60f,
+    float duracion = 5.5f)
     {
         if (circulo == null) yield break;
 
@@ -606,14 +618,7 @@ public class Prologo : MonoBehaviour
             tiempo += Time.deltaTime;
             float t = Mathf.Clamp01(tiempo / duracionSegura);
 
-            // Avance base lento y progresivo hasta escalaObjetivo
-            float escalaBase = Mathf.Lerp(0f, escalaObjetivo, t);
-
-            // Olas marcadas: sube un poco y baja un pelín mientras crece
-            float atenuacion = Mathf.Lerp(1f, 0.45f, t);
-            float onda = Mathf.Sin(t * frecuenciaOndas * Mathf.PI * 2f) * amplitudOnda * atenuacion;
-
-            float escalaActual = Mathf.Max(0f, escalaBase * (1f + onda));
+            float escalaActual = Mathf.Lerp(0f, escalaObjetivo, t);
             tr.localScale = new Vector3(escalaActual, escalaActual, zInicial);
 
             yield return null;
@@ -713,5 +718,88 @@ public class Prologo : MonoBehaviour
 
         // Restauramos su posición exacta al terminar
         mc.transform.position = posBase;
+    }
+    IEnumerator AcercarMcAlAbueloParaIrse()
+    {
+        float velocidad = 2.5f;
+        Vector3 destino = new Vector3(
+            ab.transform.position.x - 0.57f,
+            mc.transform.position.y,
+            mc.transform.position.z
+        );
+
+        if (animatorMc != null) animatorMc.AndarL();
+
+        while (Mathf.Abs(mc.transform.position.x - destino.x) > 0.01f)
+        {
+            mc.transform.position = Vector3.MoveTowards(
+                mc.transform.position,
+                destino,
+                velocidad * Time.deltaTime
+            );
+            yield return null;
+        }
+
+        mc.transform.position = destino;
+    }
+
+    IEnumerator CaminarJuntosIzquierda(float distancia = 10f, float velocidad = 2.2f)
+    {
+        Vector3 destinoMc = new Vector3(
+            mc.transform.position.x - distancia,
+            mc.transform.position.y,
+            mc.transform.position.z
+        );
+        Vector3 destinoAb = new Vector3(
+            ab.transform.position.x - distancia,
+            ab.transform.position.y,
+            ab.transform.position.z
+        );
+
+        if (animatorMc != null) animatorMc.JuntosL();
+        if (animatorAb != null) animatorAb.JuntosL();
+
+        while (Mathf.Abs(mc.transform.position.x - destinoMc.x) > 0.01f ||
+               Mathf.Abs(ab.transform.position.x - destinoAb.x) > 0.01f)
+        {
+            mc.transform.position = Vector3.MoveTowards(
+                mc.transform.position,
+                destinoMc,
+                velocidad * Time.deltaTime
+            );
+            ab.transform.position = Vector3.MoveTowards(
+                ab.transform.position,
+                destinoAb,
+                velocidad * Time.deltaTime
+            );
+            yield return null;
+        }
+
+        mc.transform.position = destinoMc;
+        ab.transform.position = destinoAb;
+    }
+    IEnumerator PulsoLuz(GameObject luz, float incrementoEscala = 3f, float velocidad = 2f)
+    {
+        luzPostMinigame.SetActive(true);
+
+        if (luz == null) yield break;
+
+        luz.SetActive(true);
+        Transform tr = luz.transform;
+        Vector3 escalaOriginal = tr.localScale;
+        float tiempo = 0f;
+
+        while (luz != null && luz.activeInHierarchy)
+        {
+            tiempo += Time.deltaTime * velocidad;
+            // Mathf.PingPong oscila continuamente entre 0 y incrementoEscala (0 -> 3 -> 0)
+            float offset = Mathf.PingPong(tiempo, incrementoEscala);
+            tr.localScale = new Vector3(
+                escalaOriginal.x + offset,
+                escalaOriginal.y + offset,
+                escalaOriginal.z
+            );
+            yield return null;
+        }
     }
 }

@@ -1506,9 +1506,9 @@ GameObject:
   - component: {fileID: 3829539486941679903}
   - component: {fileID: 1154900820915299196}
   - component: {fileID: 7080290507716275850}
-  - component: {fileID: 185084747065893877}
   - component: {fileID: 1834093117333230098}
   - component: {fileID: 1229416596366620192}
+  - component: {fileID: 2044553920576642238}
   m_Layer: 0
   m_Name: Square (4)
   m_TagString: Untagged
@@ -1612,52 +1612,6 @@ MonoBehaviour:
   spriteOff: {fileID: -1708214645788196140, guid: 891516a53ff42fd499107f9bbc35afe7, type: 3}
   spriteOn: {fileID: 53413394131914114, guid: 850dee1969248674aaa795156e37aab5, type: 3}
   sonidoGlyph: {fileID: 1229416596366620192}
---- !u!61 &185084747065893877
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4130280240833598948}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.82857144, y: 1.1904762}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.82857144, y: 1.1904762}
-  m_EdgeRadius: 0
 --- !u!82 &1834093117333230098
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1769,6 +1723,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ReproductorSonido
   sonidoParaReproducir: {fileID: 8300000, guid: d22eea71d7983ce49a7bf7f2a4908ea8, type: 3}
   volumen: 1
+--- !u!58 &2044553920576642238
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4130280240833598948}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.0000038146973, y: -0.00000011920929}
+  m_Radius: 1
 --- !u!1 &4174999141768557011
 GameObject:
   m_ObjectHideFlags: 0
@@ -2175,9 +2165,9 @@ GameObject:
   - component: {fileID: 3540001869235974624}
   - component: {fileID: 4404453289246255328}
   - component: {fileID: 8223630021325214778}
-  - component: {fileID: 5375168527917222679}
   - component: {fileID: 5750161641784305820}
   - component: {fileID: 7870197300952692057}
+  - component: {fileID: 5058464640049668128}
   m_Layer: 0
   m_Name: Square (2)
   m_TagString: Untagged
@@ -2281,52 +2271,6 @@ MonoBehaviour:
   spriteOff: {fileID: -4252631529530811297, guid: 2e9067aba1538434380a3239353e351d, type: 3}
   spriteOn: {fileID: 1445399489535218086, guid: 6322ff21513e3f1488e6bd00ffa81cf4, type: 3}
   sonidoGlyph: {fileID: 7870197300952692057}
---- !u!61 &5375168527917222679
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5158677936825606839}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.9714286, y: 1.0857143}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.9714286, y: 1.0857143}
-  m_EdgeRadius: 0
 --- !u!82 &5750161641784305820
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2438,6 +2382,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ReproductorSonido
   sonidoParaReproducir: {fileID: 8300000, guid: 6b8bc1acbc159064f813e97b69564f40, type: 3}
   volumen: 1
+--- !u!58 &5058464640049668128
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5158677936825606839}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.0000038146973, y: -0.00000011920929}
+  m_Radius: 1
 --- !u!1 &5396853728380237945
 GameObject:
   m_ObjectHideFlags: 0
@@ -2449,9 +2429,9 @@ GameObject:
   - component: {fileID: 4007937133382200964}
   - component: {fileID: 2061887149099922410}
   - component: {fileID: 6825064362975598972}
-  - component: {fileID: 7702992980167781784}
   - component: {fileID: 3860814313990436284}
   - component: {fileID: 2737173087895078308}
+  - component: {fileID: 5542936954435678753}
   m_Layer: 0
   m_Name: Square (1)
   m_TagString: Untagged
@@ -2555,52 +2535,6 @@ MonoBehaviour:
   spriteOff: {fileID: 3133111063043628815, guid: 99854563488961f4286afd32484f76d5, type: 3}
   spriteOn: {fileID: -3988288075543651426, guid: 0c375865a580d0743ad12d1e2977c42f, type: 3}
   sonidoGlyph: {fileID: 2737173087895078308}
---- !u!61 &7702992980167781784
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5396853728380237945}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5904762, y: 0.74285716}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1.5904762, y: 0.74285716}
-  m_EdgeRadius: 0
 --- !u!82 &3860814313990436284
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2712,6 +2646,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ReproductorSonido
   sonidoParaReproducir: {fileID: 8300000, guid: e3f1d84d9e859904abfb4bb4424fda2c, type: 3}
   volumen: 1
+--- !u!58 &5542936954435678753
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5396853728380237945}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: -0.0000011920929}
+  m_Radius: 1
 --- !u!1 &5468444846150734873
 GameObject:
   m_ObjectHideFlags: 0
@@ -2723,9 +2693,9 @@ GameObject:
   - component: {fileID: 4961369193014426734}
   - component: {fileID: 5191165396460322280}
   - component: {fileID: 291257325736660893}
-  - component: {fileID: 261073470144268054}
   - component: {fileID: 5447154168236919070}
   - component: {fileID: 7390483431415110394}
+  - component: {fileID: 2713084608893778164}
   m_Layer: 0
   m_Name: Square
   m_TagString: Untagged
@@ -2829,52 +2799,6 @@ MonoBehaviour:
   spriteOff: {fileID: -1742540931783497078, guid: 3adf6c42d73b82645a2f063979fbd84a, type: 3}
   spriteOn: {fileID: 5114563894818585115, guid: e1f5fddec4e975045be7907d0dfec4f6, type: 3}
   sonidoGlyph: {fileID: 7390483431415110394}
---- !u!61 &261073470144268054
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5468444846150734873}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.3428571, y: 1.6}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1.3428571, y: 1.6}
-  m_EdgeRadius: 0
 --- !u!82 &5447154168236919070
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2986,6 +2910,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ReproductorSonido
   sonidoParaReproducir: {fileID: 8300000, guid: 80a355d895c6cec4f9cc96e78d90998a, type: 3}
   volumen: 1
+--- !u!58 &2713084608893778164
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5468444846150734873}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.0000038146973, y: -0.000000834465}
+  m_Radius: 1
 --- !u!1 &5524280926430731994
 GameObject:
   m_ObjectHideFlags: 0
@@ -3970,9 +3930,9 @@ GameObject:
   - component: {fileID: 8619737307813793214}
   - component: {fileID: 7203533817136117755}
   - component: {fileID: 3841985626550555451}
-  - component: {fileID: 8491027564095260539}
   - component: {fileID: 7606457075380183117}
   - component: {fileID: 6966719722090781916}
+  - component: {fileID: 2627169427325893945}
   m_Layer: 0
   m_Name: Square (3)
   m_TagString: Untagged
@@ -4076,52 +4036,6 @@ MonoBehaviour:
   spriteOff: {fileID: -5889473544202112045, guid: b7c983b599393ae4ab0ca1ee78834741, type: 3}
   spriteOn: {fileID: 9212795814663481209, guid: fdd31d7ddc3162c41b5b05dbf828e21c, type: 3}
   sonidoGlyph: {fileID: 6966719722090781916}
---- !u!61 &8491027564095260539
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7570969855301818340}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.7047619, y: 1.3904762}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1.7047619, y: 1.3904762}
-  m_EdgeRadius: 0
 --- !u!82 &7606457075380183117
 AudioSource:
   m_ObjectHideFlags: 0
@@ -4233,6 +4147,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ReproductorSonido
   sonidoParaReproducir: {fileID: 8300000, guid: 2ce0fb2d57b8c4943bb014ca664582b7, type: 3}
   volumen: 1
+--- !u!58 &2627169427325893945
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7570969855301818340}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.0000038146973, y: -0.0000017881393}
+  m_Radius: 1
 --- !u!1 &8145549957245436943
 GameObject:
   m_ObjectHideFlags: 0
