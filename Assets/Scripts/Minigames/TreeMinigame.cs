@@ -45,6 +45,7 @@ public class TreeMinigame : MonoBehaviour
             {
                 glyph.SetActive(false);
                 glyph.EnableBoxCollider2D(false);
+                SetGlyphChildSpriteRenderer(glyph, false);
             }
         }
         //PropagarTextOngoingATodos(_textOngoing);
@@ -78,9 +79,27 @@ public class TreeMinigame : MonoBehaviour
 
         foreach (var glyph in glyphs)
         {
-            if (glyph != null) glyph.gameObject.GetComponent<Collider2D>().enabled = false;
+            if (glyph != null)
+            {
+                glyph.SetActive(false);
+                glyph.EnableBoxCollider2D(false);
+                SetGlyphChildSpriteRenderer(glyph, false);
+            }
         }
+    }
 
+    private void SetGlyphChildSpriteRenderer(Glyphs glyph, bool estado)
+    {
+        if (glyph == null) return;
+
+        foreach (Transform hijo in glyph.transform)
+        {
+            SpriteRenderer sr = hijo.GetComponent<SpriteRenderer>();
+            if (sr != null)
+            {
+                sr.enabled = estado;
+            }
+        }
     }
 
     private void PropagarTextOngoingATodos(bool estado)
@@ -89,8 +108,6 @@ public class TreeMinigame : MonoBehaviour
         {
             if (branch != null)
             {
-                // Aquí puedes llamar al método o propiedad que tenga TreeBranch para textOngoing
-                // Ejemplo: branch.SetTextOngoing(estado); o branch.textOngoing = estado;
                 branch.textOngoing = estado;
             }
         }
@@ -99,7 +116,8 @@ public class TreeMinigame : MonoBehaviour
         {
             if (dirt != null)
             {
-                // Ejemplo: dirt.SetTextOngoing(estado); o dirt.textOngoing = estado;
+                //dirtSpots.textOngoing = estado;
+
             }
         }
 
@@ -107,7 +125,7 @@ public class TreeMinigame : MonoBehaviour
         {
             if (glyph != null)
             {
-                // Ejemplo: glyph.SetTextOngoing(estado); o glyph.textOngoing = estado;
+                glyph.textOngoing = estado;
             }
         }
     }
@@ -232,7 +250,6 @@ public class TreeMinigame : MonoBehaviour
 
     void Update()
     {
-        // Respaldo por si se modifica _textOngoing desde el Inspector en tiempo de ejecución
         if (_textOngoing != _ultimoTextOngoing)
         {
             _ultimoTextOngoing = _textOngoing;
@@ -243,18 +260,11 @@ public class TreeMinigame : MonoBehaviour
         if (glyphsActivated == false && treeCount <= 0 && dirtCount <= 0)
         {
             ramasLimpias = true;
-            foreach (var glyph in glyphs)
-            {
-                if (glyph != null)
-                {
-                    glyph.SetActive(true);
-                    glyph.EnableBoxCollider2D(true);
-                }
-            }
             GenerarIdsAleatorios(glyphs.Count);
             StartCoroutine(RutinaAlternarEstado());
             glyphsActivated = true;
         }
+
         if (glyphsActivated && glyphPosition >= glyphs.Count && !ended)
         {
             Debug.Log("Secuencia de Glyphs completada. Minijuego del árbol finalizado.");
@@ -264,27 +274,28 @@ public class TreeMinigame : MonoBehaviour
 
     private IEnumerator RutinaAlternarEstado()
     {
-        Debug.Log("Activando glifos");
+        Debug.Log("Esperando fin de diálogo para activar glifos...");
 
-        Debug.Log("textOngoing: " + textOngoing);
         yield return new WaitUntil(() => !textOngoing);
         yield return new WaitForSeconds(0.5f);
         yield return new WaitUntil(() => !textOngoing);
-        Debug.Log("textOngoing: " + textOngoing);
 
         foreach (var glyph in glyphs)
         {
-            if (glyph != null) glyph.EnableBoxCollider2D(false);
+            if (glyph != null)
+            {
+                glyph.SetActive(true);
+                glyph.EnableBoxCollider2D(false);
+                SetGlyphChildSpriteRenderer(glyph, true);
+            }
         }
 
-        int cont = 0;
         for (int i = 0; i < glyphs.Count; i++)
         {
-            glyphs[cont].GlowGlyph();
-            if (cont > 0)
-                glyphs[cont - 1].GlowGlyph();
+            glyphs[i].GlowGlyph();
+            if (i > 0)
+                glyphs[i - 1].GlowGlyph();
             yield return new WaitForSeconds(0.5f);
-            cont++;
         }
         glyphs[glyphs.Count - 1].GlowGlyph();
 
@@ -292,7 +303,6 @@ public class TreeMinigame : MonoBehaviour
         {
             if (glyph != null)
             {
-                glyph.SetActive(true);
                 glyph.EnableBoxCollider2D(true);
             }
         }

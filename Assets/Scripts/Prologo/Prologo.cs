@@ -93,8 +93,7 @@ public class Prologo : MonoBehaviour
 
     IEnumerator SecuenciaPrologo()
     {
-        //  Fundido desde negro inicial 
-
+        // Fundido desde negro inicial 
         yield return StartCoroutine(FundidoBloque(cuadradoNegro, 0f, 2f)); // Fundido a negro
 
         animatorMc.AndarR();
@@ -116,28 +115,28 @@ public class Prologo : MonoBehaviour
         });
 
         yield return StartCoroutine(IntroducirArbol()); // Aparece el árbol en escena y paramos el scroll
-        //  Mc se detiene en seco al presenciar el árbol
+                                                        // Mc se detiene en seco al presenciar el árbol
         animatorMc.BaseR();
 
         yield return Hablar(mc, CloseUp.Mc); // mc [3]
 
-        //  Mc camina lentamente hacia el árbol
+        // Mc camina lentamente hacia el árbol
         animatorMc.AndarR();
         yield return StartCoroutine(AndarMcAlArbol());
         animatorMc.BaseR();
-        //  Mc mira el árbol unos segundos en silencio y lo abraza sentidamente
+        //!TO DO¡ Mc mira el árbol unos segundos en silencio y lo abraza sentidamente (animación de abrazo)
 
         yield return new WaitForSeconds(1f);
         yield return StartCoroutine(FundidoBloque(cuadradoNegro, 1f, 1.5f)); // Fundido a negro
         yield return new WaitForSeconds(1f);
 
         yield return TextoNegro(); // mc [4]
-        //  Mc se aparta y mira hacia arriba, aún sosteniendo el tronco
+                                   //!TO DO¡ Mc se aparta y mira hacia arriba, aún sosteniendo el tronco (animación)
         yield return new WaitForSeconds(1f);
 
         yield return TextoNegro(); // mc [5]
-        //  Pausa larga en negro acompañada de música
-        //yield return new WaitForSeconds(2.5f);
+                                   //!TO DO¡ Pausa larga en negro acompañada de música (reproducir pista de audio y reactivar espera)
+                                   //yield return new WaitForSeconds(2.5f);
 
         Debug.Log("Activamos abuelo");
         ab.gameObject.SetActive(true); // Activamos abuelo en posición detrás de Mc
@@ -148,48 +147,48 @@ public class Prologo : MonoBehaviour
         yield return new WaitForSeconds(1f);
 
         yield return Hablar(mc, CloseUp.Mc, true); // mc [6]
-        //  Mc se gira lentamente, incrédula, hacia su Iaio
+                                                   //!TO DO¡ Mc se gira lentamente, incrédula, hacia su Iaio (hacer giro lento / animación de sorpresa)
         animatorMc.BaseL();
 
         yield return Hablar(mc, CloseUp.Mc, true); // mc [7]
 
-        //  Mc corre hacia el Iaio
+        // Mc corre hacia el Iaio
         animatorMc.AndarL();
         yield return StartCoroutine(CorrerMcAlAb());
         animatorMc.BaseL();
-        //  Mc abraza al Iaio con energía y él la rodea con ternura
+        //!TO DO¡ Mc abraza al Iaio con energía y él la rodea con ternura (animación de abrazo mutuo)
 
         yield return Hablar(mc, CloseUp.Mc, true); // mc [8]
         yield return Hablar(ab, CloseUp.Ab, true); // ab [1]
 
-        //  Mc se aparta un poco del abrazo, aún sujetando al Iaio por los brazos
+        // Mc se aparta un poco del abrazo, aún sujetando al Iaio por los brazos
         yield return StartCoroutine(SepararMcAlAb());
 
         yield return Hablar(mc, CloseUp.Mc, true); // mc [9]
         yield return Hablar(ab, CloseUp.Ab, true); // ab [2]
-        //  El Iaio la observa en silencio con una sonrisa; Mc mantiene la mirada expectante y confusa
+                                                   //!TO DO¡ El Iaio la observa en silencio con una sonrisa; Mc mantiene la mirada expectante y confusa (pausa / expresiones)
         yield return Hablar(ab, CloseUp.Ab, true); // ab [3]
         yield return Hablar(mc, CloseUp.Mc, true); // mc [10]
-        //  El Iaio ríe con ternura y posa una mano sobre la cabeza de la niña
-        //  El Iaio mira al árbol tras Mc
+                                                   //!TO DO¡ El Iaio ríe con ternura y posa una mano sobre la cabeza de la niña (animación abuelo)
+                                                   //!TO DO¡ El Iaio mira al árbol tras Mc (orientar/animar vista del abuelo)
         yield return Hablar(ab, CloseUp.Ab, true); // ab [4]
         yield return Hablar(mc, CloseUp.Mc, true); // mc [11]
         yield return Hablar(ab, CloseUp.Ab, true); // ab [5]
 
-        //  El Iaio camina lentamente hacia el árbol mientras Mc permanece quieta observándolo
+        //!TO DO¡ El Iaio camina lentamente hacia el árbol mientras Mc permanece quieta observándolo (mover a 'ab' hacia el árbol)
         yield return Hablar(ab, CloseUp.Ab, true); // ab [6]
 
-        //  Mc se acerca al árbol y a su Iaio
+        //!TO DO¡ Mc se acerca al árbol y a su Iaio (mover a 'mc' hacia el árbol/abuelo)
         yield return Hablar(mc, CloseUp.Mc, true); // mc [12]
-        //  El Iaio no aparta la mirada del árbol, sus ojos se tornan un poco cristalinos
+                                                   //!TO DO¡ El Iaio no aparta la mirada del árbol, sus ojos se tornan un poco cristalinos (expresión / retrato)
         yield return Hablar(ab, CloseUp.Ab, true); // ab [7]
-        //  Mc mira a su alrededor, apenada
+                                                   //!TO DO¡ Mc mira a su alrededor, apenada (animación de mirar alrededor)
         yield return Hablar(mc, CloseUp.Mc, true); // mc [13]
         yield return Hablar(ab, CloseUp.Ab, true); // ab [8]
 
-        //  Mientras su Iaio le sonríe, Mc no puede parar de temblar
+        //!TO DO¡ Mientras su Iaio le sonríe, Mc no puede parar de temblar (efecto/animación de temblor en 'mc')
         yield return Hablar(mc, CloseUp.Mc); // mc [14]
-        //  Mc se lanza una vez más en brazos de su Iaio llorando desconsoladamente
+                                             //!TO DO¡ Mc se lanza una vez más en brazos de su Iaio llorando desconsoladamente (mover 'mc' al abuelo y animación de abrazo/llanto)
 
         // Fundido a negro
         yield return StartCoroutine(FundidoBloque(cuadradoNegro, 1f, 1.5f));
@@ -203,7 +202,7 @@ public class Prologo : MonoBehaviour
         yield return StartCoroutine(FundidoBloque(cuadradoBlanco, 0f, 0.5f));
         yield return TextoNegro(); // mc [16]
 
-        //  Texto fading y 1er flash amarillo
+        //!TO DO¡ Texto fading antes del 1er flash amarillo (desvanecer texto en pantalla negra)
         yield return StartCoroutine(FundidoBloque(cuadradoAmarillo, 1f, 0.3f));
         yield return StartCoroutine(FundidoBloque(cuadradoAmarillo, 0f, 0.3f));
         yield return TextoNegro(); // mc [17]
@@ -215,16 +214,18 @@ public class Prologo : MonoBehaviour
 
         // Pantalla en amarillo
         yield return StartCoroutine(FundidoBloque(cuadradoAmarillo, 1f, 1.5f));
-        yield return TextoInteractable(mc, canvaFondoBlanco, textScreenFondoBlanco, -1); //texto de mc pero quiero letras negras en fondo amarillo
+        //!TO DO¡ Texto de mc con letras negras sobre fondo amarillo (ajustar color de fuente o TextScreen dedicado)
+        yield return TextoInteractable(mc, canvaFondoBlanco, textScreenFondoBlanco, -1); // mc [19]
 
         // Fundido desde amarillo [ LA RUTA - ÁRBOL CENTENARIO ]
-        CentrarCamaraEnX(cam, arbol.gameObject.transform); // La cámara se centra en el árbol
+        //!TO DO¡ Hacer que la cámara se mueva lentamente hacia el árbol en lugar de teletransportarse de golpe
+        CentrarCamaraEnX(cam, arbol.gameObject.transform);
         yield return new WaitForSeconds(0.5f);
 
         yield return StartCoroutine(FundidoBloque(cuadradoNegro, 0f, 0f));
         yield return StartCoroutine(FundidoBloque(cuadradoAmarillo, 0f, 1.5f));
 
-        // Luz tenue del árbol
+        //!TO DO¡ El olivo emite una tenue luz (activar brillo/partículas/luz en el árbol)
         yield return Hablar(mc, CloseUp.Mc); // mc [20]
         yield return Hablar(ab, CloseUp.Ab); // ab [10]
         yield return Hablar(mc, CloseUp.Mc); // mc [21]
@@ -243,44 +244,60 @@ public class Prologo : MonoBehaviour
         ToggleCamera(); // Cambio a pantalla de minijuego
 
         yield return StartCoroutine(FundidoBloque(CirculoAmarilloArbol, 0f, 1.5f));
+        yield return Hablar(ab, CloseUp.Ab, false, 16); // texto abuelo
 
-        // Esperamos a que se limpien las ramas y termine el minijuego
         yield return new WaitUntil(() => treeMinigame.ramasLimpias);
+
+        yield return Hablar(mc, CloseUp.Mc, false, 28); // texto mc
+        yield return Hablar(ab, CloseUp.Ab, false, 17); // texto abuelo
+
+        // Mientras el minijuego no haya terminado, avisa cada vez que fallosGlyphs sea un múltiplo nuevo de 3
+        int ultimoAvisoFallos = 0;
+        while (!treeMinigame.ended)
+        {
+            int fallosActuales = treeMinigame.fallosGlyphs;
+            if (fallosActuales > 0 && fallosActuales % 3 == 0 && fallosActuales != ultimoAvisoFallos)
+            {
+                ultimoAvisoFallos = fallosActuales;
+                yield return Hablar(ab, CloseUp.Ab, false, 18);
+            }
+            yield return null;
+        }
         yield return new WaitUntil(() => treeMinigame.ended);
 
-        //  Fade Out de vuelta a [ LA RUTA - ÁRBOL CENTENARIO ] con el olivo brillante y sano
+        //!TO DO¡ Fade Out de vuelta a [ LA RUTA - ÁRBOL CENTENARIO ] y cambiar sprite/estado del olivo a brillante y sano
         ToggleCamera();
 
         yield return Hablar(mc, CloseUp.Mc); // mc [24]
         yield return Hablar(ab, CloseUp.Ab); // ab [13]
-        //  Mc se gira ligeramente a mirar a su Iaio
+                                             //!TO DO¡ Mc se gira ligeramente a mirar a su Iaio (animatorMc.BaseL())
         yield return Hablar(ab, CloseUp.Ab); // ab [14]
 
-        //  La niña lagrimea y alza sus manos al cielo observando sus palmas bajo el olivo
+        //!TO DO¡ La niña lagrimea y alza sus manos al cielo observando sus palmas bajo el olivo (animación)
         yield return Hablar(mc, CloseUp.Mc); // mc [25]
-        //  Mc baja los brazos con sus palmas mirando al verdor
+                                             //!TO DO¡ Mc baja los brazos con sus palmas mirando al verdor (animación)
         yield return Hablar(mc, CloseUp.Mc); // mc [26]
-        //  El Iaio posa una mano sobre el hombro de Mc y ella la acuna en su mejilla
+                                             //!TO DO¡ El Iaio posa una mano sobre el hombro de Mc y ella la acuna en su mejilla (animación)
         yield return Hablar(mc, CloseUp.Mc); // mc [27]
 
-        //  MUSIC IN [ INTRO BG ]
-        //  Mc camina hacia la izquierda mientras su Iaio la observa
+        //!TO DO¡ MUSIC IN [ INTRO BG ] (iniciar música de introducción)
+        // Mc camina hacia la izquierda mientras su Iaio la observa
         animatorMc.AndarL();
+        //!TO DO¡ Desplazar realmente la posición de Mc hacia la izquierda (actualmente solo reproduce la animación durante 1.5s)
         yield return new WaitForSeconds(1.5f);
         animatorMc.BaseL();
 
         yield return Hablar(ab, CloseUp.Ab); // ab [15]
 
-        //  La niña se gira sonriendo y le tiende la mano a su Iaio
+        //!TO DO¡ La niña se gira sonriendo y le tiende la mano a su Iaio (girar hacia ab y animación)
         yield return Hablar(mc, CloseUp.Mc); // mc [28]
 
-        //  El Iaio toma la mano de su nieta y caminan juntos hacia Benlloch
-        //  CAMERA VERTICAL [ TÍTULO ]
+        //!TO DO¡ El Iaio toma la mano de su nieta y caminan juntos hacia Benlloch (animación y desplazamiento conjunto)
+        //!TO DO¡ CAMERA VERTICAL [ TÍTULO ] (movimiento vertical de cámara hacia el título)
         yield return StartCoroutine(FundidoBloque(cuadradoNegro, 1f, 1.5f)); // Fundido a negro
 
         SceneManager.LoadScene("Pueblo");
     }
-    
     IEnumerator CorrerMcAlArbol()
     {
         float velocidad = 4f;
@@ -426,6 +443,7 @@ public class Prologo : MonoBehaviour
             Debug.LogError("Falta asignar Interactable o TextScreen en Prologo.", this);
             yield break;
         }
+        if (treeMinigame != null) treeMinigame.textOngoing = true;
 
         int indiceAMostrar = idTextGroup.HasValue ? idTextGroup.Value : interact.GetSelectedTextGroup();
         var grupos = interact.GetTextGroups();
@@ -532,7 +550,7 @@ public class Prologo : MonoBehaviour
             tiempo += Time.unscaledDeltaTime;
             float t = Mathf.Clamp01(tiempo / duracion);
 
-            
+
             float curvaBase = desvaneciendo
                 ? (t * t)
                 : 1f - ((1f - t) * (1f - t));

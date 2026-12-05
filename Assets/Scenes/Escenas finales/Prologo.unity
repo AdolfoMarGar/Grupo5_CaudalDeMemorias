@@ -186,7 +186,7 @@ SpriteRenderer:
   m_SortingOrder: 98
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0, g: 0, b: 0, a: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -1078,6 +1078,15 @@ MonoBehaviour:
   - lines:
     - (Peque...)
     - (Te has hecho... tan mayor.)
+  - lines:
+    - "Qu\xE9 pena, el olivo se ha descuidado."
+    - Peque hazme el favor y quita las ramas secas (Click).
+  - lines:
+    - "Son glifos m\xE1gicos, hab\xEDa que tocarlos en un orden pero ya no lo recuerdo."
+    - Prueba sin miedo, se que lo conseguiras peque.
+  - lines:
+    - "No te preocupes peque, conf\xEDo en ti."
+    - "S\xE9 que encontraras el orden correcto."
   selectedTextGroup: 0
   animarEscala: 0
   amplitudEscala: 0.07
@@ -3197,6 +3206,8 @@ MonoBehaviour:
   - lines:
     - Venga, Iaio.
     - "\xA1Estas ra\xEDces no van a volver solas!"
+  - lines:
+    - "Iaio, \xBFqu\xE9 son esos simbolos que tiene el arbol?"
   selectedTextGroup: 0
   animarEscala: 0
   amplitudEscala: 0.07
