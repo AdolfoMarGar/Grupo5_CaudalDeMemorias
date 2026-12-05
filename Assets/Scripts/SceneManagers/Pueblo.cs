@@ -19,17 +19,37 @@ public class Pueblo : GameplayManager
         // preparado para sonidos y musica
         GameAudioHooks.PlayMusic(musicSource, puebloMusic);
     }
+    private bool TieneTextoValido(Interactable interact)
+    {
+        if (interact == null) return false;
+        DialogueLineGroup grupo = interact.GetTextGroup();
+        if (grupo == null || grupo.lines == null || grupo.lines.Count == 0) return false;
+
+        // Comprueba que al menos una línea no esté vacía ni sea solo espacios
+        foreach (string linea in grupo.lines)
+        {
+            if (!string.IsNullOrWhiteSpace(linea)) return true;
+        }
+        return false;
+    }
 
     public override void ManejarInteractable(Interactable objetoClickeado)
     {
-        if (!interactuable) return;
-
+        if (!interactuable || objetoClickeado == null) return;
 
         Debug.Log("Manejando interactuable: " + objetoClickeado.name);
-        if(objetoClickeado is Npcs npc){
-            sonidoNpc.ReproducirUnaVez();
-            StartCoroutine(TextoInteractable(npc, canvas, textScreen, npc.GetId() - 1, npc.GetTexts().Count - 1));
+        if (objetoClickeado is Npcs npc)
+        {
+            if (!TieneTextoValido(npc))
+            {
+                Debug.LogWarning($"El NPC {npc.name} (ID: {npc.GetId()}) no tiene texto asignado en el grupo seleccionado.");
+                return;
+            }
+
+            if (sonidoNpc != null) sonidoNpc.ReproducirUnaVez();
+            StartCoroutine(TextoInteractable(npc, textScreen, npc.GetId() - 1));
         }
+
         
         if (objetoClickeado is Exits exit)
         {
@@ -121,16 +141,14 @@ public class Pueblo : GameplayManager
     }
     private IEnumerator TextoInteractable(
     Interactable interact,
-    Canvas canva,
     TextScreen textScreen,
     int closeUpId,
-    int endTextId,
     bool mantenerAbierto = false)
     {
         playerMovementScript.canMove = false;
         interactuable = false;
         playerInteractableScript.puedeInteractuar = false;
-        Debug.Log("textoSeleccionado: " + interact.GetSelectedText());
+        Debug.Log("textoSeleccionado: " + interact.GetSelectedTextGroup());
         bool dialogosTerminados = false;
         textScreen.OnDialogosTerminados += TerminoElTexto;
 
@@ -143,14 +161,13 @@ public class Pueblo : GameplayManager
             textScreen.HideAllCloseUps();
         }
 
-        textScreen.MostrarDialogos(interact.GetTexts(), interact.GetSelectedText(), endTextId);
+        textScreen.MostrarDialogos(interact.GetTextGroup());
 
         // 2. Esperamos a que el jugador termine de leer
         yield return new WaitUntil(() => dialogosTerminados);
 
         textScreen.OnDialogosTerminados -= TerminoElTexto;
         //interact.SetSelectedText(endTextId + 1); para cambiar textos ahora mismo no es necesario
-        canva.gameObject.SetActive(false);
         textScreen.HideAllCloseUps();
         interactuable = true;
         playerMovementScript.canMove = true;

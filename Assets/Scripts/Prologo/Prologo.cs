@@ -372,13 +372,13 @@ public class Prologo : MonoBehaviour
             textScreen.HideAllCloseUps();
         }
 
-        textScreen.MostrarDialogos(interact.GetTexts(), interact.GetSelectedText(), endTextId);
+        textScreen.MostrarDialogos( interact.GetTextGroup());
 
         // 2. Esperamos a que el jugador termine de leer
         yield return new WaitUntil(() => dialogosTerminados);
 
         textScreen.OnDialogosTerminados -= TerminoElTexto;
-        interact.SetSelectedText(endTextId + 1);
+        interact.SetSelectedTextGroup(endTextId + 1);
         treeMinigame.textOngoing = false;
 
         // 3. Si NO se mantiene abierto (ej. viene una cinemática o fundido), ocultamos todo

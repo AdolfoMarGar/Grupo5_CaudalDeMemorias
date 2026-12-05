@@ -78,14 +78,21 @@ public class TextScreen : MonoBehaviour
     {
         if (tmp == null) return;
 
+        tmp.text = contenido;
+
         if (tmp.font != null && !string.IsNullOrEmpty(contenido))
         {
             tmp.font.TryAddCharacters(contenido);
+            // Si es una fuente dinámica, forzamos la actualización del atlas antes de generar la malla
+            tmp.UpdateFontAsset();
         }
 
-        tmp.text = contenido;
+        // Primero calculamos la malla con TODOS los caracteres visibles para que characterCount sea real
+        tmp.maxVisibleCharacters = int.MaxValue;
+        tmp.ForceMeshUpdate(true, true);
+
+        // Ahora sí aplicamos el recorte de caracteres visibles
         tmp.maxVisibleCharacters = caracteresVisibles;
-        tmp.ForceMeshUpdate();
     }
 
     public void ShowCloseUp(int index)
@@ -172,62 +179,77 @@ public class TextScreen : MonoBehaviour
         }
     }
 
-    public void MostrarDialogos(List<string> texts, int selectedText, int endText)
+    public void MostrarDialogos(DialogueLineGroup dialogueGroup)
     {
         if (estaMostrando) return;
 
-        if (textoUI == null || texts == null || texts.Count == 0) return;
-
-        if (selectedText < 0 || endText >= texts.Count || selectedText > endText)
+        if (textoUI == null || dialogueGroup == null || dialogueGroup.lines == null || dialogueGroup.lines.Count == 0)
         {
-            Debug.LogWarning($"Índices inválidos en MostrarDialogos: selectedText={selectedText}, endText={endText}, total={texts.Count}");
+            Debug.LogWarning("DialogueLineGroup nulo, sin líneas o textoUI no asignado en MostrarDialogos.", this);
             return;
         }
 
         estaMostrando = true;
 
-        PrepararTexto(textoUI, texts[selectedText], 0);
+        if (imageText != null)
+        {
+            imageText.gameObject.SetActive(true);
+            imageText.enabled = true;
+            SetImageAlpha(imageText, 1f);
+        }
 
+        textoUI.gameObject.SetActive(true);
+        textoUI.enabled = true;
         SetTextAlpha(textoUI, 1f);
-        SetImageAlpha(imageText, 1f);
+        PrepararTexto(textoUI, dialogueGroup.lines[0], 0);
 
-        rutinaActual = StartCoroutine(RutinaMostrarTextos(texts, selectedText, endText));
+        if (rutinaActual != null)
+        {
+            StopCoroutine(rutinaActual);
+        }
+
+        rutinaActual = StartCoroutine(RutinaMostrarTextos(dialogueGroup.lines));
     }
 
-    IEnumerator RutinaMostrarTextos(List<string> texts, int selectedText, int endText)
+    private IEnumerator RutinaMostrarTextos(List<string> lines)
     {
-        yield return null;
+        // Esperamos a que el jugador suelte el clic con el que abrió el diálogo
         yield return EsperarAQueSuelteClick();
+        // Esperamos 1 frame extra para asegurar que el Canvas y el RectTransform tienen su tamaño real
+        yield return null;
 
-        for (int i = selectedText; i <= endText; i++)
+        for (int i = 0; i < lines.Count; i++)
         {
-            if (i > selectedText)
-            {
-                PrepararTexto(textoUI, texts[i], 0);
-                SetTextAlpha(textoUI, 1f);
-            }
+            PrepararTexto(textoUI, lines[i], 0);
+            SetTextAlpha(textoUI, 1f);
 
             yield return StartCoroutine(EscribirTextoAnimado());
 
             yield return EsperarAQueSuelteClick();
-
             yield return EsperarAQuePresioneClick();
             yield return EsperarAQueSuelteClick();
         }
 
         estaMostrando = false;
+        rutinaActual = null;
         OnDialogosTerminados?.Invoke();
     }
 
     private IEnumerator EscribirTextoAnimado()
     {
+        // Como PrepararTexto ya hizo ForceMeshUpdate(true, true) con maxVisibleCharacters = int.MaxValue,
+        // characterCount ya tiene el número exacto de caracteres renderizables.
         int totalCaracteres = textoUI.textInfo.characterCount;
         int visibles = 0;
         float temporizador = 0f;
 
+        textoUI.maxVisibleCharacters = 0;
+
+        // Esperamos un frame para que el clic que avanzó la línea anterior no salte esta animación
+        yield return null;
+
         while (visibles < totalCaracteres)
         {
-            // Si el jugador hace click mientras se escribe, mostramos todo de golpe
             if (SeHizoClick())
             {
                 textoUI.maxVisibleCharacters = totalCaracteres;
@@ -250,6 +272,13 @@ public class TextScreen : MonoBehaviour
 
     public void OcultarTodo()
     {
+        if (rutinaActual != null)
+        {
+            StopCoroutine(rutinaActual);
+            rutinaActual = null;
+        }
+        estaMostrando = false;
+
         SetTextAlpha(textoUI, 0f);
         SetImageAlpha(imageText, 0f);
         if (textoUI != null)

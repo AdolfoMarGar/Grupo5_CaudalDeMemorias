@@ -19,9 +19,9 @@ public class Exits : Interactable
         //    return;
         //}
 
-        if (texts != null && GetSelectedText() < texts.Count && texts[GetSelectedText()] != null)
+        if (textGroups[GetSelectedTextGroup()] != null)
         {
-            Debug.Log("Salida de id " + GetId() + " dice: " + texts[GetSelectedText()]);
+            Debug.Log("Salida de id " + GetId() + " dice: " + textGroups[GetSelectedTextGroup()]);
         }
     }
 }

@@ -90,7 +90,7 @@ public class Scene1 : MonoBehaviour
         if(objetoClickeado == sceneObjects[1])
         {
             Debug.Log("ACTIVANDO salida 1");
-            textScreen.MostrarDialogos(sceneObjects[1].GetTexts(), sceneObjects[1].GetSelectedText(), sceneObjects[1].GetTexts().Count - 1);
+            textScreen.MostrarDialogos(sceneObjects[1].GetTextGroup());
             exits[0].SetActive(true);
         }
 

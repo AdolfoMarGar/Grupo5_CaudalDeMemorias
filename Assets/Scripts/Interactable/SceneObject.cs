@@ -6,13 +6,13 @@ public class SceneObject : Interactable
     {
         base.Interact(); // Opcional: ejecuta primero lo que tuviera la base
 
-        if (texts[GetSelectedText()] == null)
+        if (textGroups[GetSelectedTextGroup()] == null)
         {
             Debug.LogError("Texto nulo en objeto de escenario con id " + GetId());
             return;
         }
 
-        Debug.Log("Objeto de escenario de id" + GetId() + " dice: " + texts[GetSelectedText()]);
+        Debug.Log("Objeto de escenario de id" + GetId() + " dice: " + textGroups[GetSelectedTextGroup()]);
 
         // Aquí podrías abrir la interfaz gráfica (UI) de diálogos de tu juego.
     }

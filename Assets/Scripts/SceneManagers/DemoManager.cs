@@ -214,7 +214,7 @@ public class DemoManager : GameplayManager
     {
         playerMovementScript.canMove = false;
         playerInteractableScript.puedeInteractuar = false;
-        Debug.Log("textoSeleccionado: " + objetoClickeado.GetSelectedText());
+        Debug.Log("textoSeleccionado: " + objetoClickeado.GetSelectedTextGroup());
         bool dialogosTerminados = false;
 
         // Nos suscribimos temporalmente al evento de que el texto terminó
@@ -222,7 +222,7 @@ public class DemoManager : GameplayManager
         canvas.gameObject.SetActive(true);
 
         // Mostramos los diálogos
-        textScreen.MostrarDialogos(objetoClickeado.GetTexts(), objetoClickeado.GetSelectedText(), objetoClickeado.GetTexts().Count - 1);
+        textScreen.MostrarDialogos(objetoClickeado.GetTextGroup());
 
         // Pausamos la ejecución de este código hasta que el evento devuelva true
         yield return new WaitUntil(() => dialogosTerminados);
@@ -232,7 +232,7 @@ public class DemoManager : GameplayManager
         canvas.gameObject.SetActive(false);
 
         // --- A PARTIR DE AQUÍ SE EJECUTA CUANDO EL JUGADOR TERMINA DE LEER ---
-        Debug.Log("textoSeleccionado: " + objetoClickeado.GetSelectedText());
+        Debug.Log("textoSeleccionado: " + objetoClickeado.GetSelectedTextGroup());
         interactuable = true;
         playerMovementScript.canMove = true;
         playerInteractableScript.puedeInteractuar = true;
@@ -259,7 +259,7 @@ public class DemoManager : GameplayManager
         textScreen.OnDialogosTerminados += TerminoElTexto;
         canvas.gameObject.SetActive(true);
         // Mostramos los diálogos
-        textScreen.MostrarDialogos(sceneObjects[id].GetTexts(), sceneObjects[id].GetSelectedText(), sceneObjects[id].GetTexts().Count - 1);
+        textScreen.MostrarDialogos(sceneObjects[id].GetTextGroup());
 
         // Pausamos la ejecución de este código hasta que el evento devuelva true
         yield return new WaitUntil(() => dialogosTerminados);

@@ -56,7 +56,7 @@ public class VerticalSliceManager : GameplayManager
         textScreen.OnDialogosTerminados += TerminoElTexto;
         canvas.gameObject.SetActive(true);
         // Mostramos los diálogos
-        textScreen.MostrarDialogos(objetoClickeado.GetTexts(), objetoClickeado.GetSelectedText(), objetoClickeado.GetTexts().Count - 1);
+        textScreen.MostrarDialogos(objetoClickeado.GetTextGroup());
 
         // Pausamos la ejecución de este código hasta que el evento devuelva true
         yield return new WaitUntil(() => dialogosTerminados);
@@ -89,7 +89,7 @@ public class VerticalSliceManager : GameplayManager
         textScreen.OnDialogosTerminados += TerminoElTexto;
         canvas.gameObject.SetActive(true);
         // Mostramos los diálogos
-        textScreen.MostrarDialogos(sceneObjects[id].GetTexts(), sceneObjects[id].GetSelectedText(), sceneObjects[id].GetTexts().Count - 1);
+        textScreen.MostrarDialogos(sceneObjects[id].GetTextGroup());
 
         // Pausamos la ejecución de este código hasta que el evento devuelva true
         yield return new WaitUntil(() => dialogosTerminados);
@@ -121,7 +121,7 @@ public class VerticalSliceManager : GameplayManager
         canvas.gameObject.SetActive(true);
         señorino.enabled = true;
         // Mostramos los diálogos
-        textScreen.MostrarDialogos(npcs[0].GetTexts(), npcs[0].GetSelectedText(), npcs[0].GetTexts().Count - 1);
+        textScreen.MostrarDialogos(npcs[0].GetTextGroup());
 
         // Pausamos la ejecución de este código hasta que el evento devuelva true
         yield return new WaitUntil(() => dialogosTerminados);

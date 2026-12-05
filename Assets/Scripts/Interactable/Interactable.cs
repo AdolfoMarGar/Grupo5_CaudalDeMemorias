@@ -1,12 +1,17 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+[Serializable]
+public class DialogueLineGroup
+{
+    public List<string> lines = new List<string>();
+}
 public class Interactable : MonoBehaviour
 {
     [SerializeField] private int id;
     [SerializeField] private bool active = true;
-    [SerializeField] protected List<string> texts = new List<string>();
-    [SerializeField] private int selectedText = 0;
+    [SerializeField] protected List<DialogueLineGroup> textGroups = new List<DialogueLineGroup>();
+    [SerializeField] private int selectedTextGroup = 0;
     protected Color defaultColor;
     private Collider2D col2D;
     protected bool inRange = false;
@@ -74,33 +79,73 @@ public class Interactable : MonoBehaviour
         }
     }
 
-    public int GetSelectedText()
+    public int GetSelectedTextGroup()
     {
-        return selectedText;
+        return selectedTextGroup;
     }
 
-    public void SetSelectedText(int index)
+    public void SetSelectedTextGroup(int index)
     {
-        if (texts == null)
+        if (textGroups == null)
         {
-            Debug.LogError("Texts array is null in Interactable with id " + this.id);
+            Debug.LogError("Text groups list is null in Interactable with id " + this.id);
             return;
         }
 
-        if (index >= texts.Count || index < 0)
+        if (index < 0 || index >= textGroups.Count)
         {
             Debug.LogError("Index out of bounds in Interactable with id " + this.id);
             return;
         }
 
-        if (texts[index] == null)
-            Debug.LogError("Text is null in Interactable with id " + this.id);
+        if (textGroups[index] == null || textGroups[index].lines == null)
+        {
+            Debug.LogError("Selected text group is null in Interactable with id " + this.id);
+            return;
+        }
 
-        this.selectedText = index;
+        this.selectedTextGroup = index;
     }
+
     public List<string> GetTexts()
     {
-        return texts;
+        if(textGroups == null || selectedTextGroup < 0 || selectedTextGroup >= textGroups.Count)
+        {
+            Debug.LogError("Text groups list is null or selected index is out of bounds in Interactable with id " + this.id);
+            return new List<string>();
+        }
+        return textGroups[selectedTextGroup].lines;
+    }
+    public List<DialogueLineGroup> GetTextGroups()
+    {
+        return textGroups;
+    }
+    public DialogueLineGroup GetTextGroup()
+    {
+        if (textGroups == null || textGroups.Count == 0)
+        {
+            Debug.LogWarning($"No hay grupos de texto en Interactable con id {this.id}", this);
+            return null;
+        }
+
+        if (selectedTextGroup < 0 || selectedTextGroup >= textGroups.Count)
+        {
+            Debug.LogError($"selectedTextGroup fuera de rango en Interactable con id {this.id}", this);
+            return null;
+        }
+
+        return textGroups[selectedTextGroup];
+    }
+
+    public DialogueLineGroup GetTextGroup(int pos)
+    {
+        if (textGroups == null || pos < 0 || pos >= textGroups.Count)
+        {
+            Debug.LogError($"Índice {pos} fuera de rango en Interactable con id {this.id}", this);
+            return null;
+        }
+
+        return textGroups[pos];
     }
 
     public virtual void Interact()

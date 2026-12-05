@@ -34,12 +34,12 @@ public class Npcs : Interactable
     {
         base.Interact();
 
-        if (texts[GetSelectedText()] == null)
+        if (textGroups[GetSelectedTextGroup()] == null)
         {
             Debug.LogError("Texto nulo en NPC con id " + GetId());
             return;
         }
 
-        Debug.Log("Npc de id" + GetId() + " dice: " + texts[GetSelectedText()]);
+        Debug.Log("Npc de id" + GetId() + " dice: " + textGroups[GetSelectedTextGroup()]);
     }
 }
