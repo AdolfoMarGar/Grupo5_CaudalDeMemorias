@@ -206,7 +206,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.04, y: -1.84, z: 0}
-  m_LocalScale: {x: 23.63072, y: 15.485662, z: 8.0445}
+  m_LocalScale: {x: 66.4614, y: 15.485662, z: 8.0445}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1024,7 +1024,60 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Npcs
   id: 2
   active: 1
-  textGroups: []
+  textGroups:
+  - lines:
+    - "Peque, esa \u201Cmelancol\xEDa\u201D nunca ha sido de tu estilo."
+  - lines:
+    - "Ea, ea. Yo tambi\xE9n te he echado de menos, peque."
+  - lines:
+    - "S\xED, todo bien, mi vida."
+  - lines:
+    - (...)
+    - De verdad que no has cambiado nada. Siempre tan ansiosa.
+  - lines:
+    - "Peque, ya no tengo edad para que se preocupen tanto por m\xED. Te prometo
+      que todo va bien."
+    - "...Es una l\xE1stima."
+  - lines:
+    - El viejo olivo.
+  - lines:
+    - "Lleva aqu\xED desde que yo mismo era peque\xF1o. Pero ya no es lo que era,
+      no."
+  - lines:
+    - "Era... fuerte, brillante. Un faro de estabilidad para el pueblo. Un s\xEDmbolo
+      para su comunidad."
+  - lines:
+    - "Era muchas cosas pero, para m\xED, era el \xE1rbol que compart\xEDa contigo,
+      peque."
+  - lines:
+    - "\"Las personas olvidan, y olvidan, y olvidan olvidar. Contin\xFAan hacia adelante,
+      conform\xE1ndose con no tropezar.\""
+    - "\"Olvidar es humano. Olvidar es f\xE1cil. Precisamente por eso, algunas personas
+      eligen olvidar.\""
+    - "\"Yo no quiero olvidar, porque olvidar es tambi\xE9n perder. Y perder es renunciar
+      a la persona que eres hoy.\""
+    - "\"As\xED como el pueblo, que perdi\xF3 esta ruta y, con ella, su identidad
+      y sus ra\xEDces, su comunidad y su esperanza; yo mismo fui testigo del cambio,
+      cuando ten\xEDa tu edad.\""
+    - "\"Ans\xEDo de coraz\xF3n volver a ver a mi gente brillar, brillar con fuerza
+      como t\xFA lo haces, peque. Ans\xEDo ver a la Ruta revivir.\""
+  - lines:
+    - ...Peque.
+  - lines:
+    - "El olivo... te est\xE1 llamando. Ve."
+  - lines:
+    - Ve.
+    - "Ve, y conf\xEDa en tu coraz\xF3n."
+  - lines:
+    - "Es el coraz\xF3n, peque."
+  - lines:
+    - "Tu coraz\xF3n le ha llamado, y estas tierras han respondido."
+    - "Nunca pierdas de vista lo que de verdad te importa; es tu don, pero no eres
+      \xFAnica por tenerlo."
+    - "...Eres \xFAnica por ser t\xFA, Mem\xF2ria."
+  - lines:
+    - (Peque...)
+    - (Te has hecho... tan mayor.)
   selectedTextGroup: 0
   animarEscala: 0
   amplitudEscala: 0.07
@@ -1044,28 +1097,28 @@ MonoBehaviour:
   Andando: 1
   Juntos: 0
   right: 1
-  baseIzquierda: {fileID: 0}
-  baseDerecha: {fileID: 0}
+  baseIzquierda: {fileID: 21300000, guid: ec870cb460ddc7348978f97650fb5221, type: 3}
+  baseDerecha: {fileID: 21300000, guid: 08a0bb911e9c20441882c77cf2f9a89e, type: 3}
   andandoIzquierda:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 21300000, guid: 7aea252e43dc23647947330358984dce, type: 3}
+  - {fileID: 21300000, guid: c8bfb8db9fa8cb9448ae7bc6cc3ebaf7, type: 3}
+  - {fileID: 21300000, guid: 2e927a37480e36f49ace5d6e01e6e55d, type: 3}
+  - {fileID: 21300000, guid: bf4c1be152ea3c64dadb45bc1fc31c3f, type: 3}
   andandoDerecha:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 21300000, guid: e883b98b8085a1c4e89bcaabcd8773cb, type: 3}
+  - {fileID: 21300000, guid: 68db64e5158c0a54799c4da7141f6811, type: 3}
+  - {fileID: 21300000, guid: f0e8699c673a23c44af03507d3e4c116, type: 3}
+  - {fileID: 21300000, guid: 52c75ee8b02e53942ac7eb2a8106b11a, type: 3}
   juntosIzquierda:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 21300000, guid: aee455f2fe6d87a42b837ca7ddcf0246, type: 3}
+  - {fileID: 21300000, guid: 07ec9703853ecef429295ac3ed9b515e, type: 3}
+  - {fileID: 21300000, guid: f4ecaa5afdd8e9c4488d65786b2eb19e, type: 3}
+  - {fileID: 21300000, guid: 8aa2bb68f0b325a4fa36eedfdf12ee5d, type: 3}
   juntosDerecha:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 21300000, guid: e46b823c7083259489825973d4b9e06d, type: 3}
+  - {fileID: 21300000, guid: c21942f569bac7c439ebbf421067b64c, type: 3}
+  - {fileID: 21300000, guid: 265b8b4572b4b5240ae05ac02445227b, type: 3}
+  - {fileID: 21300000, guid: 197a2806b66efb946a8820a30886b5de, type: 3}
   frameDuration: 0.4
 --- !u!1 &895368472
 GameObject:
@@ -3054,7 +3107,96 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Npcs
   id: 1
   active: 1
-  textGroups: []
+  textGroups:
+  - lines:
+    - "(..Otra vez por aqu\xED.)"
+  - lines:
+    - "(Han pasado varios a\xF1os desde que vine. Todo sigue igual, s\xED. No s\xE9
+      exactamente qu\xE9 esperaba.)"
+  - lines:
+    - "(Los veranos que visitaba a mi iaio sol\xEDamos pasear por estos olivos, mientras
+      me contaba la historia del pueblo.)"
+    - (...)
+    - (Iaio...)
+  - lines:
+    - "(\xA1!)"
+  - lines:
+    - "Aguanta un poco m\xE1s, por favor."
+  - lines:
+    - "Yo s\xED te recuerdo."
+  - lines:
+    - "(\xA1!)"
+  - lines:
+    - "\xA1...Iaio!"
+  - lines:
+    - "\xA1Iaio! \xA1Ay, Iaio! \xA1C\xF3mo te he echado de menos!"
+  - lines:
+    - "Iaio, \xBFc\xF3mo has estado? \xBFTodo bien?"
+    - "\xBFNecesitas algo? \xBFQu\xE9 haces aqu\xED?"
+  - lines:
+    - "Bueno, \xA1claro que s\xED! Si no me preocupo yo por ti, \xBFqui\xE9n lo har\xE1?"
+  - lines:
+    - "\xBFHm?"
+  - lines:
+    - "Y\u2026 \xBFc\xF3mo era?"
+  - lines:
+    - (...)
+  - lines:
+    - (...)
+    - (...Iaio)
+    - (...)
+    - (...!)
+  - lines:
+    - "Iaio\u2026"
+    - Lo siento. Lo siento, lo siento, y lo siento.
+    - "No mereces ver esto. Nadie merecer\xEDa algo as\xED."
+    - ...
+    - "A\xFAn recuerdo lo que me dijiste, hace a\xF1os, bajo la sombra de este mismo
+      olivo."
+  - lines:
+    - ...
+    - Iaio... lo siento.
+    - "Ojal\xE1 brillara como t\xFA dec\xEDas."
+    - "Ojal\xE1 brillara para que nunca hubieras tenido que ver un mundo tan gris."
+  - lines:
+    - ...?
+  - lines:
+    - ...!
+  - lines:
+    - "Esta luz... \xA1El olivo!"
+  - lines:
+    - "(\xBFQu\xE9...?)"
+    - "(\xBFC\xF3mo es posible...?)"
+  - lines:
+    - "\xBF...Iaio? \xBFQu\xE9 est\xE1\u2026?"
+  - lines:
+    - "\xBF...Iaio?"
+  - lines:
+    - (...)
+  - lines:
+    - "\xA1!"
+    - "\xA1El olivo! \xBFC\xF3mo es...?"
+  - lines:
+    - Lo que de verdad... me importa.
+    - (...)
+    - "...T\xFA, Iaio."
+  - lines:
+    - "T\xFA me importas. Tu historia me importa. Tu pasado, no, NUESTRO pasado me
+      importa."
+    - "El d\xEDa que me confiaste tu sue\xF1o hace a\xF1os, bajo este mismo olivo;
+      no lo he olvidado."
+    - "Iaio, promet\xED no olvidarlo, porque deseaba proteger la pureza de ese deseo,
+      tan genuino, tan... nuestro."
+    - (...)
+    - ...Je.
+    - Resulta que no lo recuerdo porque fuera un deseo bonito, que me ligaba a ti.
+    - "Lo recuerdo porque se convirti\xF3 tambi\xE9n en mi sue\xF1o."
+  - lines:
+    - Voy a brillar. Te lo prometo.
+    - "Voy a brillar... para que nada nunca m\xE1s se pierda."
+  - lines:
+    - Venga, Iaio.
+    - "\xA1Estas ra\xEDces no van a volver solas!"
   selectedTextGroup: 0
   animarEscala: 0
   amplitudEscala: 0.07
@@ -3115,28 +3257,28 @@ MonoBehaviour:
   Andando: 1
   Juntos: 0
   right: 1
-  baseIzquierda: {fileID: 6293502881581436391, guid: 4e1035e73ab118a4894c308a4b445d24, type: 3}
-  baseDerecha: {fileID: 5111180785686552583, guid: 3a277d0ec8069b046bfa7c55055e96af, type: 3}
+  baseIzquierda: {fileID: 21300000, guid: 4e1035e73ab118a4894c308a4b445d24, type: 3}
+  baseDerecha: {fileID: 21300000, guid: 3a277d0ec8069b046bfa7c55055e96af, type: 3}
   andandoIzquierda:
-  - {fileID: 8446382828409484704, guid: 71e2f280f21259240865903f91fa7d18, type: 3}
-  - {fileID: -5204238280121229587, guid: e62737ab817c9d04b9583071261cb2a6, type: 3}
-  - {fileID: -7595904015434052274, guid: 84ff80f506e959546b2659a515513ecd, type: 3}
-  - {fileID: -8357372876043082791, guid: e30aa784c61b61f4c8af5efa5a0e9c01, type: 3}
+  - {fileID: 21300000, guid: 71e2f280f21259240865903f91fa7d18, type: 3}
+  - {fileID: 21300000, guid: e62737ab817c9d04b9583071261cb2a6, type: 3}
+  - {fileID: 21300000, guid: 84ff80f506e959546b2659a515513ecd, type: 3}
+  - {fileID: 21300000, guid: e30aa784c61b61f4c8af5efa5a0e9c01, type: 3}
   andandoDerecha:
-  - {fileID: -7772017280185089188, guid: fb7094e443abfef4aad690b12b42cbf4, type: 3}
-  - {fileID: 3188782746573485658, guid: 1bc9446c198bbe84ca1fa4c4d7107e93, type: 3}
-  - {fileID: -5760919005780111530, guid: ed97035cd87f124429da88384463f6aa, type: 3}
-  - {fileID: 840245268767413615, guid: 597d7079918ff1b40911850837ca3b2e, type: 3}
+  - {fileID: 21300000, guid: fb7094e443abfef4aad690b12b42cbf4, type: 3}
+  - {fileID: 21300000, guid: 1bc9446c198bbe84ca1fa4c4d7107e93, type: 3}
+  - {fileID: 21300000, guid: ed97035cd87f124429da88384463f6aa, type: 3}
+  - {fileID: 21300000, guid: 597d7079918ff1b40911850837ca3b2e, type: 3}
   juntosIzquierda:
-  - {fileID: -2802518413959342454, guid: d561358ce83d76746b135ae2eb3f056e, type: 3}
-  - {fileID: -2171256560783340955, guid: 73c0be47c76a37a48a6fd959ee81149c, type: 3}
-  - {fileID: -2376194390736970390, guid: b9daf08606b29264088f0e67c16c7d14, type: 3}
-  - {fileID: 2109249258247154257, guid: 255c35c81af76d942922797e9ec317e7, type: 3}
+  - {fileID: 21300000, guid: d561358ce83d76746b135ae2eb3f056e, type: 3}
+  - {fileID: 21300000, guid: 73c0be47c76a37a48a6fd959ee81149c, type: 3}
+  - {fileID: 21300000, guid: b9daf08606b29264088f0e67c16c7d14, type: 3}
+  - {fileID: 21300000, guid: 255c35c81af76d942922797e9ec317e7, type: 3}
   juntosDerecha:
-  - {fileID: 531243980453737845, guid: 1b987bdf189972548b0f012425e2a2fa, type: 3}
-  - {fileID: 3071657101969446922, guid: b4b6e96451d1cca4ca38683ea97aed5e, type: 3}
-  - {fileID: 8635028857746368476, guid: 6cda0a1ff8746a04a9167dc2959aa2b9, type: 3}
-  - {fileID: 2842846653168148385, guid: 7b57769bebf865f438b939c96feefe15, type: 3}
+  - {fileID: 21300000, guid: 1b987bdf189972548b0f012425e2a2fa, type: 3}
+  - {fileID: 21300000, guid: b4b6e96451d1cca4ca38683ea97aed5e, type: 3}
+  - {fileID: 21300000, guid: 6cda0a1ff8746a04a9167dc2959aa2b9, type: 3}
+  - {fileID: 21300000, guid: 7b57769bebf865f438b939c96feefe15, type: 3}
   frameDuration: 0.4
 --- !u!1 &1968226187
 GameObject:

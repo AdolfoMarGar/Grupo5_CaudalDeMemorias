@@ -88,134 +88,199 @@ public class Prologo : MonoBehaviour
 
     private IEnumerator TextoBlanco(bool mantenerAbierto = false, int? idTextGroup = null)
     {
-        yield return TextoInteractable(mc, canvaFondoBlanco, textScreenFondoBlanco, -1, mantenerAbierto, idTextGroup);
+        yield return TextoInteractable(ab, canvaFondoBlanco, textScreenFondoBlanco, -1, mantenerAbierto, idTextGroup);
     }
 
     IEnumerator SecuenciaPrologo()
     {
+        //  Fundido desde negro inicial 
+
+        yield return StartCoroutine(FundidoBloque(cuadradoNegro, 0f, 2f)); // Fundido a negro
+
         animatorMc.AndarR();
         yield return new WaitForSeconds(1.5f);
-        // ToggleCamera();
-        // yield return new WaitForSeconds(10000.5f);
 
-        yield return Hablar(mc, CloseUp.Mc); // mc [0] (antes 0)
-        yield return new WaitForSeconds(3f); // pausa drama
-        yield return Hablar(mc, CloseUp.Mc); // mc [1] (antes 4)
+        yield return Hablar(mc, CloseUp.Mc); // mc [0]
+        yield return new WaitForSeconds(3f); // Pausa breve mientras sigue caminando
+
+        yield return Hablar(mc, CloseUp.Mc); // mc [1]
+        yield return new WaitForSeconds(2f); // Pausa de silencio mientras avanza para interiorizar el entorno
+
+        yield return Hablar(mc, CloseUp.Mc); // mc [2]
+
         var rend = scroll2DFg[0].GetComponent<Renderer>();
-
         yield return new WaitUntil(() =>
         {
             float x = rend.material.mainTextureOffset.x;
-            return Mathf.Abs(x - 0.7f) <= 0.01f || x >= 0.7f && x < 0.75;
+            return Mathf.Abs(x - 0.7f) <= 0.01f || (x >= 0.7f && x < 0.75f);
         });
-        yield return StartCoroutine(IntroducirArbol()); // aparece arbol en escena y paramos el scroll
-        yield return Hablar(mc, CloseUp.Mc); // mc [2] (antes 5)
-        yield return StartCoroutine(AndarMcAlArbol()); // mc anda al arbol
+
+        yield return StartCoroutine(IntroducirArbol()); // Aparece el árbol en escena y paramos el scroll
+        //  Mc se detiene en seco al presenciar el árbol
         animatorMc.BaseR();
 
+        yield return Hablar(mc, CloseUp.Mc); // mc [3]
+
+        //  Mc camina lentamente hacia el árbol
+        animatorMc.AndarR();
+        yield return StartCoroutine(AndarMcAlArbol());
+        animatorMc.BaseR();
+        //  Mc mira el árbol unos segundos en silencio y lo abraza sentidamente
+
         yield return new WaitForSeconds(1f);
-        yield return StartCoroutine(FundidoNegroSprite(cuadradoNegro, 1f, 1.5f)); // fundido a negro
+        yield return StartCoroutine(FundidoBloque(cuadradoNegro, 1f, 1.5f)); // Fundido a negro
         yield return new WaitForSeconds(1f);
 
-        yield return TextoNegro(); // mc [3] (antes 8)
+        yield return TextoNegro(); // mc [4]
+        //  Mc se aparta y mira hacia arriba, aún sosteniendo el tronco
         yield return new WaitForSeconds(1f);
+
+        yield return TextoNegro(); // mc [5]
+        //  Pausa larga en negro acompañada de música
+        //yield return new WaitForSeconds(2.5f);
+
         Debug.Log("Activamos abuelo");
-        ab.gameObject.SetActive(true); // activamos abuelo en posicion
+        ab.gameObject.SetActive(true); // Activamos abuelo en posición detrás de Mc
 
-        yield return Hablar(ab, CloseUp.AbPre); // ab [0] (antes 0)
-        yield return StartCoroutine(FundidoNegroSprite(cuadradoNegro, 0f, 0.3f)); // deshacemos fundido a negro
+        yield return Hablar(ab, CloseUp.AbPre); // ab [0]
+        yield return StartCoroutine(FundidoBloque(cuadradoNegro, 0f, 0.3f)); // Fundido desde negro
 
-        yield return new WaitForSeconds(1f); // pausa drama
+        yield return new WaitForSeconds(1f);
 
-        yield return Hablar(mc, CloseUp.Mc, true); // mc [4] (antes 9)
+        yield return Hablar(mc, CloseUp.Mc, true); // mc [6]
+        //  Mc se gira lentamente, incrédula, hacia su Iaio
         animatorMc.BaseL();
-        // mc.gameObject.GetComponent<SpriteRenderer>().flipX = true;
 
-        yield return Hablar(mc, CloseUp.Mc, true); // mc [5] (antes 10)
+        yield return Hablar(mc, CloseUp.Mc, true); // mc [7]
+
+        //  Mc corre hacia el Iaio
         animatorMc.AndarL();
-
-        yield return StartCoroutine(CorrerMcAlAb()); // corre al abuelo
+        yield return StartCoroutine(CorrerMcAlAb());
         animatorMc.BaseL();
-        yield return Hablar(mc, CloseUp.Mc, true); // mc [6] (antes 11)
-        yield return Hablar(ab, CloseUp.Ab, true); // ab [1] (antes 1)
+        //  Mc abraza al Iaio con energía y él la rodea con ternura
+
+        yield return Hablar(mc, CloseUp.Mc, true); // mc [8]
+        yield return Hablar(ab, CloseUp.Ab, true); // ab [1]
+
+        //  Mc se aparta un poco del abrazo, aún sujetando al Iaio por los brazos
         yield return StartCoroutine(SepararMcAlAb());
-        yield return Hablar(mc, CloseUp.Mc, true); // mc [7] (antes 12)
-        yield return Hablar(ab, CloseUp.Ab, true); // ab [2] (antes 4)
-        yield return Hablar(mc, CloseUp.Mc, true); // mc [8] (antes 13)
-        yield return Hablar(ab, CloseUp.Ab, true); // ab [3] (antes 6)
-        yield return Hablar(mc, CloseUp.Mc, true); // mc [9] (antes 14)
-        yield return Hablar(ab, CloseUp.Ab, true); // ab [4] (antes 8)
-        yield return Hablar(mc, CloseUp.Mc, true); // mc [10] (antes 15)
-        yield return Hablar(ab, CloseUp.Ab, true); // ab [5] (antes 9)
-        yield return Hablar(mc, CloseUp.Mc, true); // mc [11] (antes 16)
-        yield return Hablar(ab, CloseUp.Ab, true); // ab [6] (antes 10)
-                                                   // mc tiembla
-        yield return Hablar(mc, CloseUp.Mc); // mc [12] (antes 20)
-                                             // fundido a negro
-        yield return StartCoroutine(FundidoNegroSprite(cuadradoNegro, 1f, 1.5f)); // fundido a negro
-        yield return TextoNegro(); // mc [13] (antes 25)
-                                   // fundido a blanco
-        yield return StartCoroutine(FundidoNegroSprite(cuadradoBlanco, 1f, 1.5f)); // fundido a blanco
-        yield return TextoBlanco(); // mc [14] (antes 30)
-                                    // Fundido a negro
-        yield return StartCoroutine(FundidoNegroSprite(cuadradoBlanco, 0f, 0.5f)); // fundido a blanco
 
-        yield return TextoNegro(); // mc [15] (antes 34)
-                                   // flash amarillo
-        yield return StartCoroutine(FundidoNegroSprite(cuadradoAmarillo, 1f, 0.3f)); // flash amarillo
-        yield return StartCoroutine(FundidoNegroSprite(cuadradoAmarillo, 0f, 0.3f)); // flash amarillo
+        yield return Hablar(mc, CloseUp.Mc, true); // mc [9]
+        yield return Hablar(ab, CloseUp.Ab, true); // ab [2]
+        //  El Iaio la observa en silencio con una sonrisa; Mc mantiene la mirada expectante y confusa
+        yield return Hablar(ab, CloseUp.Ab, true); // ab [3]
+        yield return Hablar(mc, CloseUp.Mc, true); // mc [10]
+        //  El Iaio ríe con ternura y posa una mano sobre la cabeza de la niña
+        //  El Iaio mira al árbol tras Mc
+        yield return Hablar(ab, CloseUp.Ab, true); // ab [4]
+        yield return Hablar(mc, CloseUp.Mc, true); // mc [11]
+        yield return Hablar(ab, CloseUp.Ab, true); // ab [5]
 
-        yield return TextoNegro(); // mc [16] (antes 35)
+        //  El Iaio camina lentamente hacia el árbol mientras Mc permanece quieta observándolo
+        yield return Hablar(ab, CloseUp.Ab, true); // ab [6]
 
-        // flash amarillo
-        yield return StartCoroutine(FundidoNegroSprite(cuadradoAmarillo, 1f, 0.3f)); // fundido a amarillo
-        yield return StartCoroutine(FundidoNegroSprite(cuadradoAmarillo, 0f, 0.3f)); // fundido a amarillo
+        //  Mc se acerca al árbol y a su Iaio
+        yield return Hablar(mc, CloseUp.Mc, true); // mc [12]
+        //  El Iaio no aparta la mirada del árbol, sus ojos se tornan un poco cristalinos
+        yield return Hablar(ab, CloseUp.Ab, true); // ab [7]
+        //  Mc mira a su alrededor, apenada
+        yield return Hablar(mc, CloseUp.Mc, true); // mc [13]
+        yield return Hablar(ab, CloseUp.Ab, true); // ab [8]
 
-        yield return TextoNegro(); // mc [17] (antes 36)
-                                   // Pantalla en amarillo
-        yield return StartCoroutine(FundidoNegroSprite(cuadradoAmarillo, 1f, 1.5f)); // fundido a amarillo
+        //  Mientras su Iaio le sonríe, Mc no puede parar de temblar
+        yield return Hablar(mc, CloseUp.Mc); // mc [14]
+        //  Mc se lanza una vez más en brazos de su Iaio llorando desconsoladamente
 
-        yield return TextoBlanco(); // mc [18] (antes 37)
-                                    // Desfundido de amarillo 
-        CentrarCamaraEnX(cam, arbol.gameObject.transform); // se centra en arbol
+        // Fundido a negro
+        yield return StartCoroutine(FundidoBloque(cuadradoNegro, 1f, 1.5f));
+        yield return TextoNegro(); // mc [15]
+
+        // Fundido a blanco (Flashback)
+        yield return StartCoroutine(FundidoBloque(cuadradoBlanco, 1f, 1.5f));
+        yield return TextoBlanco(); // ab [9]
+
+        // Fundido de blanco a negro
+        yield return StartCoroutine(FundidoBloque(cuadradoBlanco, 0f, 0.5f));
+        yield return TextoNegro(); // mc [16]
+
+        //  Texto fading y 1er flash amarillo
+        yield return StartCoroutine(FundidoBloque(cuadradoAmarillo, 1f, 0.3f));
+        yield return StartCoroutine(FundidoBloque(cuadradoAmarillo, 0f, 0.3f));
+        yield return TextoNegro(); // mc [17]
+
+        // 2º flash amarillo
+        yield return StartCoroutine(FundidoBloque(cuadradoAmarillo, 1f, 0.3f));
+        yield return StartCoroutine(FundidoBloque(cuadradoAmarillo, 0f, 0.3f));
+        yield return TextoNegro(); // mc [18]
+
+        // Pantalla en amarillo
+        yield return StartCoroutine(FundidoBloque(cuadradoAmarillo, 1f, 1.5f));
+        yield return TextoInteractable(mc, canvaFondoBlanco, textScreenFondoBlanco, -1); //texto de mc pero quiero letras negras en fondo amarillo
+
+        // Fundido desde amarillo [ LA RUTA - ÁRBOL CENTENARIO ]
+        CentrarCamaraEnX(cam, arbol.gameObject.transform); // La cámara se centra en el árbol
         yield return new WaitForSeconds(0.5f);
 
-        yield return StartCoroutine(FundidoNegroSprite(cuadradoNegro, 0f, 0f)); // fundido a negro
-        yield return StartCoroutine(FundidoNegroSprite(cuadradoAmarillo, 0f, 1.5f)); // fundido a amarillo
+        yield return StartCoroutine(FundidoBloque(cuadradoNegro, 0f, 0f));
+        yield return StartCoroutine(FundidoBloque(cuadradoAmarillo, 0f, 1.5f));
 
-        // Luz tenue del arbol
-        yield return Hablar(mc, CloseUp.Mc); // mc [19] (antes 39)
-        yield return Hablar(ab, CloseUp.Ab); // ab [7] (antes 11)
-        yield return Hablar(mc, CloseUp.Mc); // mc [20] (antes 40)
-        yield return Hablar(ab, CloseUp.Ab); // ab [8] (antes 12)
-        yield return Hablar(mc, CloseUp.Mc); // mc [21] (antes 41)
-        yield return Hablar(ab, CloseUp.Ab); // ab [9] (antes 14)
-        yield return Hablar(mc, CloseUp.Mc); // mc [22] (antes 42)
-                                             // mc se acerca al arbol
+        // Luz tenue del árbol
+        yield return Hablar(mc, CloseUp.Mc); // mc [20]
+        yield return Hablar(ab, CloseUp.Ab); // ab [10]
+        yield return Hablar(mc, CloseUp.Mc); // mc [21]
+        yield return Hablar(ab, CloseUp.Ab); // ab [11]
+        yield return Hablar(mc, CloseUp.Mc); // mc [22]
+        yield return Hablar(ab, CloseUp.Ab); // ab [12]
+        yield return Hablar(mc, CloseUp.Mc); // mc [23]
+
+        // Mc se acerca al árbol
         animatorMc.AndarR();
         yield return CorrerMcAlArbol();
         animatorMc.BaseR();
 
-        // flash into fundido a amarillo
+        // Círculo de luz amarilla crece desde el árbol cubriendo la pantalla
         yield return StartCoroutine(LuzCrecienteWaves(CirculoAmarilloArbol, 50, 4));
-        // yield return StartCoroutine(FundidoNegroSprite(cuadradoAmarillo, 1f, 1.5f)); // fundido a negro
+        ToggleCamera(); // Cambio a pantalla de minijuego
+
+        yield return StartCoroutine(FundidoBloque(CirculoAmarilloArbol, 0f, 1.5f));
+
+        // Esperamos a que se limpien las ramas y termine el minijuego
+        yield return new WaitUntil(() => treeMinigame.ramasLimpias);
+        yield return new WaitUntil(() => treeMinigame.ended);
+
+        //  Fade Out de vuelta a [ LA RUTA - ÁRBOL CENTENARIO ] con el olivo brillante y sano
         ToggleCamera();
 
-        yield return StartCoroutine(FundidoNegroSprite(CirculoAmarilloArbol, 0f, 1.5f)); // fundido a negro
-        yield return Hablar(ab, CloseUp.Ab); // ab [10] (antes 16)
+        yield return Hablar(mc, CloseUp.Mc); // mc [24]
+        yield return Hablar(ab, CloseUp.Ab); // ab [13]
+        //  Mc se gira ligeramente a mirar a su Iaio
+        yield return Hablar(ab, CloseUp.Ab); // ab [14]
 
-        yield return new WaitUntil(() => treeMinigame.ramasLimpias);
+        //  La niña lagrimea y alza sus manos al cielo observando sus palmas bajo el olivo
+        yield return Hablar(mc, CloseUp.Mc); // mc [25]
+        //  Mc baja los brazos con sus palmas mirando al verdor
+        yield return Hablar(mc, CloseUp.Mc); // mc [26]
+        //  El Iaio posa una mano sobre el hombro de Mc y ella la acuna en su mejilla
+        yield return Hablar(mc, CloseUp.Mc); // mc [27]
 
-        yield return Hablar(mc, CloseUp.Mc); // mc [23] (antes 43)
-        yield return Hablar(ab, CloseUp.Ab); // ab [11] (antes 18)
+        //  MUSIC IN [ INTRO BG ]
+        //  Mc camina hacia la izquierda mientras su Iaio la observa
+        animatorMc.AndarL();
+        yield return new WaitForSeconds(1.5f);
+        animatorMc.BaseL();
 
-        yield return new WaitUntil(() => treeMinigame.ended);
-        yield return Hablar(ab, CloseUp.Ab); // ab [12] (antes 19)
-        yield return StartCoroutine(FundidoNegroSprite(cuadradoNegro, 1f, 1.5f)); // fundido a negro
+        yield return Hablar(ab, CloseUp.Ab); // ab [15]
 
-        // ToggleCamera();
+        //  La niña se gira sonriendo y le tiende la mano a su Iaio
+        yield return Hablar(mc, CloseUp.Mc); // mc [28]
+
+        //  El Iaio toma la mano de su nieta y caminan juntos hacia Benlloch
+        //  CAMERA VERTICAL [ TÍTULO ]
+        yield return StartCoroutine(FundidoBloque(cuadradoNegro, 1f, 1.5f)); // Fundido a negro
+
         SceneManager.LoadScene("Pueblo");
     }
+    
     IEnumerator CorrerMcAlArbol()
     {
         float velocidad = 4f;
@@ -447,27 +512,43 @@ public class Prologo : MonoBehaviour
         }
         return false;
     }
-    IEnumerator FundidoNegroSprite(SpriteRenderer cuadradoNegro, float alphaObjetivo, float duracion)
+    IEnumerator FundidoBloque(SpriteRenderer sprite, float alphaObjetivo, float duracion)
     {
-        cuadradoNegro.gameObject.SetActive(true);
+        if (sprite == null) yield break;
 
-        Color colorActual = cuadradoNegro.color;
+        sprite.gameObject.SetActive(true);
+
+        yield return null;
+        yield return null;
+
+        Color colorActual = sprite.color;
         float alphaInicial = colorActual.a;
         float tiempo = 0f;
 
+        bool desvaneciendo = alphaObjetivo < alphaInicial;
+
         while (tiempo < duracion)
         {
-            tiempo += Time.deltaTime;
-            float nuevoAlpha = Mathf.Lerp(alphaInicial, alphaObjetivo, tiempo / duracion);
-            cuadradoNegro.color = new Color(colorActual.r, colorActual.g, colorActual.b, nuevoAlpha);
+            tiempo += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(tiempo / duracion);
+
+            
+            float curvaBase = desvaneciendo
+                ? (t * t)
+                : 1f - ((1f - t) * (1f - t));
+
+            float tFluido = Mathf.Lerp(t, curvaBase, 0.8f);
+
+            float nuevoAlpha = Mathf.Lerp(alphaInicial, alphaObjetivo, tFluido);
+            sprite.color = new Color(colorActual.r, colorActual.g, colorActual.b, nuevoAlpha);
             yield return null;
         }
 
-        cuadradoNegro.color = new Color(colorActual.r, colorActual.g, colorActual.b, alphaObjetivo);
+        sprite.color = new Color(colorActual.r, colorActual.g, colorActual.b, alphaObjetivo);
 
         if (alphaObjetivo <= 0f)
         {
-            cuadradoNegro.gameObject.SetActive(false);
+            sprite.gameObject.SetActive(false);
         }
     }
 
