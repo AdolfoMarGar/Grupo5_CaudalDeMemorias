@@ -119,7 +119,7 @@ public class Prologo : MonoBehaviour
 
         yield return TextoNegro(); // mc [3] (antes 8)
         yield return new WaitForSeconds(1f);
-
+        Debug.Log("Activamos abuelo");
         ab.gameObject.SetActive(true); // activamos abuelo en posicion
 
         yield return Hablar(ab, CloseUp.AbPre); // ab [0] (antes 0)
@@ -349,12 +349,12 @@ public class Prologo : MonoBehaviour
 
     }
     private IEnumerator TextoInteractable(
-        Interactable interact,
-        Canvas canva,
-        TextScreen targetTextScreen,
-        int closeUpId,
-        bool mantenerAbierto = false,
-        int? idTextGroup = null)
+    Interactable interact,
+    Canvas canva,
+    TextScreen targetTextScreen,
+    int closeUpId,
+    bool mantenerAbierto = false,
+    int? idTextGroup = null)
     {
         if (interact == null || targetTextScreen == null)
         {
@@ -362,13 +362,26 @@ public class Prologo : MonoBehaviour
             yield break;
         }
 
-        // Si se pasa idTextGroup, leemos ese grupo sin tocar selectedTextGroup; si es null, usamos el actual
         int indiceAMostrar = idTextGroup.HasValue ? idTextGroup.Value : interact.GetSelectedTextGroup();
+        var grupos = interact.GetTextGroups();
+
+        // 1. Comprobamos el rango ANTES de llamar a GetTextGroup() para no disparar Debug.LogError
+        if (grupos == null || indiceAMostrar < 0 || indiceAMostrar >= grupos.Count)
+        {
+            Debug.LogWarning($"[Prologo] '{interact.name}' no tiene grupo en el índice {indiceAMostrar} (Total: {grupos?.Count ?? 0}). Saltando diálogo.", this);
+            if (!mantenerAbierto)
+            {
+                targetTextScreen.OcultarTodo();
+            }
+            yield break;
+        }
+
+        // 2. Ahora es seguro obtener el grupo
         DialogueLineGroup grupo = interact.GetTextGroup(indiceAMostrar);
 
         if (!TieneTextoValido(grupo))
         {
-            Debug.LogWarning($"[Prologo] El grupo {indiceAMostrar} en '{interact.name}' está vacío o fuera de rango. Saltando diálogo.", this);
+            Debug.LogWarning($"[Prologo] El grupo {indiceAMostrar} en '{interact.name}' está vacío. Saltando diálogo.", this);
             if (!idTextGroup.HasValue)
             {
                 AvanzarSiguienteGrupo(interact, indiceAMostrar);
@@ -402,7 +415,6 @@ public class Prologo : MonoBehaviour
 
         targetTextScreen.OnDialogosTerminados -= TerminoElTexto;
 
-        // Solo avanzamos selectedTextGroup si NO se indicó un idTextGroup explícito
         if (!idTextGroup.HasValue)
         {
             AvanzarSiguienteGrupo(interact, indiceAMostrar);
