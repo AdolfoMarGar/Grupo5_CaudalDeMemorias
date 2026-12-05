@@ -76,19 +76,19 @@ public class Prologo : MonoBehaviour
     {
 
     }
-    private IEnumerator Hablar(Interactable personaje, CloseUp retrato, int hastaLinea, bool mantenerAbierto = false)
+    private IEnumerator Hablar(Interactable personaje, CloseUp retrato, bool mantenerAbierto = false, int? idTextGroup = null)
     {
-        yield return TextoInteractable(personaje, canvaText, textScreen, (int)retrato, hastaLinea, mantenerAbierto);
+        yield return TextoInteractable(personaje, canvaText, textScreen, (int)retrato, mantenerAbierto, idTextGroup);
     }
 
-    private IEnumerator TextoNegro(int hastaLinea, bool mantenerAbierto = false)
+    private IEnumerator TextoNegro(bool mantenerAbierto = false, int? idTextGroup = null)
     {
-        yield return TextoInteractable(mc, canvaFondoNegro, textScreenFondoNegro, -1, hastaLinea, mantenerAbierto);
+        yield return TextoInteractable(mc, canvaFondoNegro, textScreenFondoNegro, -1, mantenerAbierto, idTextGroup);
     }
 
-    private IEnumerator TextoBlanco(int hastaLinea, bool mantenerAbierto = false)
+    private IEnumerator TextoBlanco(bool mantenerAbierto = false, int? idTextGroup = null)
     {
-        yield return TextoInteractable(mc, canvaFondoBlanco, textScreenFondoBlanco, -1, hastaLinea, mantenerAbierto);
+        yield return TextoInteractable(mc, canvaFondoBlanco, textScreenFondoBlanco, -1, mantenerAbierto, idTextGroup);
     }
 
     IEnumerator SecuenciaPrologo()
@@ -351,46 +351,91 @@ public class Prologo : MonoBehaviour
 
     }
     private IEnumerator TextoInteractable(
-    Interactable interact,
-    Canvas canva,
-    TextScreen textScreen,
-    int closeUpId,
-    int endTextId,
-    bool mantenerAbierto = false)
+        Interactable interact,
+        Canvas canva,
+        TextScreen targetTextScreen,
+        int closeUpId,
+        bool mantenerAbierto = false,
+        int? idTextGroup = null)
     {
-        treeMinigame.textOngoing = true;
-        bool dialogosTerminados = false;
-        textScreen.OnDialogosTerminados += TerminoElTexto;
+        if (interact == null || targetTextScreen == null)
+        {
+            Debug.LogError("Falta asignar Interactable o TextScreen en Prologo.", this);
+            yield break;
+        }
 
-        // 1. Se preparan CloseUp y Diálogo en el MISMO frame (sin yield return null entre medias)
+        // Si se pasa idTextGroup, leemos ese grupo sin tocar selectedTextGroup; si es null, usamos el actual
+        int indiceAMostrar = idTextGroup.HasValue ? idTextGroup.Value : interact.GetSelectedTextGroup();
+        DialogueLineGroup grupo = interact.GetTextGroup(indiceAMostrar);
+
+        if (!TieneTextoValido(grupo))
+        {
+            Debug.LogWarning($"[Prologo] El grupo {indiceAMostrar} en '{interact.name}' está vacío o fuera de rango. Saltando diálogo.", this);
+            if (!idTextGroup.HasValue)
+            {
+                AvanzarSiguienteGrupo(interact, indiceAMostrar);
+            }
+            if (!mantenerAbierto)
+            {
+                targetTextScreen.OcultarTodo();
+            }
+            yield break;
+        }
+
+        if (treeMinigame != null) treeMinigame.textOngoing = true;
+
+        bool dialogosTerminados = false;
+        void TerminoElTexto() => dialogosTerminados = true;
+
+        targetTextScreen.OnDialogosTerminados += TerminoElTexto;
+
         if (closeUpId >= 0)
         {
-            textScreen.ShowCloseUp(closeUpId);
+            targetTextScreen.ShowCloseUp(closeUpId);
         }
         else
         {
-            textScreen.HideAllCloseUps();
+            targetTextScreen.HideAllCloseUps();
         }
 
-        textScreen.MostrarDialogos( interact.GetTextGroup());
+        targetTextScreen.MostrarDialogos(grupo);
 
-        // 2. Esperamos a que el jugador termine de leer
         yield return new WaitUntil(() => dialogosTerminados);
 
-        textScreen.OnDialogosTerminados -= TerminoElTexto;
-        interact.SetSelectedTextGroup(endTextId + 1);
-        treeMinigame.textOngoing = false;
+        targetTextScreen.OnDialogosTerminados -= TerminoElTexto;
 
-        // 3. Si NO se mantiene abierto (ej. viene una cinemática o fundido), ocultamos todo
+        // Solo avanzamos selectedTextGroup si NO se indicó un idTextGroup explícito
+        if (!idTextGroup.HasValue)
+        {
+            AvanzarSiguienteGrupo(interact, indiceAMostrar);
+        }
+
+        if (treeMinigame != null) treeMinigame.textOngoing = false;
+
         if (!mantenerAbierto)
         {
-            textScreen.OcultarTodo(); // <-- Método nuevo en TextScreen (ver abajo)
+            targetTextScreen.OcultarTodo();
         }
+    }
 
-        void TerminoElTexto()
+    private void AvanzarSiguienteGrupo(Interactable interact, int indiceActual)
+    {
+        var grupos = interact.GetTextGroups();
+        if (grupos != null && indiceActual + 1 < grupos.Count)
         {
-            dialogosTerminados = true;
+            interact.SetSelectedTextGroup(indiceActual + 1);
         }
+    }
+
+    private bool TieneTextoValido(DialogueLineGroup grupo)
+    {
+        if (grupo == null || grupo.lines == null || grupo.lines.Count == 0) return false;
+
+        foreach (string linea in grupo.lines)
+        {
+            if (!string.IsNullOrWhiteSpace(linea)) return true;
+        }
+        return false;
     }
     IEnumerator FundidoNegroSprite(SpriteRenderer cuadradoNegro, float alphaObjetivo, float duracion)
     {
