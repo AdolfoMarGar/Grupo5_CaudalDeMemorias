@@ -173,7 +173,8 @@ public class TreeMinigame : MonoBehaviour
         if (objetoClickeado is TreeBranch treeBranch)
         {
             if (textOngoing) return;
-            treeBranch.SetActive(false);
+            treeBranch.Interact();
+            //treeBranch.SetActive(false);
             treeCount--;
         }
         else if (objetoClickeado is DirtSpots dirtSpot)

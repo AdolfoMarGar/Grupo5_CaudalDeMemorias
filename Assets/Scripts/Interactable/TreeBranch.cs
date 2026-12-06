@@ -1,17 +1,42 @@
+using System.Collections;
 using UnityEngine;
 
 public class TreeBranch : TreeInteractable
 {
+    [SerializeField] private float duracionFade = 0.5f;
+    private bool interactuado = false;
+
     public override void Interact()
     {
-        base.Interact(); // Opcional: ejecuta primero lo que tuviera la base
+        if (interactuado) return;
+        interactuado = true;
 
-        //se desactiva el sprite y el collider del objeto para que no se pueda interactuar con él
-        //pero no el objeto completo ya que necesitamos que siga existiendo para poder contar cuántos quedan en la escena
-        var sr = GetComponent<SpriteRenderer>();
-        if (sr != null) sr.enabled = false;
+        base.Interact(); // Ejecuta primero lo que tuviera la base
 
+        // Desactivamos el collider al instante para evitar más interacciones durante el fade
         var col = GetComponent<BoxCollider2D>();
         if (col != null) col.enabled = false;
+
+        var sr = GetComponent<SpriteRenderer>();
+        if (sr != null)
+        {
+            StartCoroutine(FadeOutSprite(sr, duracionFade));
+        }
+    }
+
+    private IEnumerator FadeOutSprite(SpriteRenderer sr, float duracion)
+    {
+        Color colorInicial = sr.color;
+        float tiempo = 0f;
+
+        while (tiempo < duracion)
+        {
+            tiempo += Time.deltaTime;
+            float alpha = Mathf.Lerp(colorInicial.a, 0f, tiempo / duracion);
+            sr.color = new Color(colorInicial.r, colorInicial.g, colorInicial.b, alpha);
+            yield return null;
+        }
+        sr.color = new Color(colorInicial.r, colorInicial.g, colorInicial.b, 0f);
+        sr.enabled = false;
     }
 }
