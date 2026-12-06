@@ -1038,8 +1038,8 @@ MonoBehaviour:
   - lines:
     - "Peque, ya no tengo edad para que se preocupen tanto por m\xED. Te prometo
       que todo va bien."
-    - "...Es un l\xE1stima. (crear un bloque solo para esto, va antes del Hm? de
-      Mem)"
+  - lines:
+    - "...Es un l\xE1stima."
   - lines:
     - El viejo olivo.
   - lines:
@@ -1111,7 +1111,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec56bdbd51600544bb90f667f51341bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimatorController
-  Andando: 1
+  Andando: 0
   Juntos: 0
   right: 1
   baseIzquierda: {fileID: 21300000, guid: ec870cb460ddc7348978f97650fb5221, type: 3}

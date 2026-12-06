@@ -160,8 +160,8 @@ public class Prologo : MonoBehaviour
         animatorMc.BaseL();
         //!TO DO¡ Mc abraza al Iaio con energía y él la rodea con ternura (animación de abrazo mutuo)
         Vector3 posAntesDeTemblar = mc.transform.position;
-        Coroutine corrutinaTemblar = StartCoroutine(TemblarMc(Mathf.Infinity));
-        
+        Coroutine corrutinaTemblar = StartCoroutine(TemblarMc(Mathf.Infinity, 0.01f));
+
         yield return Hablar(mc, CloseUp.Mc); // mc [8]
         yield return Hablar(ab, CloseUp.Ab); // ab [1]
 
