@@ -149,7 +149,7 @@ public class Prologo : MonoBehaviour
         yield return new WaitForSeconds(1f);
 
         yield return Hablar(mc, CloseUp.Mc); // mc [6]
-                                                   //!TO DO¡ Mc se gira lentamente, incrédula, hacia su Iaio (hacer giro lento / animación de sorpresa)
+                                             //!TO DO¡ Mc se gira lentamente, incrédula, hacia su Iaio (hacer giro lento / animación de sorpresa)
         animatorMc.BaseL();
 
         yield return Hablar(mc, CloseUp.Mc, true); // mc [7]
@@ -159,22 +159,32 @@ public class Prologo : MonoBehaviour
         yield return StartCoroutine(CorrerMcAlAb());
         animatorMc.BaseL();
         //!TO DO¡ Mc abraza al Iaio con energía y él la rodea con ternura (animación de abrazo mutuo)
-
+        Vector3 posAntesDeTemblar = mc.transform.position;
+        Coroutine corrutinaTemblar = StartCoroutine(TemblarMc(Mathf.Infinity));
+        
         yield return Hablar(mc, CloseUp.Mc); // mc [8]
         yield return Hablar(ab, CloseUp.Ab); // ab [1]
 
+        if (corrutinaTemblar != null) StopCoroutine(corrutinaTemblar);
+        mc.transform.position = posAntesDeTemblar;
+
         // Mc se aparta un poco del abrazo, aún sujetando al Iaio por los brazos
-        yield return StartCoroutine(SepararMcAlAb());
+        StartCoroutine(SepararMcAlAb());
 
         yield return Hablar(mc, CloseUp.Mc); // mc [9]
         yield return Hablar(ab, CloseUp.Ab); // ab [2]
-                                                   //!TO DO¡ El Iaio la observa en silencio con una sonrisa; Mc mantiene la mirada expectante y confusa (pausa / expresiones)
+                                             //!TO DO¡ El Iaio la observa en silencio con una sonrisa; Mc mantiene la mirada expectante y confusa (pausa / expresiones)
         yield return Hablar(ab, CloseUp.Ab); // ab [3]
         yield return Hablar(mc, CloseUp.Mc); // mc [10]
-                                                   //!TO DO¡ El Iaio ríe con ternura y posa una mano sobre la cabeza de la niña (animación abuelo)
-                                                   //!TO DO¡ El Iaio mira al árbol tras Mc (orientar/animar vista del abuelo)
+                                             //!TO DO¡ El Iaio ríe con ternura y posa una mano sobre la cabeza de la niña (animación abuelo)
+                                             //!TO DO¡ El Iaio mira al árbol tras Mc (orientar/animar vista del abuelo)
         yield return Hablar(ab, CloseUp.Ab); // ab [4]
+        yield return new WaitForSeconds(1f);
+        yield return Hablar(ab, CloseUp.Ab); // ab [4]
+
         yield return Hablar(mc, CloseUp.Mc); // mc [11]
+        yield return new WaitForSeconds(1f);
+
         yield return Hablar(ab, CloseUp.Ab); // ab [5]
 
         // El Iaio camina lentamente hacia el árbol mientras Mc permanece quieta observándolo
@@ -184,9 +194,9 @@ public class Prologo : MonoBehaviour
         // Mc se acerca al árbol y a su Iaio colocándose detrás de él
         yield return StartCoroutine(AcercarMcDetrasDeAb());
         yield return Hablar(mc, CloseUp.Mc); // mc [12]
-                                                   //!TO DO¡ El Iaio no aparta la mirada del árbol, sus ojos se tornan un poco cristalinos (expresión / retrato)
+                                             //!TO DO¡ El Iaio no aparta la mirada del árbol, sus ojos se tornan un poco cristalinos (expresión / retrato)
         yield return Hablar(ab, CloseUp.Ab); // ab [7]
-                                                   //!TO DO¡ Mc mira a su alrededor, apenada (animación de mirar alrededor)
+                                             //!TO DO¡ Mc mira a su alrededor, apenada (animación de mirar alrededor)
         yield return Hablar(mc, CloseUp.Mc); // mc [13]
         yield return Hablar(ab, CloseUp.Ab); // ab [8]
 
@@ -194,7 +204,7 @@ public class Prologo : MonoBehaviour
         yield return StartCoroutine(TemblarMc(2f, 0.01f));
         yield return Hablar(mc, CloseUp.Mc); // mc [14]
 
-                                             //!TO DO¡ Mc se lanza una vez más en brazos de su Iaio llorando desconsoladamente (mover 'mc' al abuelo y animación de abrazo/llanto)
+        //!TO DO¡ Mc se lanza una vez más en brazos de su Iaio llorando desconsoladamente (mover 'mc' al abuelo y animación de abrazo/llanto)
 
         // Fundido a negro
         yield return StartCoroutine(FundidoBloque(cuadradoNegro, 1f, 1.5f));
@@ -255,12 +265,12 @@ public class Prologo : MonoBehaviour
 
         yield return StartCoroutine(FundidoBloque(CirculoAmarilloArbol, 0f, 1.5f));
 
-        yield return Hablar(ab, CloseUp.Ab,false ,16); // texto abuelo
+        yield return Hablar(ab, CloseUp.Ab, false, 17); // texto abuelo
 
         yield return new WaitUntil(() => treeMinigame.ramasLimpias);
 
-        yield return Hablar(mc, CloseUp.Mc,false ,29); // texto mc
-        yield return Hablar(ab, CloseUp.Ab, false, 17); // texto abuelo
+        yield return Hablar(mc, CloseUp.Mc, false, 29); // texto mc
+        yield return Hablar(ab, CloseUp.Ab, false, 18); // texto abuelo
 
         // Mientras el minijuego no haya terminado, avisa cada vez que fallosGlyphs sea un múltiplo nuevo de 3
         int ultimoAvisoFallos = 0;
@@ -270,12 +280,12 @@ public class Prologo : MonoBehaviour
             if (fallosActuales > 0 && fallosActuales % 5 == 0 && fallosActuales != ultimoAvisoFallos)
             {
                 ultimoAvisoFallos = fallosActuales;
-                yield return Hablar(ab, CloseUp.Ab, false, 18);
+                yield return Hablar(ab, CloseUp.Ab, false, 19);
             }
             yield return null;
         }
         yield return new WaitUntil(() => treeMinigame.ended);
-        yield return Hablar(ab, CloseUp.Ab, false, 19); // texto abuelo
+        yield return Hablar(ab, CloseUp.Ab, false, 20); // texto abuelo
         yield return StartCoroutine(FundidoBloque(cuadradoAmarillo, 1f, 1.5f));
 
         //!TO DO¡ Cambiar sprite/estado del olivo a brillante y sano
@@ -289,7 +299,7 @@ public class Prologo : MonoBehaviour
                                              //!TO DO¡ Mc se gira ligeramente a mirar a su Iaio (animatorMc.BaseL())
         yield return Hablar(ab, CloseUp.Ab); // ab [14]
 
-        //!TO DO¡ La niña lagrimea y alza sus manos al cielo observando sus palmas bajo el olivo (animación)
+        //!TO DO¡ mc alza sus manos al cielo observando sus palmas bajo el olivo (animación)
         yield return Hablar(mc, CloseUp.Mc); // mc [25]
                                              //!TO DO¡ Mc baja los brazos con sus palmas mirando al verdor (animación)
         yield return Hablar(mc, CloseUp.Mc); // mc [26]
@@ -297,7 +307,7 @@ public class Prologo : MonoBehaviour
         yield return Hablar(mc, CloseUp.Mc); // mc [27]
 
         //!TO DO¡ MUSIC IN [ INTRO BG ] (iniciar música de introducción)
-      
+
         animatorMc.BaseL();
 
         yield return Hablar(ab, CloseUp.Ab); // ab [15]
@@ -354,7 +364,7 @@ public class Prologo : MonoBehaviour
     }
     IEnumerator CorrerMcAlAb()
     {
-        float velocidad = 4f;
+        float velocidad = 8f;
         Vector3 destino = new Vector3(
             ab.transform.position.x + 0.3f,
             mc.transform.position.y,
@@ -379,7 +389,7 @@ public class Prologo : MonoBehaviour
     {
         float velocidad = 10f;
         Vector3 destino = new Vector3(
-            ab.transform.position.x + 1.2f,
+            ab.transform.position.x + 0.8f,
             mc.transform.position.y,
             mc.transform.position.z
         );

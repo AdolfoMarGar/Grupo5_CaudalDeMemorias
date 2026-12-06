@@ -1038,6 +1038,7 @@ MonoBehaviour:
   - lines:
     - "Peque, ya no tengo edad para que se preocupen tanto por m\xED. Te prometo
       que todo va bien."
+  - lines:
     - "...Es una l\xE1stima."
   - lines:
     - El viejo olivo.
@@ -1107,7 +1108,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec56bdbd51600544bb90f667f51341bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimatorController
-  Andando: 1
+  Andando: 0
   Juntos: 0
   right: 1
   baseIzquierda: {fileID: 21300000, guid: ec870cb460ddc7348978f97650fb5221, type: 3}
@@ -3568,8 +3569,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 015f163d3dd00b345a2f0e8ecebb0205, type: 2}
-  m_sharedMaterial: {fileID: 6089729962151287127, guid: 015f163d3dd00b345a2f0e8ecebb0205, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

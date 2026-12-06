@@ -1409,10 +1409,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Npcs
   id: 4
   active: 1
-  texts:
-  - 'No des tantas vueltas, que me tapas el Sol. '
-  - "(Qu\xE9 cantidad de energ\xEDa.) \xBFHm? Qu\xE9. "
-  selectedText: 0
+  textGroups: []
+  selectedTextGroup: 0
   animarEscala: 1
   amplitudEscala: 0.03
   velocidadEscala: 2
@@ -2140,12 +2138,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Npcs
   id: 1
   active: 1
-  texts:
-  - "\xBFHm? Ah, \xA1hola, coraz\xF3n! \xBFNecesitas algo? "
-  - "Vale, esto aqu\xED, y\u2026 Ah, \xA1hola! \xBFQu\xE9 necesitas, coraz\xF3n? "
-  - "Deber\xEDa buscar un huequito para ir al bar\u2026 Ah, \xA1Mem\xF2ria! \xBFC\xF3mo
-    estamos hoy?  "
-  selectedText: 0
+  textGroups: []
+  selectedTextGroup: 0
   animarEscala: 1
   amplitudEscala: 0.03
   velocidadEscala: 2
@@ -4446,14 +4440,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Npcs
   id: 5
   active: 1
-  texts:
-  - Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ultricies tincidunt
-    ornare.
-  - 'Nullam semper risus non placerat viverra. Donec porta dui sapien, in hendrerit
-    elit pretium at. Mauris sagittis sapien a ex semper, id fermentum metus eleifend. '
-  - 'Aliquam erat volutpat. Mauris lacinia eget turpis non placerat. Vestibulum imperdiet
-    ex hendrerit sapien sollicitudin lobortis. '
-  selectedText: 0
+  textGroups: []
+  selectedTextGroup: 0
   animarEscala: 1
   amplitudEscala: 0.03
   velocidadEscala: 2
@@ -4743,11 +4731,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Npcs
   id: 3
   active: 1
-  texts:
-  - 'Habla. '
-  - 'Hola. Habla. '
-  - (No me pagan lo suficiente)
-  selectedText: 0
+  textGroups: []
+  selectedTextGroup: 0
   animarEscala: 1
   amplitudEscala: 0.03
   velocidadEscala: 2
@@ -8680,15 +8665,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Npcs
   id: 6
   active: 1
-  texts:
-  - "\xA1Oh-ho, que alguien me pellizque! \xBFMis ojos me enga\xF1an, o la chiquilla
-    m\xE1s revoltosa de la provincia ha decidido  reaparecer?  "
-  - "\xBFEh? Ah, s\xED. Buenos d\xEDas, y eso. Pero oye, cu\xE9ntame, \xBFqu\xE9
-    tal las cosas por la \u201Cgran ciudad\u201D? "
-  - "Bueno, puede ser, s\xED, puede ser. En la ciudad pasan m\xE1s cosas,  \xA1pero
-    ojo!, tambi\xE9n es m\xE1s dif\xEDcil enterarse de ellas. No  sabr\xEDa decirte
-    si a m\xED personalmente me compensa, la verdad "
-  selectedText: 0
+  textGroups: []
+  selectedTextGroup: 0
   animarEscala: 1
   amplitudEscala: 0.03
   velocidadEscala: 2
@@ -9933,11 +9911,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Npcs
   id: 2
   active: 1
-  texts:
-  - Buenas
-  - "\xBF? "
-  - "Me llaman\u2026 El Cepa. "
-  selectedText: 0
+  textGroups: []
+  selectedTextGroup: 0
   animarEscala: 1
   amplitudEscala: 0.03
   velocidadEscala: 2
