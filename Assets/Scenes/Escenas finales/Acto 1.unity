@@ -1551,6 +1551,66 @@ Transform:
   - {fileID: 2067008449}
   m_Father: {fileID: 225502588}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &326528248
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 326528249}
+  - component: {fileID: 326528250}
+  m_Layer: 0
+  m_Name: Extras
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &326528249
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 326528248}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 384277613}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &326528250
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 326528248}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ad2a4d0f3aa8d547a81471e848bf91d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Npcs
+  id: 0
+  active: 1
+  textGroups:
+  - lines:
+    - "\xA1Galga! \xA1Ferr\xE1n la est\xE1 liando otra vez!"
+  - lines:
+    - "\xA1J\xE1, te tiene calado!"
+  - lines:
+    - "C\xE1llate. Solo ten\xEDa curiosidad por ver qu\xE9 mezcla sal\xEDa. Podr\xEDa
+      haber sido EL c\xF3ctel."
+  - lines:
+    - "S\xED, molotov; no te fastidia."
+  selectedTextGroup: 0
+  animarEscala: 1
+  amplitudEscala: 0.07
+  velocidadEscala: 2
 --- !u!1 &348256740
 GameObject:
   m_ObjectHideFlags: 0
@@ -1749,12 +1809,15 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1383530928}
+  - {fileID: 1565944428}
   - {fileID: 471459367}
   - {fileID: 2110597404}
   - {fileID: 1000286769}
   - {fileID: 296861847}
   - {fileID: 853175778}
   - {fileID: 1880539225}
+  - {fileID: 326528249}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &403505196
@@ -2138,7 +2201,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Npcs
   id: 1
   active: 1
-  textGroups: []
+  textGroups:
+  - lines:
+    - "Cari\xF1o, enti\xE9ndeme, por favor."
+    - "Tengo muchas tareas que completar este verano, y de verdad que no puedo permitirme
+      salir a perseguir fantas\xEDas, por mucho que me gustar\xEDa."
+  - lines:
+    - Ay, tesoro.
+  - lines:
+    - "Otro d\xEDa, \xBFvale?"
   selectedTextGroup: 0
   animarEscala: 1
   amplitudEscala: 0.03
@@ -4440,7 +4511,83 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Npcs
   id: 5
   active: 1
-  textGroups: []
+  textGroups:
+  - lines:
+    - "\xBF...Mem\xF2ria? \xA1Ey, Mem\xF2ria! \xA1Cuant\xEDsimo tiempo!"
+  - lines:
+    - "Je, me temo que esa vendr\xEDa siendo mi frase."
+    - "\xBFPero c\xF3mo has estado? \xBFTodo bien?"
+  - lines:
+    - Desde luego...
+  - lines:
+    - "Ey, Mem\xF2ria, tengo muchas ganas de que nos pongamos al d\xEDa, pero de
+      verdad que no les puedo dejar solos. Nunca. Tsk."
+  - lines:
+    - "Entra un rato cuando te apetezca. Estar\xE9 por aqu\xED si me necesitas."
+    - "Si por milagros de la vida no estoy, probablemente est\xE9 Lara. \xA1Ha preguntado
+      mucho por ti, por cierto!"
+    - "P\xE1sate alg\xFAn d\xEDa de estos a verla, \xBFvale?"
+  - lines:
+    - "No intentes eso de nuevo. S\xE9 que tienes la tensi\xF3n alta; solo me faltar\xEDa
+      que viniese tu mujer a quejarse."
+  - lines:
+    - "\xA1Sh! En mi bar no se habla as\xED con una ni\xF1a delante."
+  - lines:
+    - "Hola. Situaci\xF3n solventada, por cierto."
+    - "Quer\xEDas decirme antes algo, \xBFno? Perdona por haberte dejado con la palabra
+      en la boca."
+  - lines:
+    - Claro, lo que necesites.
+  - lines:
+    - (...)
+    - "S\xEDgueme."
+    - "\xA1J! Enc\xE1rgate un rato de la barra, por favor."
+  - lines:
+    - "Bueno, pues t\xFA dir\xE1s."
+  - lines:
+    - "Sorpr\xE9ndeme."
+  - lines:
+    - "...Eso parece, s\xED."
+  - lines:
+    - "\xBF...? \xBFCorrecto, supongo? \xBF...Me he perdido algo?"
+  - lines:
+    - "Mem\xF2ria, al grano."
+  - lines:
+    - "...A-j\xE1..."
+  - lines:
+    - "La... \xBFRuta del Agua?"
+  - lines:
+    - "Bueno, hm, d\xE9jame digerir todo esto un momento, por favor."
+  - lines:
+    - ...A ver. Voy a ser clara.
+    - "Aunque no tenga razones para creerte m\xE1s all\xE1 de tu buena fe... tampoco
+      tengo razones para no creerte; aparte de, bueno, la l\xF3gica objetiva y el
+      principio de c\xF3mo funcionan y por qu\xE9 pasan las cosas, supongo."
+  - lines:
+    - Pero.
+  - lines:
+    - "En Benlloc, conocemos como \u201CRuta del Agua\u201D a una antigua red hidr\xE1ulica
+      espec\xEDfica de la zona que, a trav\xE9s de diferentes herramientas y mecanismos,
+      suministraba al pueblo con agua; hace a\xF1os. Muchos m\xE1s de nacer t\xFA.
+      Bueno, y tambi\xE9n de nacer yo, supongo."
+  - lines:
+    - "Entonces, ese plan o sue\xF1o de \u201Crestaurar\u201D esa ruta suena noble,
+      pero altamente improbable y... pr\xE1cticamente innecesario, sinceramente."
+    - "Hoy en d\xEDa todos tenemos agua corriente. Por no hablar del posible mantenimiento
+      que requerir\xEDa algo as\xED, y no queda mucha gente en el pueblo. Adem\xE1s-"
+  - lines:
+    - (...)
+  - lines:
+    - Je, bueno, venga.
+  - lines:
+    - "Yo empezar\xEDa mirando el primer aljibe."
+  - lines:
+    - "Hm, en la entrada del pueblo. Sol\xEDa tambi\xE9n haber un cartel que explicaba
+      c\xF3mo funcionaban estos dep\xF3sitos de agua subterr\xE1neos."
+  - lines:
+    - En fin, buena suerte.
+    - "Me temo que no puedo ayudarte mucho m\xE1s con este tema pero, si necesitas
+      ayuda en cualquier otro, ya sabes d\xF3nde estoy."
   selectedTextGroup: 0
   animarEscala: 1
   amplitudEscala: 0.03
@@ -4731,7 +4878,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Npcs
   id: 3
   active: 1
-  textGroups: []
+  textGroups:
+  - lines:
+    - Hm.
   selectedTextGroup: 0
   animarEscala: 1
   amplitudEscala: 0.03
@@ -7132,6 +7281,344 @@ Transform:
   m_Children: []
   m_Father: {fileID: 323777795}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1383530927
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1383530928}
+  - component: {fileID: 1383530932}
+  - component: {fileID: 1383530931}
+  - component: {fileID: 1383530930}
+  - component: {fileID: 1383530929}
+  m_Layer: 0
+  m_Name: Mc
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1383530928
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1383530927}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -241.47182, y: 17.98656, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 11}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 384277613}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1383530929
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1383530927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec56bdbd51600544bb90f667f51341bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimatorController
+  Andando: 1
+  Juntos: 0
+  right: 1
+  baseIzquierda: {fileID: 21300000, guid: 4e1035e73ab118a4894c308a4b445d24, type: 3}
+  baseDerecha: {fileID: 21300000, guid: 3a277d0ec8069b046bfa7c55055e96af, type: 3}
+  andandoIzquierda:
+  - {fileID: 21300000, guid: 71e2f280f21259240865903f91fa7d18, type: 3}
+  - {fileID: 21300000, guid: e62737ab817c9d04b9583071261cb2a6, type: 3}
+  - {fileID: 21300000, guid: 84ff80f506e959546b2659a515513ecd, type: 3}
+  - {fileID: 21300000, guid: e30aa784c61b61f4c8af5efa5a0e9c01, type: 3}
+  andandoDerecha:
+  - {fileID: 21300000, guid: fb7094e443abfef4aad690b12b42cbf4, type: 3}
+  - {fileID: 21300000, guid: 1bc9446c198bbe84ca1fa4c4d7107e93, type: 3}
+  - {fileID: 21300000, guid: ed97035cd87f124429da88384463f6aa, type: 3}
+  - {fileID: 21300000, guid: 597d7079918ff1b40911850837ca3b2e, type: 3}
+  juntosIzquierda:
+  - {fileID: 21300000, guid: d561358ce83d76746b135ae2eb3f056e, type: 3}
+  - {fileID: 21300000, guid: 73c0be47c76a37a48a6fd959ee81149c, type: 3}
+  - {fileID: 21300000, guid: b9daf08606b29264088f0e67c16c7d14, type: 3}
+  - {fileID: 21300000, guid: 255c35c81af76d942922797e9ec317e7, type: 3}
+  juntosDerecha:
+  - {fileID: 21300000, guid: 1b987bdf189972548b0f012425e2a2fa, type: 3}
+  - {fileID: 21300000, guid: b4b6e96451d1cca4ca38683ea97aed5e, type: 3}
+  - {fileID: 21300000, guid: 6cda0a1ff8746a04a9167dc2959aa2b9, type: 3}
+  - {fileID: 21300000, guid: 7b57769bebf865f438b939c96feefe15, type: 3}
+  frameDuration: 0.4
+--- !u!114 &1383530930
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1383530927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ad2a4d0f3aa8d547a81471e848bf91d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Npcs
+  id: 1
+  active: 1
+  textGroups:
+  - lines:
+    - "\xA1Te prometo que no estoy mintiendo!"
+  - lines:
+    - "\xA1No son fantas\xEDas! \xA1Solo ven a verlo!"
+  - lines:
+    - Eso es quedarse corto.
+  - lines:
+    - (...)
+    - "...S\xED. Tienes raz\xF3n. "
+    - "Si ella no me escucha, encontrar\xE9 a alguien que lo haga."
+  - lines:
+    - "Vale, Iaio. \xBFNos vemos luego?"
+  - lines:
+    - (...)
+    - (Ay...)
+    - "(\xBFY luego dicen que YO soy la cabezota? Si es que...)"
+    - "(En fin. Como dice el Iaio, no va a ser nada f\xE1cil.)"
+    - "(Je... A\xFAn me cuesta cre\xE9rmelo hasta a m\xED.)"
+    - "(Deber\xEDa pasearme por las calles; tal vez pueda convencer a alguien de
+      ayudarnos.)"
+    - "(Y... bueno, tambi\xE9n me gustar\xEDa ver si el pueblo  ha cambiado o no.
+      Lo he echado bastante de menos.)"
+  - lines:
+    - "(A qui\xE9n acudir, a qui\xE9n acudir...)"
+  - lines:
+    - "(Espera, \xBFesa no es...?)"
+    - "\xA1Do\xF1a Maite, hola! \xA1Qu\xE9 bien verla!"
+  - lines:
+    - "\xA1Sip! Todo bien. Pero ya echaba de menos volver por aqu\xED, sin duda."
+    - (Bueno, espera.)
+    - "(Do\xF1a Maite es una mujer muy responsable y respetada en el pueblo. Adem\xE1s,
+      como due\xF1a de punto de encuentro principal de los vecinos, tal vez sepa
+      algo sobre la Ruta)."
+    - "De hecho, quer\xEDa preguntarle-"
+  - lines:
+    - "(Do\xF1a Maite es s\xFAper trabajadora. Qu\xE9 envidia de fuerza.)"
+    - "(Cuando Lara y yo \xE9ramos m\xE1s peque\xF1as nos levantaba a cada una en
+      un hombro.)"
+    - "(Que esa es otra; \xBFLara ha preguntado por m\xED? No le pega mucho, pero
+      do\xF1a Maite no mentir\xEDa en eso.)"
+    - "(Bueno, da igual. Lo que importa ahora es que do\xF1a Maite seguro que me
+      puede decir algo interesante sobre la Ruta. Deber\xEDa intentar hablar con
+      ella; bien.)"
+  - lines:
+    - Em... Hola.
+  - lines:
+    - "No, no, osea, no pasa nada. Pero... a ver. Podr\xEDa\u2026 \xBFcomentarle
+      algo?"
+  - lines:
+    - "\xBF...En privado? \xBFPorfi?"
+  - lines:
+    - "...A ver. Es un poco dif\xEDcil de explicar."
+  - lines:
+    - "...Ver\xE1. Acabo de volver, \xBFno?"
+  - lines:
+    - "Y aqu\xED estoy, \xBFno?"
+  - lines:
+    - No no, va bien.
+    - "El caso, que he paseado por las afueras de Benlloc, y entonces, el viejo olivo\u2026
+      \xBFse acuerda de \xE9l? Alguna vez jugu\xE9 all\xED con Lara."
+  - lines:
+    - "Vale, perd\xF3n."
+    - "No s\xE9 exactamente c\xF3mo explicarlo, pero el olivo llevaba muchos a\xF1os
+      viejito, \xBFno?"
+    - "Pues, y que conste que no me lo estoy inventando,  \t\t\tcuando toqu\xE9 el
+      tronco surgi\xF3 una especie de luz rara, que de alguna forma lo\u2026 \xBFcur\xF3?"
+  - lines:
+    - "\xA1S\xE9 que suena raro, de verdad que s\xED! Pero le prometo que as\xED
+      pas\xF3."
+    - "Mi Iaio so\xF1aba con restaurar \u201CLa Ruta del Agua\u201D, que entiendo
+      que es toda esta zona, \xBFno? O algo as\xED."
+    - ...Y creo que puedo hacerlo. Como con el olivo.
+  - lines:
+    - "Hm-mh, el Iaio la llama as\xED. \xBFLa conoce?"
+  - lines:
+    - "Um, vale (\xBFalgo es algo, supongo?)."
+  - lines:
+    - "\xBFEntonces...?"
+  - lines:
+    - "\xA1No! Mi Iaio dec\xEDa que era importante para la  el esp\xEDritu del pueblo,
+      para su identidad y sus ra\xEDces."
+    - "Si tratar de revivir esa ruta devuelve aunque sea un poquito de ese sentimiento
+      de comunidad, quiero intentarlo, por in\xFAtil que suene."
+  - lines:
+    - "\xBFEl... primer aljibe?"
+  - lines:
+    - "(El aljibe del pueblo, la antigua \u201CRuta del Agua\u201D... Uf, as\xED
+      en fr\xEDo es mucha informaci\xF3n de repente.)"
+  - lines:
+    - "Ah, cla-claro, do\xF1a Maite. \xA1Much\xEDsimas gracias!"
+  - lines:
+    - (Vale, ahora tengo al menos un sitio por donde empezar. Creo.)
+    - "(No tiene mucho sentido seguir dando vueltas por aqu\xED. Deber\xEDa irme.)"
+  - lines:
+    - "Vale, pues este es el aljibe que dec\xEDa do\xF1a Maite."
+    - "(Est\xE1 viejuno, s\xED. Por lo que sea, nunca antes me hab\xEDa parado a
+      mirarlo bien.)"
+    - "(Y aqu\xED\u2026 \xBFeh? Um, no\u2026 \xBFdeber\xEDa haber agua? \xBFUn poquito,
+      aunque sea?)"
+    - "(El dep\xF3sito est\xE1 totalmente vac\xEDo.)"
+    - (...)
+    - "(Creo\u2026 que ahora entiendo mejor la intensidad y pasi\xF3n con las que
+      el Iaio hablaba de su, ejem, NUESTRO sue\xF1o. Es una situaci\xF3n triste,
+      y m\xE1s triste es saber que la mayor\xEDa no la conocen porque directamente
+      no les interesa.)"
+    - (Tengo que hacer algo.)
+  - lines:
+    - "(\xBF?)"
+    - (Esto es...)
+  - lines:
+    - "(\xA1Un mapa del pueblo! Menciona la Ruta y todo, \xBFser\xE1 este el cartel
+      que do\xF1a Maite hab\xEDa mencionado?)"
+    - "(No esperaba encontrarlo as\xED; o encontrarlo siquiera, vamos. En fin, \xA1lo
+      importante es que lo tengo!)"
+    - "(Aqu\xED se ven varios elementos como el aljibe repartidos por la zona; que
+      entiendo que es la Ruta, creo.)"
+    - "(\xA1Ey, hay otro aljibe cerca del olivo!)"
+    - "(Deber\xEDa ir cuanto antes.)"
+    - "(El Iaio y yo antes hemos vuelto por la calle del pozo, pero creo que tambi\xE9n
+      deber\xEDamos poder salir a la Ruta por esta. Hm\u2026)"
+  - lines:
+    - "\u2026y eso es lo que me cont\xF3 do\xF1a Maite."
+  - lines:
+    - "Aj\xE1, no deber\xEDa andar muy lejos."
+    - "A\xFAn no s\xE9 c\xF3mo, pero quiero intentar hacer lo que pas\xF3 con el
+      olivo, Iaio."
+  - lines:
+    - "\u2026Este es, \xBFno?"
+  - lines:
+    - "Va-vale (qu\xE9 nervios)."
+  - lines:
+    - "Ya\u2026 \xBFest\xE1?"
+  - lines:
+    - "\xA1\xBFHa funcionado?!"
+  - lines:
+    - "\xA1S\xED, s\xED! \xA1Ha funcionado! \xA1Ha funcionado de verdad!"
+  - lines:
+    - "Espera, \xBFqu\xE9?"
+  - lines:
+    - Um, bueno, vale (supongo).
+    - "(Pero, \xBFal bar? Asumo que querr\xE1 celebrarlo, pero no le pega nada.)"
+    - "(Tambi\xE9n es verdad que hace a\xF1os que no nos vemos\u2026 Bah, Mem\xF2ria,
+      \xBFen qu\xE9 est\xE1s pensando?)"
+    - "(Supongo que tocar\xE1 hacerle caso y ya.)"
+  selectedTextGroup: 0
+  animarEscala: 0
+  amplitudEscala: 0.07
+  velocidadEscala: 2
+--- !u!114 &1383530931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1383530927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d53125a04895d554e992ec0d444bb871, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Prologo
+  canvaText: {fileID: 0}
+  textScreen: {fileID: 0}
+  mc: {fileID: 1383530930}
+  ab: {fileID: 1565944430}
+  arbol: {fileID: 0}
+  scroll2DBg:
+  - {fileID: 0}
+  - {fileID: 0}
+  scroll2DFg:
+  - {fileID: 0}
+  - {fileID: 0}
+  cuadradoNegro: {fileID: 0}
+  cuadradoBlanco: {fileID: 0}
+  cuadradoAmarillo: {fileID: 0}
+  CirculoAmarilloArbol: {fileID: 0}
+  canvaFondoNegro: {fileID: 0}
+  canvaFondoBlanco: {fileID: 0}
+  textScreenFondoNegro: {fileID: 0}
+  textScreenFondoBlanco: {fileID: 0}
+  cam: {fileID: 0}
+  treeMinigame: {fileID: 0}
+  normalCamera: {fileID: 0}
+  secondaryCamera: {fileID: 0}
+  luzPostMinigame: {fileID: 0}
+  mcAndando: 1
+  abAndando: 1
+  mcJuntos: 1
+  abJuntos: 1
+  animatorMc: {fileID: 1383530929}
+  animatorAb: {fileID: 1565944429}
+--- !u!212 &1383530932
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1383530927}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 1306923307
+  m_SortingLayer: 4
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 3a277d0ec8069b046bfa7c55055e96af, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1.28, y: 1.28}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &1410678280
 GameObject:
   m_ObjectHideFlags: 0
@@ -7720,6 +8207,200 @@ Transform:
   - {fileID: 560274637}
   m_Father: {fileID: 1223396177}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1565944427
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1565944428}
+  - component: {fileID: 1565944431}
+  - component: {fileID: 1565944430}
+  - component: {fileID: 1565944429}
+  m_Layer: 0
+  m_Name: Ab
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1565944428
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1565944427}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -240.87183, y: 17.98656, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 11}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 384277613}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1565944429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1565944427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec56bdbd51600544bb90f667f51341bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimatorController
+  Andando: 1
+  Juntos: 0
+  right: 1
+  baseIzquierda: {fileID: 21300000, guid: ec870cb460ddc7348978f97650fb5221, type: 3}
+  baseDerecha: {fileID: 21300000, guid: 08a0bb911e9c20441882c77cf2f9a89e, type: 3}
+  andandoIzquierda:
+  - {fileID: 21300000, guid: 7aea252e43dc23647947330358984dce, type: 3}
+  - {fileID: 21300000, guid: c8bfb8db9fa8cb9448ae7bc6cc3ebaf7, type: 3}
+  - {fileID: 21300000, guid: 2e927a37480e36f49ace5d6e01e6e55d, type: 3}
+  - {fileID: 21300000, guid: bf4c1be152ea3c64dadb45bc1fc31c3f, type: 3}
+  andandoDerecha:
+  - {fileID: 21300000, guid: e883b98b8085a1c4e89bcaabcd8773cb, type: 3}
+  - {fileID: 21300000, guid: 68db64e5158c0a54799c4da7141f6811, type: 3}
+  - {fileID: 21300000, guid: f0e8699c673a23c44af03507d3e4c116, type: 3}
+  - {fileID: 21300000, guid: 52c75ee8b02e53942ac7eb2a8106b11a, type: 3}
+  juntosIzquierda:
+  - {fileID: 21300000, guid: aee455f2fe6d87a42b837ca7ddcf0246, type: 3}
+  - {fileID: 21300000, guid: 07ec9703853ecef429295ac3ed9b515e, type: 3}
+  - {fileID: 21300000, guid: f4ecaa5afdd8e9c4488d65786b2eb19e, type: 3}
+  - {fileID: 21300000, guid: 8aa2bb68f0b325a4fa36eedfdf12ee5d, type: 3}
+  juntosDerecha:
+  - {fileID: 21300000, guid: e46b823c7083259489825973d4b9e06d, type: 3}
+  - {fileID: 21300000, guid: c21942f569bac7c439ebbf421067b64c, type: 3}
+  - {fileID: 21300000, guid: 265b8b4572b4b5240ae05ac02445227b, type: 3}
+  - {fileID: 21300000, guid: 197a2806b66efb946a8820a30886b5de, type: 3}
+  frameDuration: 0.4
+--- !u!114 &1565944430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1565944427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ad2a4d0f3aa8d547a81471e848bf91d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Npcs
+  id: 2
+  active: 1
+  textGroups:
+  - lines:
+    - "Bueno, nadie dijo que fuera a ser f\xE1cil."
+  - lines:
+    - "Nada es f\xE1cil en esta vida, y mucho menos aquello que vale la pena."
+  - lines:
+    - (...)
+    - Bien.
+    - Igualmente, no juzgues con demasiada dureza a ALE; voy a quedarme y ver si
+      la puedo convencer.
+  - lines:
+    - "Claro, peque. P\xF3rtate bien."
+  - lines:
+    - Venga, peque, no te lo tomes tan a pecho.
+    - "Maite ha contado verdades como pu\xF1os, pero est\xE1 demasiado ocupada para
+      mirar m\xE1s all\xE1 de la objetividad. Nos toca a nosotros ayudar un poco."
+    - "Bueno, \xBFpor aqu\xED est\xE1 el aljibe que conecta con el del pueblo, dec\xEDas?"
+  - lines:
+    - (...)
+    - Venga, vamos pues.
+  - lines:
+    - Hm-hm, este es. Ahora que lo veo, lo recuerdo un poco.
+    - "Mi padre, tu bisabuelo, era pastor. Sol\xEDamos pasar por este aljibe y parar
+      para que el reba\xF1o descansara un poco."
+    - (...)
+    - "Venga, prueba a tocarlo, Mem\xF2ria. A ver qu\xE9 pasa."
+  - lines:
+    - "S\xED, parece que ya est\xE1. Ha funcionado, peque."
+  - lines:
+    - Muy bien hecho.
+    - Ahora, vayamos al bar.
+  - lines:
+    - "Venga, peque. T\xFA conf\xEDa en m\xED."
+  - lines:
+    - Hm, el agua...
+    - Peque, va a tocar filtrarla.
+    - Ahora mismo parece mezclada con todo tipo de suciedad; necesitamos agua exclusivamente
+      limpia para llenar el aljibe.
+  - lines:
+    - No pasa nada, peque.
+    - Limpiaremos y llenaremos el aljibe las veces que hagan falta.
+  - lines:
+    - "Qui\xE9n lo hubiera dicho..."
+    - Un aljibe lleno de agua limpia y natural... Menuda claridad.
+  selectedTextGroup: 0
+  animarEscala: 0
+  amplitudEscala: 0.07
+  velocidadEscala: 2
+--- !u!212 &1565944431
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1565944427}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 1306923307
+  m_SortingLayer: 4
+  m_SortingOrder: 1
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 08a0bb911e9c20441882c77cf2f9a89e, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1.6, y: 1.6}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &1599503873
 GameObject:
   m_ObjectHideFlags: 0
