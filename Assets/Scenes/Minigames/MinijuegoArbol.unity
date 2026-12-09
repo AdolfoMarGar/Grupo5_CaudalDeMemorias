@@ -400,6 +400,18 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -450,21 +462,20 @@ PrefabInstance:
     - target: {fileID: 3661527507663113120, guid: b2bb28f633347f64f98e55460761459e, type: 3}
       propertyPath: m_text
       value: "<color=#FFD166><b>C\xD3MO JUGAR</b></color>\nPrimero despeja las ramas
-        secas y las manchas del tronco. Despu\xE9s observa el orden en que brillan
-        los glifos y rep\xEDtelo en la misma secuencia.\n\n<color=#FFD166><b>CONTROLES</b></color>\nHaz
-        clic izquierdo con el rat\xF3n sobre las ramas, las manchas y los glifos.\n\n<color=#FF7B7B><b>DERROTA</b></color>\nNo
-        hay derrota definitiva, pero si pulsas un glifo equivocado la secuencia se
-        reinicia y tendr\xE1s que volver a empezar desde el primero."
+        secas del tronco. Despu\xE9s descubre el orden correcto en el que debes activar
+        los glifos para completar el ritual.\n\n<color=#FFD166><b>CONTROLES</b></color>\nHaz
+        clic izquierdo con el rat\xF3n sobre las ramas y los glifos.\n\n<color=#FF7B7B><b>DERROTA</b></color>\nNo
+        hay derrota definitiva, pero si pulsas un glifo fuera de orden la secuencia
+        se reinicia y tendr\xE1s que volver a intentarlo desde el primero."
       objectReference: {fileID: 0}
     - target: {fileID: 5623848238077512069, guid: b2bb28f633347f64f98e55460761459e, type: 3}
       propertyPath: controlsText
-      value: "Haz clic izquierdo con el rat\xF3n sobre las ramas, las manchas y los
-        glifos."
+      value: "Haz clic izquierdo con el rat\xF3n sobre las ramas y los glifos."
       objectReference: {fileID: 0}
     - target: {fileID: 5623848238077512069, guid: b2bb28f633347f64f98e55460761459e, type: 3}
       propertyPath: howToPlayText
-      value: "Primero despeja las ramas secas y las manchas del tronco. Despu\xE9s
-        observa el orden en que brillan los glifos y rep\xEDtelo en la misma secuencia."
+      value: "Primero despeja las ramas secas del tronco. Despu\xE9s descubre el
+        orden correcto en el que debes activar los glifos para completar el ritual."
       objectReference: {fileID: 0}
     - target: {fileID: 5623848238077512069, guid: b2bb28f633347f64f98e55460761459e, type: 3}
       propertyPath: minigameTitle
@@ -472,8 +483,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5623848238077512069, guid: b2bb28f633347f64f98e55460761459e, type: 3}
       propertyPath: loseConditionText
-      value: "No hay derrota definitiva, pero si pulsas un glifo equivocado la secuencia
-        se reinicia y tendr\xE1s que volver a empezar desde el primero."
+      value: "No hay derrota definitiva, pero si pulsas un glifo fuera de orden la
+        secuencia se reinicia y tendr\xE1s que volver a intentarlo desde el primero."
       objectReference: {fileID: 0}
     - target: {fileID: 7424546274064155057, guid: b2bb28f633347f64f98e55460761459e, type: 3}
       propertyPath: m_text

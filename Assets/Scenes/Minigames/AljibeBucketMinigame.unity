@@ -1174,7 +1174,7 @@ MonoBehaviour:
   minSpawnInterval: 0.58
   baseObstacleSpeed: 3.6
   maxObstacleSpeed: 5.4
-  spawnHalfWidth: 3.3
+  spawnHalfWidth: 4.2
   bucketPlayer: {fileID: 1523898692}
   obstaclePrefab: {fileID: 7187093679895843144, guid: 42e9ec47f48f923448ac106866f3a4a0, type: 3}
   backgroundTransform: {fileID: 1009244476}
@@ -2187,7 +2187,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AljibeBucketPlayer
   moveSpeed: 6.2
   acceleration: 26
-  maxX: 3.4
+  maxX: 4.25
   tiltSensitivity: 12
   tiltSpring: 24
   tiltDamping: 2.4

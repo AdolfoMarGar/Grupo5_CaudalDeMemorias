@@ -639,6 +639,12 @@ public class MolinetGameController : MonoBehaviour
                 ? $"Has reconstruido los {stagesToWin} planos necesarios para dar nueva vida a El Molinet."
                 : customReason;
         }
+
+        if (retryButton != null)
+        {
+            TextMeshProUGUI btnTmp = retryButton.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (btnTmp != null) btnTmp.text = victory ? "VOLVER A JUGAR" : "REINTENTAR";
+        }
     }
 
     private void UpdateHUD()

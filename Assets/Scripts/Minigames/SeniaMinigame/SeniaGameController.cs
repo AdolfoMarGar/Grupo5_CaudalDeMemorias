@@ -49,6 +49,8 @@ public class SeniaGameController : MonoBehaviour
     private int combo;
     private int sequenceIndex;
     private int remainingTargetsInSequence;
+    private int hitsInCurrentSequence;
+    private int targetsInCurrentSequence;
     private bool isGameRunning;
 
     public Transform WheelTransform
@@ -186,9 +188,12 @@ public class SeniaGameController : MonoBehaviour
         SetStatus("Pulsa <b>clic</b> o <b>ESPACIO</b> con los cubos dorados, <b>x2</b> en los morados y <b>NO pulses</b> los rojos.");
     }
 
-    private void StartNextSequence()
+    private void StartNextSequence(bool advanceLevel = true)
     {
-        sequenceIndex++;
+        if (advanceLevel || sequenceIndex == 0)
+        {
+            sequenceIndex++;
+        }
         currentRotationSpeed = Mathf.Min(maxRotationSpeed, baseRotationSpeed + (sequenceIndex - 1) * speedIncreasePerSequence);
 
         for (int i = 0; i < buckets.Count; i++)
@@ -202,6 +207,7 @@ public class SeniaGameController : MonoBehaviour
         int[] candidateIndices = GetOrderedUpcomingBuckets();
         int targetCount = Mathf.Clamp(2 + sequenceIndex, 3, 5);
         remainingTargetsInSequence = 0;
+        hitsInCurrentSequence = 0;
 
         int step = sequenceIndex >= 3 ? 1 : 2;
         int chosen = 0;
@@ -213,6 +219,8 @@ public class SeniaGameController : MonoBehaviour
             chosen++;
             remainingTargetsInSequence++;
         }
+
+        targetsInCurrentSequence = remainingTargetsInSequence;
 
         if (sequenceIndex >= 2)
         {
@@ -307,8 +315,7 @@ public class SeniaGameController : MonoBehaviour
 
         if (isGameRunning && remainingTargetsInSequence <= 0)
         {
-            StartNextSequence();
-            SetStatus($"<color=#FFD166><b>¡Secuencia {sequenceIndex}!</b></color> La noria acelera el ritmo...");
+            AdvanceOrRepeatSequence();
         }
     }
 
@@ -409,6 +416,7 @@ public class SeniaGameController : MonoBehaviour
         }
 
         remainingTargetsInSequence--;
+        hitsInCurrentSequence++;
         combo++;
         bool isPerfect = distDeg <= perfectAngleWindow;
         float gain = isDouble ? (isPerfect ? 14f : 11f) : (isPerfect ? 10f : 7f);
@@ -420,8 +428,22 @@ public class SeniaGameController : MonoBehaviour
 
         if (isGameRunning && remainingTargetsInSequence <= 0)
         {
-            StartNextSequence();
+            AdvanceOrRepeatSequence();
+        }
+    }
+
+    private void AdvanceOrRepeatSequence()
+    {
+        int requiredHits = Mathf.Max(1, Mathf.CeilToInt(targetsInCurrentSequence * 0.5f));
+        if (hitsInCurrentSequence >= requiredHits)
+        {
+            StartNextSequence(true);
             SetStatus($"<color=#FFD166><b>¡Secuencia {sequenceIndex}!</b></color> La noria acelera el ritmo...");
+        }
+        else
+        {
+            StartNextSequence(false);
+            SetStatus("<color=#FFD166><b>¡Secuencia incompleta!</b></color> Acierta más cubos para subir de ritmo.");
         }
     }
 
@@ -504,6 +526,12 @@ public class SeniaGameController : MonoBehaviour
             endSubtitleText.text = victory
                 ? $"Has completado la sénia hasta el 100% en {sequenceIndex} secuencias."
                 : $"Acumulaste {misses}/{maxMisses} fallos con un {Mathf.RoundToInt(waterProgress)}% de agua extraída.";
+        }
+
+        if (retryButton != null)
+        {
+            TextMeshProUGUI btnTmp = retryButton.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (btnTmp != null) btnTmp.text = victory ? "VOLVER A JUGAR" : "REINTENTAR";
         }
     }
 

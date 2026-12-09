@@ -11,7 +11,7 @@ public class Aljibe2GameController : MonoBehaviour
     [SerializeField] private float minSpawnInterval = 0.58f;
     [SerializeField] private float baseObstacleSpeed = 3.6f;
     [SerializeField] private float maxObstacleSpeed = 5.4f;
-    [SerializeField] private float spawnHalfWidth = 3.3f;
+    [SerializeField] private float spawnHalfWidth = 4.20f;
 
     [SerializeField] private AljibeBucketPlayer bucketPlayer;
     [SerializeField] private GameObject obstaclePrefab;
@@ -267,6 +267,12 @@ public class Aljibe2GameController : MonoBehaviour
             endSubtitleText.text = victory
                 ? $"Has llegado a la superficie conservando un <b>{Mathf.RoundToInt(currentWaterPercent)}%</b> de agua."
                 : customReason;
+        }
+
+        if (retryButton != null)
+        {
+            TextMeshProUGUI btnTmp = retryButton.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (btnTmp != null) btnTmp.text = victory ? "VOLVER A JUGAR" : "REINTENTAR";
         }
     }
 

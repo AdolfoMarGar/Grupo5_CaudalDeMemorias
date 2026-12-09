@@ -355,6 +355,12 @@ public class AljibeGameController : MonoBehaviour
                 ? $"Has limpiado el flujo y retirado {trashClearedCount} restos de suciedad."
                 : $"Entró demasiada suciedad al aljibe ({contaminationCount}/{maxContamination}).";
         }
+
+        if (retryButton != null)
+        {
+            TextMeshProUGUI btnTmp = retryButton.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (btnTmp != null) btnTmp.text = victory ? "VOLVER A JUGAR" : "REINTENTAR";
+        }
     }
 
     private void UpdateHUD()

@@ -5,7 +5,7 @@ public class AljibeBucketPlayer : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 6.2f;
     [SerializeField] private float acceleration = 26f;
-    [SerializeField] private float maxX = 3.4f;
+    [SerializeField] private float maxX = 4.25f;
 
     [SerializeField] private float tiltSensitivity = 12f;
     [SerializeField] private float tiltSpring = 24f;

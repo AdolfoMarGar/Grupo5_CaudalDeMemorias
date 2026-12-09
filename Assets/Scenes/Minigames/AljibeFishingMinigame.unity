@@ -4273,9 +4273,9 @@ PrefabInstance:
     - target: {fileID: 3661527507663113120, guid: b2bb28f633347f64f98e55460761459e, type: 3}
       propertyPath: m_text
       value: "<color=#FFD166><b>C\xD3MO JUGAR</b></color>\nAlcanza 200 puntos en
-        60 segundos pescando hojas (+5), basura (+10), monedas de deseos y bonificadores
-        de tiempo o velocidad.\n\n<color=#FFD166><b>CONTROLES</b></color>\nHaz clic
-        o pulsa ESPACIO cuando el gancho apunte al objeto que quieras recoger.\n\n<color=#FF7B7B><b>DERROTA</b></color>\nSi
+        60 segundos pescando algas (+5), basura (+10), monedas de deseos (+20 a +40,
+        +2s y x2 en la siguiente captura) y bonificadores de tiempo o velocidad.\n\n<color=#FFD166><b>CONTROLES</b></color>\nHaz
+        clic o pulsa ESPACIO cuando el gancho apunte al objeto que quieras recoger.\n\n<color=#FF7B7B><b>DERROTA</b></color>\nSi
         el reloj llega a 0 antes de alcanzar los 200 puntos, pierdes. Evita las trampas
         que restan puntos, tiempo o frenan la ca\xF1a."
       objectReference: {fileID: 0}
@@ -4286,8 +4286,9 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5623848238077512069, guid: b2bb28f633347f64f98e55460761459e, type: 3}
       propertyPath: howToPlayText
-      value: Alcanza 200 puntos en 60 segundos pescando hojas (+5), basura (+10),
-        monedas de deseos y bonificadores de tiempo o velocidad.
+      value: Alcanza 200 puntos en 60 segundos pescando algas (+5), basura (+10),
+        monedas de deseos (+20 a +40, +2s y x2 en la siguiente captura) y bonificadores
+        de tiempo o velocidad.
       objectReference: {fileID: 0}
     - target: {fileID: 5623848238077512069, guid: b2bb28f633347f64f98e55460761459e, type: 3}
       propertyPath: minigameTitle

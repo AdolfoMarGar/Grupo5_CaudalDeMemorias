@@ -557,6 +557,12 @@ public class Aljibe3GameController : MonoBehaviour
                     ? $"Alcanzaste <b>{currentScore} puntos</b> con {remainingTime:0.0}s restantes."
                     : $"Conseguiste {currentScore} / {targetScore} puntos antes de acabarse el tiempo.");
         }
+
+        if (retryButton != null)
+        {
+            TextMeshProUGUI btnTmp = retryButton.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (btnTmp != null) btnTmp.text = victory ? "VOLVER A JUGAR" : "REINTENTAR";
+        }
     }
 
     private void UpdateHUD()

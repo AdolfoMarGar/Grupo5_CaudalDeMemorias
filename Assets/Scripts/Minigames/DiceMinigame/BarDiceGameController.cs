@@ -325,6 +325,8 @@ public class BarDiceGameController : MonoBehaviour
 
         if (buttonPlayAgain != null)
         {
+            TextMeshProUGUI btnTmp = buttonPlayAgain.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (btnTmp != null) btnTmp.text = "VOLVER A JUGAR";
             buttonPlayAgain.gameObject.SetActive(true);
         }
     }
@@ -339,6 +341,8 @@ public class BarDiceGameController : MonoBehaviour
 
         if (buttonPlayAgain != null)
         {
+            TextMeshProUGUI btnTmp = buttonPlayAgain.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (btnTmp != null) btnTmp.text = "REINTENTAR";
             buttonPlayAgain.gameObject.SetActive(true);
         }
     }
