@@ -20,6 +20,12 @@ public class AljibeBucketPlayer : MonoBehaviour
     [SerializeField] private Transform waterFillTransform;
     [SerializeField] private GameObject spillDropPrefab;
     [SerializeField] private Aljibe2GameController gameController;
+    [SerializeField] private SpriteRenderer bodyRenderer;
+    [SerializeField] private Transform chainPivotTransform;
+    [SerializeField] private float chainTiltFollowFactor = 0.12f;
+    [SerializeField] private float waterBottomLocalY = -0.60f;
+    [SerializeField] private float maxWaterScaleY = 0.52f;
+    [SerializeField] private float waterSpriteLocalHeight = 0.96f;
 
     private float currentVelocityX;
     private float previousVelocityX;
@@ -53,7 +59,11 @@ public class AljibeBucketPlayer : MonoBehaviour
 
     private void Awake()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        spriteRenderer = bodyRenderer != null ? bodyRenderer : GetComponent<SpriteRenderer>();
+        if (spriteRenderer == null)
+        {
+            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        }
     }
 
     public void SetPointerDirection(int dir)
@@ -71,6 +81,7 @@ public class AljibeBucketPlayer : MonoBehaviour
         hitCooldown = 0f;
         transform.position = new Vector3(0f, -2.7f, 0f);
         transform.rotation = Quaternion.identity;
+        if (chainPivotTransform != null) chainPivotTransform.rotation = Quaternion.identity;
         if (spriteRenderer != null) spriteRenderer.color = Color.white;
         UpdateWaterVisual(100f);
     }
@@ -80,14 +91,17 @@ public class AljibeBucketPlayer : MonoBehaviour
         if (waterFillTransform == null) return;
         float ratio = Mathf.Clamp01(waterPercent / 100f);
         Vector3 s = waterFillTransform.localScale;
-        waterFillTransform.localScale = new Vector3(s.x, Mathf.Max(0.01f, ratio * 0.9f), s.z);
+        float scaleY = Mathf.Max(0.01f, ratio * maxWaterScaleY);
+        waterFillTransform.localScale = new Vector3(s.x, scaleY, s.z);
         Vector3 lp = waterFillTransform.localPosition;
-        waterFillTransform.localPosition = new Vector3(lp.x, -0.46f + 0.43f * ratio, lp.z);
+        float centerY = waterBottomLocalY + (waterSpriteLocalHeight * scaleY * 0.5f);
+        waterFillTransform.localPosition = new Vector3(lp.x, centerY, lp.z);
         waterFillTransform.gameObject.SetActive(ratio > 0.01f);
     }
 
     private void Update()
     {
+        if (Time.timeScale == 0f || MinigameTutorialOverlay.IsInputBlocked) return;
         if (gameController == null || !gameController.IsGameRunning) return;
 
         if (hitCooldown > 0f)
@@ -142,6 +156,10 @@ public class AljibeBucketPlayer : MonoBehaviour
         tiltAngle = Mathf.Clamp(tiltAngle + tiltVelocity * Time.deltaTime, -maxTiltAngle, maxTiltAngle);
 
         transform.rotation = Quaternion.Euler(0f, 0f, tiltAngle);
+        if (chainPivotTransform != null)
+        {
+            chainPivotTransform.rotation = Quaternion.Euler(0f, 0f, tiltAngle * chainTiltFollowFactor);
+        }
 
         float waterRatio = Mathf.Clamp01(gameController.CurrentWaterPercent / 100f);
         float dynamicThreshold = Mathf.Lerp(28f, spillTiltThreshold, waterRatio);

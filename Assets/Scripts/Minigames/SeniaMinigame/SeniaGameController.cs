@@ -254,6 +254,7 @@ public class SeniaGameController : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f || MinigameTutorialOverlay.IsInputBlocked) return;
         if (!isGameRunning) return;
 
         wheelAngle = Mathf.Repeat(wheelAngle + currentRotationSpeed * Time.deltaTime, 360f);

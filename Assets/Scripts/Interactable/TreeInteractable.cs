@@ -17,6 +17,7 @@ public class TreeInteractable : Interactable
     }
     private void OnMouseDown()
     {
+        if (Time.timeScale == 0f || MinigameTutorialOverlay.IsInputBlocked) return;
         Debug.Log("OnMouseDown called on " + gameObject.name);
         Debug.Log("IsActive: " + IsActive() + ", textOngoing: " + textOngoing);
         if (!IsActive()) return;

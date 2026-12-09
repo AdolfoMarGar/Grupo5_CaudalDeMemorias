@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 
 public class PauseMenuController : MonoBehaviour
 {
@@ -19,10 +20,20 @@ public class PauseMenuController : MonoBehaviour
     [SerializeField] private AudioClip resumeSfx;
     [SerializeField] private AudioClip buttonClickSfx;
 
+    private static int resumedFrame = -1;
+    private static float resumeInputBlockUntil = -1f;
+
     public bool IsPaused => isPaused;
+    public static bool IsAnyPaused { get; private set; }
+    public static bool IsInputBlocked => IsAnyPaused || Time.timeScale == 0f || Time.frameCount == resumedFrame || Time.unscaledTime < resumeInputBlockUntil;
 
     private void Start()
     {
+        if (sfxSource != null)
+        {
+            sfxSource.ignoreListenerPause = true;
+        }
+
         if (resumeButton != null)
         {
             resumeButton.onClick.RemoveAllListeners();
@@ -95,7 +106,10 @@ public class PauseMenuController : MonoBehaviour
     public void PauseGame()
     {
         isPaused = true;
+        IsAnyPaused = true;
         Time.timeScale = 0f;
+        AudioListener.pause = true;
+        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
         // preparado para sonidos y musica
         GameAudioHooks.PlaySfx(sfxSource, pauseSfx);
 
@@ -118,7 +132,12 @@ public class PauseMenuController : MonoBehaviour
     public void ResumeGame()
     {
         isPaused = false;
+        IsAnyPaused = false;
+        resumedFrame = Time.frameCount;
+        resumeInputBlockUntil = Time.unscaledTime + 0.18f;
         Time.timeScale = 1f;
+        AudioListener.pause = false;
+        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
         // preparado para sonidos y musica
         GameAudioHooks.PlaySfx(sfxSource, resumeSfx);
 
@@ -185,7 +204,9 @@ public class PauseMenuController : MonoBehaviour
 
     public void QuitToMainMenu()
     {
+        IsAnyPaused = false;
         Time.timeScale = 1f;
+        AudioListener.pause = false;
 
         if (!string.IsNullOrEmpty(mainMenuSceneName))
         {
@@ -195,6 +216,8 @@ public class PauseMenuController : MonoBehaviour
 
     private void OnDestroy()
     {
+        IsAnyPaused = false;
         Time.timeScale = 1f;
+        AudioListener.pause = false;
     }
 }

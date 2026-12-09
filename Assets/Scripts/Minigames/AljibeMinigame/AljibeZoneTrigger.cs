@@ -26,7 +26,7 @@ public class AljibeZoneTrigger : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         AljibeParticle particle = other.GetComponent<AljibeParticle>();
-        if (particle == null) return;
+        if (particle == null || !particle.TryMarkResolved()) return;
 
         if (gameController != null)
         {

@@ -57,6 +57,7 @@ public class MainMenuController : MonoBehaviour
         Debug.Log($"[MainMenu] Iniciando juego. Cargando escena '{demoSceneName}'...");
         if (!string.IsNullOrEmpty(demoSceneName))
         {
+            MinigameSessionContext.IsFantasyMode = false;
             SceneManager.LoadScene(demoSceneName);
         }
         else

@@ -26,6 +26,10 @@ public class OptionsMenuController : MonoBehaviour
 
     [Header("Eventos")]
     public UnityEvent onClosed = new UnityEvent();
+    [SerializeField] private FlowerSlider soundSlider;
+    [SerializeField] private FlowerSlider brightnessSlider;
+    [SerializeField] private Button creditsButton;
+    [SerializeField] private CreditsOverlayController creditsOverlay;
     // preparado para sonidos y musica
     [SerializeField] private AudioSource sfxSource;
     [SerializeField] private AudioClip openCloseSfx;
@@ -44,7 +48,35 @@ public class OptionsMenuController : MonoBehaviour
             advancedOptionsToggleButton.onClick.AddListener(ToggleAdvancedOptions);
         }
 
+        EnsureSliderReferences();
+
+        if (soundSlider != null)
+        {
+            soundSlider.onValueChanged.RemoveListener(OnSoundSliderChanged);
+            soundSlider.onValueChanged.AddListener(OnSoundSliderChanged);
+        }
+
+        if (brightnessSlider != null)
+        {
+            brightnessSlider.onValueChanged.RemoveListener(OnBrightnessSliderChanged);
+            brightnessSlider.onValueChanged.AddListener(OnBrightnessSliderChanged);
+        }
+
+        EnsureCreditsReferences();
+        if (creditsButton != null)
+        {
+            creditsButton.onClick.RemoveListener(OpenCredits);
+            creditsButton.onClick.AddListener(OpenCredits);
+        }
+
+        GameSettingsManager.ApplySavedSettings();
+        SyncSlidersWithSettings();
         UpdateAdvancedOptionsUI();
+    }
+
+    private void OnEnable()
+    {
+        SyncSlidersWithSettings();
     }
 
     public void OpenOptions()
@@ -58,6 +90,7 @@ public class OptionsMenuController : MonoBehaviour
         gameObject.SetActive(true);
         ApplyLayoutMode(inGameMode);
         SetAdvancedOptions(false);
+        SyncSlidersWithSettings();
         // preparado para sonidos y musica
         GameAudioHooks.PlaySfx(sfxSource, openCloseSfx);
     }
@@ -92,10 +125,23 @@ public class OptionsMenuController : MonoBehaviour
 
     public void CloseOptions()
     {
+        if (creditsOverlay != null)
+        {
+            creditsOverlay.CloseCredits();
+        }
         // preparado para sonidos y musica
         GameAudioHooks.PlaySfx(sfxSource, openCloseSfx);
         gameObject.SetActive(false);
         onClosed?.Invoke();
+    }
+
+    public void OpenCredits()
+    {
+        EnsureCreditsReferences();
+        if (creditsOverlay != null)
+        {
+            creditsOverlay.OpenCredits();
+        }
     }
 
     public void ToggleAdvancedOptions()
@@ -121,5 +167,73 @@ public class OptionsMenuController : MonoBehaviour
         {
             advancedOptionsArrow.sprite = isAdvancedOptionsOpen ? arrowUpSprite : arrowDownSprite;
         }
+    }
+
+    private void EnsureSliderReferences()
+    {
+        if (soundSlider != null && brightnessSlider != null) return;
+
+        FlowerSlider[] sliders = GetComponentsInChildren<FlowerSlider>(true);
+        for (int i = 0; i < sliders.Length; i++)
+        {
+            if (soundSlider == null && sliders[i].name == "Slider_Sonido")
+            {
+                soundSlider = sliders[i];
+            }
+            else if (brightnessSlider == null && sliders[i].name == "Slider_Brillo")
+            {
+                brightnessSlider = sliders[i];
+            }
+        }
+    }
+
+    private void EnsureCreditsReferences()
+    {
+        if (creditsOverlay == null)
+        {
+            creditsOverlay = GetComponentInChildren<CreditsOverlayController>(true);
+        }
+
+        if (creditsButton == null)
+        {
+            Button[] buttons = GetComponentsInChildren<Button>(true);
+            for (int i = 0; i < buttons.Length; i++)
+            {
+                if (buttons[i].name == "Button_Credits")
+                {
+                    creditsButton = buttons[i];
+                    break;
+                }
+            }
+        }
+    }
+
+    private void SyncSlidersWithSettings()
+    {
+        EnsureSliderReferences();
+
+        if (soundSlider != null)
+        {
+            soundSlider.SetValue(GameSettingsManager.SoundLevel, false);
+        }
+
+        if (brightnessSlider != null)
+        {
+            brightnessSlider.SetValue(GameSettingsManager.BrightnessLevel, false);
+        }
+    }
+
+    private void OnSoundSliderChanged(int value)
+    {
+        GameSettingsManager.SetSoundLevel(value);
+        // preparado para sonidos y musica
+        GameAudioHooks.PlaySfx(sfxSource, toggleSfx);
+    }
+
+    private void OnBrightnessSliderChanged(int value)
+    {
+        GameSettingsManager.SetBrightnessLevel(value);
+        // preparado para sonidos y musica
+        GameAudioHooks.PlaySfx(sfxSource, toggleSfx);
     }
 }
