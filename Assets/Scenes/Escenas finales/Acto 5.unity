@@ -1409,10 +1409,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Npcs
   id: 4
   active: 1
-  texts:
-  - 'No des tantas vueltas, que me tapas el Sol. '
-  - "(Qu\xE9 cantidad de energ\xEDa.) \xBFHm? Qu\xE9. "
-  selectedText: 0
+  textGroups: []
+  selectedTextGroup: 0
   animarEscala: 1
   amplitudEscala: 0.03
   velocidadEscala: 2
@@ -1751,6 +1749,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 704311400}
+  - {fileID: 1563060960}
   - {fileID: 471459367}
   - {fileID: 2110597404}
   - {fileID: 1000286769}
@@ -2140,12 +2140,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Npcs
   id: 1
   active: 1
-  texts:
-  - "\xBFHm? Ah, \xA1hola, coraz\xF3n! \xBFNecesitas algo? "
-  - "Vale, esto aqu\xED, y\u2026 Ah, \xA1hola! \xBFQu\xE9 necesitas, coraz\xF3n? "
-  - "Deber\xEDa buscar un huequito para ir al bar\u2026 Ah, \xA1Mem\xF2ria! \xBFC\xF3mo
-    estamos hoy?  "
-  selectedText: 0
+  textGroups: []
+  selectedTextGroup: 0
   animarEscala: 1
   amplitudEscala: 0.03
   velocidadEscala: 2
@@ -3593,6 +3589,201 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &704311399
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 704311400}
+  - component: {fileID: 704311404}
+  - component: {fileID: 704311403}
+  - component: {fileID: 704311402}
+  - component: {fileID: 704311401}
+  m_Layer: 0
+  m_Name: Mc
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &704311400
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 704311399}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -241.47182, y: 17.98656, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 11}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 384277613}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &704311401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 704311399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec56bdbd51600544bb90f667f51341bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimatorController
+  Andando: 1
+  Juntos: 0
+  right: 1
+  baseIzquierda: {fileID: 21300000, guid: 4e1035e73ab118a4894c308a4b445d24, type: 3}
+  baseDerecha: {fileID: 21300000, guid: 3a277d0ec8069b046bfa7c55055e96af, type: 3}
+  andandoIzquierda:
+  - {fileID: 21300000, guid: 71e2f280f21259240865903f91fa7d18, type: 3}
+  - {fileID: 21300000, guid: e62737ab817c9d04b9583071261cb2a6, type: 3}
+  - {fileID: 21300000, guid: 84ff80f506e959546b2659a515513ecd, type: 3}
+  - {fileID: 21300000, guid: e30aa784c61b61f4c8af5efa5a0e9c01, type: 3}
+  andandoDerecha:
+  - {fileID: 21300000, guid: fb7094e443abfef4aad690b12b42cbf4, type: 3}
+  - {fileID: 21300000, guid: 1bc9446c198bbe84ca1fa4c4d7107e93, type: 3}
+  - {fileID: 21300000, guid: ed97035cd87f124429da88384463f6aa, type: 3}
+  - {fileID: 21300000, guid: 597d7079918ff1b40911850837ca3b2e, type: 3}
+  juntosIzquierda:
+  - {fileID: 21300000, guid: d561358ce83d76746b135ae2eb3f056e, type: 3}
+  - {fileID: 21300000, guid: 73c0be47c76a37a48a6fd959ee81149c, type: 3}
+  - {fileID: 21300000, guid: b9daf08606b29264088f0e67c16c7d14, type: 3}
+  - {fileID: 21300000, guid: 255c35c81af76d942922797e9ec317e7, type: 3}
+  juntosDerecha:
+  - {fileID: 21300000, guid: 1b987bdf189972548b0f012425e2a2fa, type: 3}
+  - {fileID: 21300000, guid: b4b6e96451d1cca4ca38683ea97aed5e, type: 3}
+  - {fileID: 21300000, guid: 6cda0a1ff8746a04a9167dc2959aa2b9, type: 3}
+  - {fileID: 21300000, guid: 7b57769bebf865f438b939c96feefe15, type: 3}
+  frameDuration: 0.4
+--- !u!114 &704311402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 704311399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ad2a4d0f3aa8d547a81471e848bf91d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Npcs
+  id: 1
+  active: 1
+  textGroups:
+  - lines: []
+  selectedTextGroup: 0
+  animarEscala: 0
+  amplitudEscala: 0.07
+  velocidadEscala: 2
+--- !u!114 &704311403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 704311399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d53125a04895d554e992ec0d444bb871, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Prologo
+  canvaText: {fileID: 0}
+  textScreen: {fileID: 0}
+  mc: {fileID: 704311402}
+  ab: {fileID: 1563060962}
+  arbol: {fileID: 0}
+  scroll2DBg:
+  - {fileID: 0}
+  - {fileID: 0}
+  scroll2DFg:
+  - {fileID: 0}
+  - {fileID: 0}
+  cuadradoNegro: {fileID: 0}
+  cuadradoBlanco: {fileID: 0}
+  cuadradoAmarillo: {fileID: 0}
+  CirculoAmarilloArbol: {fileID: 0}
+  canvaFondoNegro: {fileID: 0}
+  canvaFondoBlanco: {fileID: 0}
+  textScreenFondoNegro: {fileID: 0}
+  textScreenFondoBlanco: {fileID: 0}
+  cam: {fileID: 0}
+  treeMinigame: {fileID: 0}
+  normalCamera: {fileID: 0}
+  secondaryCamera: {fileID: 0}
+  luzPostMinigame: {fileID: 0}
+  mcAndando: 1
+  abAndando: 1
+  mcJuntos: 1
+  abJuntos: 1
+  animatorMc: {fileID: 704311401}
+  animatorAb: {fileID: 1563060961}
+--- !u!212 &704311404
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 704311399}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 1306923307
+  m_SortingLayer: 4
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 3a277d0ec8069b046bfa7c55055e96af, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1.28, y: 1.28}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &708999684
 GameObject:
   m_ObjectHideFlags: 0
@@ -4446,14 +4637,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Npcs
   id: 5
   active: 1
-  texts:
-  - Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ultricies tincidunt
-    ornare.
-  - 'Nullam semper risus non placerat viverra. Donec porta dui sapien, in hendrerit
-    elit pretium at. Mauris sagittis sapien a ex semper, id fermentum metus eleifend. '
-  - 'Aliquam erat volutpat. Mauris lacinia eget turpis non placerat. Vestibulum imperdiet
-    ex hendrerit sapien sollicitudin lobortis. '
-  selectedText: 0
+  textGroups: []
+  selectedTextGroup: 0
   animarEscala: 1
   amplitudEscala: 0.03
   velocidadEscala: 2
@@ -4743,11 +4928,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Npcs
   id: 3
   active: 1
-  texts:
-  - 'Habla. '
-  - 'Hola. Habla. '
-  - (No me pagan lo suficiente)
-  selectedText: 0
+  textGroups: []
+  selectedTextGroup: 0
   animarEscala: 1
   amplitudEscala: 0.03
   velocidadEscala: 2
@@ -7735,6 +7917,158 @@ Transform:
   - {fileID: 560274637}
   m_Father: {fileID: 1223396177}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1563060959
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1563060960}
+  - component: {fileID: 1563060963}
+  - component: {fileID: 1563060962}
+  - component: {fileID: 1563060961}
+  m_Layer: 0
+  m_Name: Ab
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1563060960
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1563060959}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -240.87183, y: 17.98656, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 11}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 384277613}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1563060961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1563060959}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec56bdbd51600544bb90f667f51341bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimatorController
+  Andando: 1
+  Juntos: 0
+  right: 1
+  baseIzquierda: {fileID: 21300000, guid: ec870cb460ddc7348978f97650fb5221, type: 3}
+  baseDerecha: {fileID: 21300000, guid: 08a0bb911e9c20441882c77cf2f9a89e, type: 3}
+  andandoIzquierda:
+  - {fileID: 21300000, guid: 7aea252e43dc23647947330358984dce, type: 3}
+  - {fileID: 21300000, guid: c8bfb8db9fa8cb9448ae7bc6cc3ebaf7, type: 3}
+  - {fileID: 21300000, guid: 2e927a37480e36f49ace5d6e01e6e55d, type: 3}
+  - {fileID: 21300000, guid: bf4c1be152ea3c64dadb45bc1fc31c3f, type: 3}
+  andandoDerecha:
+  - {fileID: 21300000, guid: e883b98b8085a1c4e89bcaabcd8773cb, type: 3}
+  - {fileID: 21300000, guid: 68db64e5158c0a54799c4da7141f6811, type: 3}
+  - {fileID: 21300000, guid: f0e8699c673a23c44af03507d3e4c116, type: 3}
+  - {fileID: 21300000, guid: 52c75ee8b02e53942ac7eb2a8106b11a, type: 3}
+  juntosIzquierda:
+  - {fileID: 21300000, guid: aee455f2fe6d87a42b837ca7ddcf0246, type: 3}
+  - {fileID: 21300000, guid: 07ec9703853ecef429295ac3ed9b515e, type: 3}
+  - {fileID: 21300000, guid: f4ecaa5afdd8e9c4488d65786b2eb19e, type: 3}
+  - {fileID: 21300000, guid: 8aa2bb68f0b325a4fa36eedfdf12ee5d, type: 3}
+  juntosDerecha:
+  - {fileID: 21300000, guid: e46b823c7083259489825973d4b9e06d, type: 3}
+  - {fileID: 21300000, guid: c21942f569bac7c439ebbf421067b64c, type: 3}
+  - {fileID: 21300000, guid: 265b8b4572b4b5240ae05ac02445227b, type: 3}
+  - {fileID: 21300000, guid: 197a2806b66efb946a8820a30886b5de, type: 3}
+  frameDuration: 0.4
+--- !u!114 &1563060962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1563060959}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ad2a4d0f3aa8d547a81471e848bf91d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Npcs
+  id: 2
+  active: 1
+  textGroups:
+  - lines: []
+  selectedTextGroup: 0
+  animarEscala: 0
+  amplitudEscala: 0.07
+  velocidadEscala: 2
+--- !u!212 &1563060963
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1563060959}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 1306923307
+  m_SortingLayer: 4
+  m_SortingOrder: 1
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 08a0bb911e9c20441882c77cf2f9a89e, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1.6, y: 1.6}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &1599503873
 GameObject:
   m_ObjectHideFlags: 0
@@ -8680,15 +9014,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Npcs
   id: 6
   active: 1
-  texts:
-  - "\xA1Oh-ho, que alguien me pellizque! \xBFMis ojos me enga\xF1an, o la chiquilla
-    m\xE1s revoltosa de la provincia ha decidido  reaparecer?  "
-  - "\xBFEh? Ah, s\xED. Buenos d\xEDas, y eso. Pero oye, cu\xE9ntame, \xBFqu\xE9
-    tal las cosas por la \u201Cgran ciudad\u201D? "
-  - "Bueno, puede ser, s\xED, puede ser. En la ciudad pasan m\xE1s cosas,  \xA1pero
-    ojo!, tambi\xE9n es m\xE1s dif\xEDcil enterarse de ellas. No  sabr\xEDa decirte
-    si a m\xED personalmente me compensa, la verdad "
-  selectedText: 0
+  textGroups: []
+  selectedTextGroup: 0
   animarEscala: 1
   amplitudEscala: 0.03
   velocidadEscala: 2
@@ -9933,11 +10260,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Npcs
   id: 2
   active: 1
-  texts:
-  - Buenas
-  - "\xBF? "
-  - "Me llaman\u2026 El Cepa. "
-  selectedText: 0
+  textGroups: []
+  selectedTextGroup: 0
   animarEscala: 1
   amplitudEscala: 0.03
   velocidadEscala: 2
