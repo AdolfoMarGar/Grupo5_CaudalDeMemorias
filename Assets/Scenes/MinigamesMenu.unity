@@ -725,7 +725,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Dados de bar
+  m_text: Dados del bar Colores
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
   m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
@@ -2618,7 +2618,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Aljibe 1
+  m_text: Aljibe I
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
   m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
@@ -3011,61 +3011,61 @@ MonoBehaviour:
   cardsContainer: {fileID: 1274154025}
   cardPrefab: {fileID: 5938227038288187783, guid: 0f02330a2065404459180593de2fd265, type: 3}
   minigames:
-  - id: bar_card
-    title: Cartas de la Taberna
-    description: "Adivina si la siguiente carta ser\xE1 mayor o menor que la actual
-      para doblar el bote acumulado."
-    sceneName: BarCardMinigame
-    thumbnail: {fileID: 21300000, guid: 3ac3714349ae8a5428e5e84fd7351e58, type: 3}
-    isUnlocked: 1
   - id: tree_branches
-    title: "Ritual del \xC1rbol"
+    title: Ritual del Olivo Centenario
     description: Despeja las ramas secas del tronco y descubre el orden correcto
       en que debes activar los glifos.
     sceneName: MinijuegoArbol
     thumbnail: {fileID: 21300000, guid: 2288f0c4f363ab643ab28c6e330dd61d, type: 3}
     isUnlocked: 1
   - id: aljibe_1
-    title: Aljibe 1
+    title: Aljibe I
     description: Limpia el flujo de agua golpeando a tiempo con las palancas los
       restos que arrastra la corriente.
     sceneName: AljibePinballMinigame
     thumbnail: {fileID: 21300000, guid: 028c1c55c99244b4bb61a94abc1f7a41, type: 3}
     isUnlocked: 1
-  - id: aljibe_2
-    title: Aljibe 2
-    description: Sube el cubo por el aljibe esquivando piedras y evitando movimientos
-      bruscos para no derramar el agua.
-    sceneName: AljibeBucketMinigame
-    thumbnail: {fileID: 21300000, guid: e3aeae3d577a9e74cb91020c1376af74, type: 3}
-    isUnlocked: 1
-  - id: bar_dice
-    title: Dados de bar
-    description: "Predice si la suma de los dos dados ser\xE1 pares o nones a contrarreloj
-      para encadenar tres aciertos."
-    sceneName: BarDiceMinigame
-    thumbnail: {fileID: 21300000, guid: 2bc21271eac548f46b2b0da9fdff7fb9, type: 3}
-    isUnlocked: 1
   - id: aljibe_3
-    title: Pesca en el pozo
+    title: Limpieza en el Pozo
     description: Lanza el gancho y alcanza 200 puntos antes de que acabe el tiempo
       recogiendo objetos y monedas.
     sceneName: AljibeFishingMinigame
     thumbnail: {fileID: 21300000, guid: 729614bc84b46e640b783711a6b07078, type: 3}
     isUnlocked: 1
   - id: senia
-    title: "S\xE9nia"
+    title: "La S\xE9nia"
     description: Sigue el ritmo de la noria pulsando en la zona superior con cada
       cubo marcado sin tocar los sucios.
     sceneName: SeniaRhythmMinigame
     thumbnail: {fileID: 21300000, guid: 0ab3ec0aeb522404cae001077f11213d, type: 3}
     isUnlocked: 1
+  - id: aljibe_2
+    title: Aljibe II
+    description: Sube el cubo por el aljibe esquivando piedras y evitando movimientos
+      bruscos para no derramar el agua.
+    sceneName: AljibeBucketMinigame
+    thumbnail: {fileID: 21300000, guid: e3aeae3d577a9e74cb91020c1376af74, type: 3}
+    isUnlocked: 1
   - id: molinet
-    title: El Molinet
+    title: '"El Molinet"'
     description: Completa los planos del molino encajando piezas dentro de la silueta
       azul sin acumular escombros.
     sceneName: MolinetTetrisMinigame
     thumbnail: {fileID: 21300000, guid: 3f0bffa2c3729524eba6cc2714308c8a, type: 3}
+    isUnlocked: 1
+  - id: bar_dice
+    title: Dados del bar Colores
+    description: "Predice si la suma de los dos dados ser\xE1 pares o nones a contrarreloj
+      para encadenar tres aciertos."
+    sceneName: BarDiceMinigame
+    thumbnail: {fileID: 21300000, guid: 2bc21271eac548f46b2b0da9fdff7fb9, type: 3}
+    isUnlocked: 1
+  - id: bar_card
+    title: Cartas del bar Colores
+    description: "Adivina si la siguiente carta ser\xE1 mayor o menor que la actual
+      para doblar el bote acumulado."
+    sceneName: BarCardMinigame
+    thumbnail: {fileID: 21300000, guid: 3ac3714349ae8a5428e5e84fd7351e58, type: 3}
     isUnlocked: 1
   musicSource: {fileID: 0}
   sfxSource: {fileID: 0}
@@ -3796,7 +3796,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Ritual del \xC1rbol"
+  m_text: Ritual del Olivo Centenario
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
   m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
@@ -5184,7 +5184,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Cartas de la Taberna
+  m_text: Cartas del bar Colores
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
   m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
@@ -6866,7 +6866,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "S\xE9nia"
+  m_text: "La S\xE9nia"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
   m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
@@ -7478,14 +7478,14 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 717279082}
   - {fileID: 1494857366}
   - {fileID: 1057063018}
-  - {fileID: 1429585586}
-  - {fileID: 509165796}
   - {fileID: 154615390}
   - {fileID: 1485297265}
+  - {fileID: 1429585586}
   - {fileID: 1290103525}
+  - {fileID: 717279082}
+  - {fileID: 509165796}
   m_Father: {fileID: 398056649}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
@@ -9625,7 +9625,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Pesca en el pozo
+  m_text: Limpieza en el Pozo
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
   m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
@@ -10026,7 +10026,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Aljibe 2
+  m_text: Aljibe II
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
   m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
@@ -10513,7 +10513,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: El Molinet
+  m_text: '"El Molinet"'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
   m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
