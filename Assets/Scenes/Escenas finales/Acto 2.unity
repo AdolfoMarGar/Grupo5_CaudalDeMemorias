@@ -2211,7 +2211,62 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Npcs
   id: 1
   active: 1
-  textGroups: []
+  textGroups:
+  - lines:
+    - "\xA1Oh! \xA1Buenos d\xEDas, coraz\xF3n!"
+  - lines:
+    - "Para eso estoy, tesoro. Cu\xE9ntame."
+  - lines:
+    - "(\xBF?)"
+    - N-no realmente, no. He estado ocupada organizando algunos eventos.
+    - "Pero, \xBFpor qu\xE9 lo preguntas? \xBFHa pasado algo?"
+  - lines:
+    - "\xBF? \xBFA no ser\u2026?"
+  - lines:
+    - (Jiji, cuanto secretismo.)
+    - "Vale, pues supongo que lo har\xE9 cuando tenga un huequito."
+    - "\xBFQu\xE9 otra cosa necesitabas?"
+  - lines:
+    - "...\xBFEh?"
+    - "Hab\xEDas dicho que ten\xEDas dos preguntas."
+  - lines:
+    - "\xBFEl del puente?"
+  - lines:
+    - Jeje, claro, tesoro.
+    - "En el pueblo en s\xED cuento tres, y en la zona de los alrededores, otros
+      cuantos."
+  - lines:
+    - "\xA1De hecho s\xED! En general comparten el mismo acu\xEDfero. Me sorprende
+      que sepas eso, Mem."
+  - lines:
+    - Hm-mh, me he fijado.
+  - lines:
+    - Bueno, primero que nada, es cierto que hace tiempo que no llueve.
+    - "Pero sinceramente, si me preguntas a m\xED, apuesto a que tiene que ver con
+      los pozos en las cotas altas."
+  - lines:
+    - "Sip, justo\u2026 por aqu\xED."
+  - lines:
+    - "Hace mucho que no se usan, as\xED que sospecho que puedan haberse atascado
+      los vasos comunicantes, y que, por ello, el acu\xEDfero lleve tanto tiempo
+      sin llenarse."
+  - lines:
+    - "A ver, probablemente a\xFAn le quede ALGO de agua, pero s\xED; si los otros
+      pozos aportan, el nivel de agua del acu\xEDfero aluvial del pueblo deber\xEDa
+      subir, s\xED."
+  - lines:
+    - "\xBFLos\u2026 ca\xF1ones?"
+  - lines:
+    - "Um, bueno, en principio s\xED."
+    - "Creo que es seguro asumir que no hay agua ahora mismo porque el nivel del
+      agua est\xE1 por debajo de la boca del t\xFAnel subterr\xE1neo que lleva con
+      esos ca\xF1os."
+    - "Es otra cosa que se solucionar\xEDa llenando m\xE1s el acu\xEDfero, s\xED.
+      No lo hab\xEDa pensado."
+  - lines:
+    - "\xBFAh? De nada, coraz\xF3n, \xBFpero por qu\xE9-?"
+  - lines:
+    - "\xA1\xBF?! De qu\xE9-"
   selectedTextGroup: 0
   animarEscala: 1
   amplitudEscala: 0.03
@@ -4377,6 +4432,117 @@ MonoBehaviour:
     - "(Uf. No s\xE9 ni por d\xF3nde empezar.)"
     - "(Creo que me tocar\xE1 preguntar por ah\xED si hay alg\xFAn otro pozo por
       la zona.)"
+  - lines:
+    - (Jeje.)
+    - "Buenos d\xEDas a ti tambi\xE9n, Ale."
+    - "Pero oye, te ten\xEDa dos preguntitas."
+  - lines:
+    - "\u2026\xBFHas pasado hoy por el bar?"
+  - lines:
+    - "No, no realmente. A no ser\u2026"
+  - lines:
+    - "Supongo que tendr\xE1s que acercarte t\xFA en alg\xFAn momento para descubrirlo."
+  - lines:
+    - "\xBFEh?"
+  - lines:
+    - "\xA1Ah! Cierto, toda la raz\xF3n."
+    - (Necesito ver el desenlace del tema entre estos dos, me carcome la curiosidad.)
+    - "Ejem, \xBFsabes algo del pozo del pueblo?"
+  - lines:
+    - "Ah, \xBFentonces s\xED hay m\xE1s pozos en el pueblo?"
+  - lines:
+    - "\u2026\xBFY podr\xEDa decirse que est\xE1n \u201Cconectados\u201D?"
+  - lines:
+    - "Bueno, jiji, me lo coment\xF3 mi Iaio hace tiempo (aunque admito no haberme
+      enterado del todo)."
+    - Aunque, una cosa.
+    - "El\u2026 pozo del pueblo \u2014el del puente, quiero decir\u2014 tiene muy
+      poca agua."
+  - lines:
+    - "\xBFPor qu\xE9 exactamente?"
+  - lines:
+    - "Los pozos\u2026 \xBFen las cotas altas?"
+  - lines:
+    - "(\xA1!)"
+    - "(\xA1Est\xE1 se\xF1alando en el mapa del pueblo cerca del aljibe al que fuimos!)"
+  - lines:
+    - "Entonces, si limpio ese pozo m\xE1s elevado, \xBFel pozo del pueblo volver\xE1
+      a tener agua?"
+  - lines:
+    - "\xBFY los ca\xF1ones?"
+  - lines:
+    - "S\xED, los tres ca\xF1ones junto al puente. \xBFPor ah\xED sale agua?"
+  - lines:
+    - "\xA1Genial, muchis\xEDsimas gracias, Ale!"
+  - lines:
+    - "Chao, \xA1espero que me adopt\xE9is!"
+  - lines:
+    - "(Vale, ahora s\xED tengo clar\xEDsimo que va a funcionar. Gracias, Ale.)"
+    - "(Deber\xEDa ir tirando ya para el pozo del mapa. Qu\xE9 ganas de ver la cara
+      que se le queda a J cuando le d\xE9 los pendientes.)"
+    - "(M\xEDnimo me nombra dama de honor.)"
+  - lines:
+    - "\xBFEh?"
+  - lines:
+    - "(No s\xE9 si inocente es la palabra que usar\xEDa para describir a J, sinceramente\u2026)"
+  - lines:
+    - "Epa, \xA1esto tengo que o\xEDrlo! Casi no me has hablado de ella, Iaio."
+  - lines:
+    - "Vale, bas\xE1ndome en el mapa, deber\xEDa ser exactamente este\u2026 Uy."
+  - lines:
+    - "Pues s\xED. Ale dio en el clavo. Este pozo est\xE1 totalmente empantanado,
+      Iaio."
+    - "En serio, \xBFqui\xE9n tratar\xEDa a un pozo como si fuera un cubo de basura?
+      \xBFDe verdad?"
+  - lines:
+    - "\xBF...Limpiarlo?"
+  - lines:
+    - "Y con esto\u2026 deber\xEDa ser suficiente. Iaio, \xBFcrees que habr\xE1 funcionado?"
+  - lines:
+    - "(Y encima deber\xEDa darme algo de prisa\u2026 \xBFY si s\xED ha funcionado
+      y alguien encuentra primero los pendientes? Ay.)"
+  - lines:
+    - "(\xA1!)"
+    - "(\xA1Aqu\xED est\xE1n!)"
+    - (Ay, pendientes. La de vueltas que he dado por vosotros.)
+    - "(M\xE1s le vale a J ponerse euf\xF3rico cuando los vea. O lo que sea que \xE9l
+      haga en estos casos.)"
+  - lines:
+    - Du-ba-du-bi-du-ba-du-bi-du-bi~
+  - lines:
+    - Significa, mira-lo-que-tengo~.
+  - lines:
+    - "Ah\xED los tienes. De nada, por cierto."
+  - lines:
+    - En un lugar que merece una recompensa.
+    - "O ser la padrina de la boda, por lo menos. T\xFA eliges."
+  - lines:
+    - "(Se acaba\u2026 \xBFde re\xEDr de verdad? \u2026Guau, el Iaio ten\xEDa raz\xF3n.)"
+  - lines:
+    - "\xA1Solo bien exprimido!"
+  - lines:
+    - "(...Est\xE1 machacando esa naranja. \xBFLe est\xE1 poniendo empe\xF1o porque
+      est\xE1 muy agradecido o porque s\xE9 su secretito? Hmm.)"
+  - lines:
+    - (Nada mal J, nada mal.)
+  - lines:
+    - (Nada, no tiene remedio. Ay Ale, la que te espera.)
+  - lines:
+    - "\xA1J\xE1! Sab\xEDa que no le ca\xEDa tan mal como intenta hacerme creer."
+  - lines:
+    - (...)
+  - lines:
+    - "\u2026\xBFEing?"
+  - lines:
+    - "(...\xBFTortilla? \xBFTodos los d\xEDas?)"
+    - "Vale, \xBFpero por qu\xE9 no viene \xE9l a recogerla, o a comer aqu\xED?"
+  - lines:
+    - "(Tambi\xE9n es verdad, s\xED. Y est\xE1 orgulloso de ello, por lo que sea.
+      De alg\xFAn lugar tienen las personas que sacar su ilusi\xF3n diaria.)"
+  - lines:
+    - "Venga, \xBFpor qu\xE9 no? A lo mejor se ha enterado de algo interesante."
+  - lines:
+    - "\xA1Sin problema, do\xF1a jefa!"
   selectedTextGroup: 0
   animarEscala: 0
   amplitudEscala: 0.07
@@ -4794,6 +4960,27 @@ MonoBehaviour:
   - lines:
     - "Pero ey, llevas casi dos horas dando vueltas; \xBFme vas a contar ya qu\xE9
       se supone que est\xE1s buscando, exactamente?"
+  - lines:
+    - "D\xE9jale. Es buen chaval."
+    - "Bastante cabezota, pero tiene buen fondo; como t\xFA, supongo. O eso dice
+      Lara. "
+  - lines:
+    - Je, evidentemente.
+    - Ten paciencia con ella. Te ha echado de menos.
+  - lines:
+    - "Ah, por cierto, \xBFqu\xE9 hora es\u2026?"
+    - "A-j\xE1, pues ya toca."
+  - lines:
+    - "La hora de comer del se\xF1or Ellut. Toca llevarle su tortilla diaria."
+  - lines:
+    - "\xBFBartolomeu Ellut lejos de su ventana? No, Dios le libre. Prefiere quedarse
+      en ayunas que contemplar la posibilidad de perderse un solo suceso en su calle."
+  - lines:
+    - "Oye, \xBFten\xEDas pensado pasar por all\xED?"
+    - "Si pudieras llevarle t\xFA la comida de mi parte me har\xEDas un favor."
+  - lines:
+    - "No me atrever\xEDa a medir el grado de lo que \xE9l considera interesante,
+      pero de algo, en general, se habr\xE1 enterado. Gracias, Mem\xF2ria."
   selectedTextGroup: 0
   animarEscala: 1
   amplitudEscala: 0.03
@@ -5134,6 +5321,28 @@ MonoBehaviour:
   - lines:
     - (...)
     - "\u2026Gracias, Mem\xF2ria."
+  - lines:
+    - "\u2026Lo que sea que eso signifique."
+  - lines:
+    - "\xA1-PENDIENTES! \xA1Trae para ac\xE1!"
+  - lines:
+    - "T\xFA..."
+    - "Llevo toda la ma\xF1ana busc\xE1ndolos, \xBFd\xF3nde demonios estaban?"
+  - lines:
+    - (...)
+    - Jeje.
+  - lines:
+    - "Lo segundo no depende solo de m\xED, pero lo primero puedo apa\xF1arlo. Ven.
+      \xBFEl zumo te gusta?"
+  - lines:
+    - "\u2026No mereces menos, no."
+  - lines:
+    - "Maite, perm\xEDteme un momento-"
+  - lines:
+    - "Pues aqu\xED tienes, un zumito reci\xE9n hecho. Invita la casa."
+  - lines:
+    - Ahora, si me disculpas, voy a seguir trabajando.
+    - "Creo que ya he cumplido de sobra mi cuota de socializaci\xF3n por hoy."
   selectedTextGroup: 0
   animarEscala: 1
   amplitudEscala: 0.03
@@ -7829,6 +8038,15 @@ MonoBehaviour:
   - lines:
     - Jeje.
     - "Mejor en otra ocasi\xF3n, peque."
+  - lines:
+    - "\xBFPeque?"
+  - lines:
+    - "Es una l\xE1stima, pero solo hay una cosa que podamos hacer."
+  - lines:
+    - "Y restaurarlo, s\xED."
+    - Venga, peque. Vamos a intentarlo.
+  - lines:
+    - "Tocar\xE1 comprobarlo."
   selectedTextGroup: 0
   animarEscala: 0
   amplitudEscala: 0.07

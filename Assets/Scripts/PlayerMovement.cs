@@ -59,9 +59,10 @@ public class PlayerMovement : MonoBehaviour
 
         if (autoFlipX && spriteRenderer != null)
         {
-            if (movementInput.x < -0.05f) spriteRenderer.flipX = true;
+            if (movementInput.x < -0.05f) spriteRenderer.flipX = false;
             else if (movementInput.x > 0.05f) spriteRenderer.flipX = false;
         }
+
     }
 
     private void FixedUpdate()
@@ -79,13 +80,25 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 ReadMovementInput()
     {
         Vector2 input = Vector2.zero;
+        bool isDown;
 
         if (Keyboard.current != null)
         {
             if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) input.x -= 1f;
             if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed) input.x += 1f;
-            if (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed) input.y -= 1f;
-            if (Keyboard.current.wKey.isPressed || Keyboard.current.upArrowKey.isPressed) input.y += 1f;
+            if (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed)
+            {
+                input.y -= 1f;
+                isDown = true;
+                animator.SetBool("isDown", isDown);
+
+            }
+            if (Keyboard.current.wKey.isPressed || Keyboard.current.upArrowKey.isPressed)
+            {
+                input.y += 1f;
+                isDown = false;
+                animator.SetBool("isDown", isDown);
+            }
         }
 
         if (Gamepad.current != null)
