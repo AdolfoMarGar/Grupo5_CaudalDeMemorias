@@ -11,10 +11,13 @@ public class Aljibe2GameController : MonoBehaviour
     [SerializeField] private float minSpawnInterval = 0.58f;
     [SerializeField] private float baseObstacleSpeed = 3.6f;
     [SerializeField] private float maxObstacleSpeed = 5.4f;
-    [SerializeField] private float spawnHalfWidth = 3.3f;
+    [SerializeField] private float spawnHalfWidth = 4.20f;
 
     [SerializeField] private AljibeBucketPlayer bucketPlayer;
     [SerializeField] private GameObject obstaclePrefab;
+    [SerializeField] private Transform backgroundTransform;
+    [SerializeField] private float bgStartY = 4.6f;
+    [SerializeField] private float bgEndY = -4.6f;
 
     [SerializeField] private TextMeshProUGUI waterPercentText;
     [SerializeField] private TextMeshProUGUI progressText;
@@ -131,6 +134,11 @@ public class Aljibe2GameController : MonoBehaviour
 
         if (endPanel != null) endPanel.SetActive(false);
         if (bucketPlayer != null) bucketPlayer.ResetBucket();
+        if (backgroundTransform != null)
+        {
+            Vector3 bgPos = backgroundTransform.localPosition;
+            backgroundTransform.localPosition = new Vector3(bgPos.x, bgStartY, bgPos.z);
+        }
 
         UpdateHUD();
         SetStatus("Esquiva obstáculos con <color=#FFD166><b>A / D</b></color> o las flechas sin moverte demasiado brusco.");
@@ -143,6 +151,12 @@ public class Aljibe2GameController : MonoBehaviour
         if (!isGameRunning) return;
 
         elapsedAscent += Time.deltaTime;
+        if (backgroundTransform != null)
+        {
+            float progress = Mathf.Clamp01(elapsedAscent / Mathf.Max(1f, ascentDuration));
+            Vector3 bgPos = backgroundTransform.localPosition;
+            backgroundTransform.localPosition = new Vector3(bgPos.x, Mathf.Lerp(bgStartY, bgEndY, progress), bgPos.z);
+        }
         UpdateHUD();
 
         if (elapsedAscent >= ascentDuration)
@@ -192,7 +206,8 @@ public class Aljibe2GameController : MonoBehaviour
         float speed = baseSpeed * Random.Range(0.75f, 1.35f);
         float scaleX = Random.Range(0.72f, 1.45f);
         float scaleY = scaleX * Random.Range(0.68f, 0.92f);
-        instance.transform.localScale = new Vector3(scaleX, scaleY, 1f);
+        Vector3 baseScale = obstaclePrefab.transform.localScale;
+        instance.transform.localScale = new Vector3(baseScale.x * scaleX, baseScale.y * scaleY, 1f);
 
         AljibeBucketObstacle obs = instance.GetComponent<AljibeBucketObstacle>();
         if (obs != null)
@@ -252,6 +267,12 @@ public class Aljibe2GameController : MonoBehaviour
             endSubtitleText.text = victory
                 ? $"Has llegado a la superficie conservando un <b>{Mathf.RoundToInt(currentWaterPercent)}%</b> de agua."
                 : customReason;
+        }
+
+        if (retryButton != null)
+        {
+            TextMeshProUGUI btnTmp = retryButton.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (btnTmp != null) btnTmp.text = victory ? "VOLVER A JUGAR" : "REINTENTAR";
         }
     }
 

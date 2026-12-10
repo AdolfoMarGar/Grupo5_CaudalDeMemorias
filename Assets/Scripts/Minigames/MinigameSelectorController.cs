@@ -105,12 +105,14 @@ public class MinigameSelectorController : MonoBehaviour
     {
         if (item != null && item.isUnlocked && !string.IsNullOrEmpty(item.sceneName))
         {
+            MinigameSessionContext.IsFantasyMode = true;
             SceneManager.LoadScene(item.sceneName);
         }
     }
 
     public void OnBackClicked()
     {
+        MinigameSessionContext.IsFantasyMode = false;
         if (!string.IsNullOrEmpty(mainMenuSceneName))
         {
             SceneManager.LoadScene(mainMenuSceneName);

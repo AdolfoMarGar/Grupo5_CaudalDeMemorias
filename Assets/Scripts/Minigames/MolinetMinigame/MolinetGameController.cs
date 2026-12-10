@@ -343,6 +343,7 @@ public class MolinetGameController : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f || MinigameTutorialOverlay.IsInputBlocked) return;
         if (!isGameRunning) return;
 
         Keyboard kb = Keyboard.current;
@@ -375,26 +376,31 @@ public class MolinetGameController : MonoBehaviour
 
     public void MoveLeftButton()
     {
+        if (Time.timeScale == 0f || MinigameTutorialOverlay.IsInputBlocked) return;
         if (isGameRunning) TryMove(Vector2Int.left);
     }
 
     public void MoveRightButton()
     {
+        if (Time.timeScale == 0f || MinigameTutorialOverlay.IsInputBlocked) return;
         if (isGameRunning) TryMove(Vector2Int.right);
     }
 
     public void RotateButton()
     {
+        if (Time.timeScale == 0f || MinigameTutorialOverlay.IsInputBlocked) return;
         if (isGameRunning) TryRotate();
     }
 
     public void DropButton()
     {
+        if (Time.timeScale == 0f || MinigameTutorialOverlay.IsInputBlocked) return;
         if (isGameRunning) HardDrop();
     }
 
     public void TrySwapPiece()
     {
+        if (Time.timeScale == 0f || MinigameTutorialOverlay.IsInputBlocked) return;
         if (!isGameRunning || remainingSwaps <= 0) return;
         remainingSwaps--;
         SpawnNextPiece();
@@ -632,6 +638,12 @@ public class MolinetGameController : MonoBehaviour
             endSubtitleText.text = victory
                 ? $"Has reconstruido los {stagesToWin} planos necesarios para dar nueva vida a El Molinet."
                 : customReason;
+        }
+
+        if (retryButton != null)
+        {
+            TextMeshProUGUI btnTmp = retryButton.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (btnTmp != null) btnTmp.text = victory ? "VOLVER A JUGAR" : "REINTENTAR";
         }
     }
 

@@ -26,6 +26,7 @@ public class Aljibe3GameController : MonoBehaviour
     [SerializeField] private GameObject bonusSpeedPrefab;
     [SerializeField] private GameObject hazardSlowPrefab;
     [SerializeField] private GameObject hazardTimePrefab;
+    [SerializeField] private Sprite[] trashSprites;
 
     [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private TextMeshProUGUI timerText;
@@ -192,20 +193,10 @@ public class Aljibe3GameController : MonoBehaviour
         if (endPanel != null) endPanel.SetActive(false);
         if (fishingHook != null) fishingHook.ResetHook();
 
-        for (int i = 0; i < initialItemCount; i++)
-        {
-            SpawnRandomStandardItem();
-        }
-
-        for (int i = 0; i < initialHazardCount; i++)
-        {
-            SpawnRandomHazard();
-        }
+        SpawnFinitePool();
 
         UpdateHUD();
-        SetStatus("Haz <b>clic</b> o pulsa <b>ESPACIO</b> para lanzar. ¡Rebota en las paredes y evita las trampas!");
-
-        bonusCoroutine = StartCoroutine(BonusSpawnRoutine());
+        SetStatus("Haz <b>clic</b> o pulsa <b>ESPACIO</b> para lanzar. ¡Alcanza 200 pts con los objetos del pozo!");
     }
 
     private void Update()
@@ -296,11 +287,98 @@ public class Aljibe3GameController : MonoBehaviour
         }
     }
 
+    private void SpawnFinitePool()
+    {
+        List<Vector2> usedPositions = new List<Vector2>();
+
+        int coinCount = Random.Range(5, 8);
+        int trashCount = Random.Range(8, 11);
+        int leafCount = Random.Range(5, 8);
+        int bonusCount = Random.Range(1, 3);
+        int hazardCount = Random.Range(2, 4);
+
+        for (int i = 0; i < coinCount; i++) SpawnAtFinitePosition(coinPrefab, usedPositions);
+        for (int i = 0; i < trashCount; i++) SpawnAtFinitePosition(trashPrefab, usedPositions);
+        for (int i = 0; i < leafCount; i++) SpawnAtFinitePosition(leafPrefab, usedPositions);
+
+        for (int i = 0; i < bonusCount; i++)
+        {
+            GameObject bonusPrefab = Random.value < 0.5f ? bonusFreezePrefab : bonusSpeedPrefab;
+            SpawnAtFinitePosition(bonusPrefab, usedPositions);
+        }
+
+        for (int i = 0; i < hazardCount; i++)
+        {
+            GameObject hazardPrefab = Random.value < 0.5f ? hazardSlowPrefab : hazardTimePrefab;
+            SpawnAtFinitePosition(hazardPrefab, usedPositions);
+        }
+    }
+
+    private void SpawnAtFinitePosition(GameObject prefab, List<Vector2> usedPositions)
+    {
+        if (prefab == null) return;
+
+        Vector2 chosenPos = new Vector2(Random.Range(-3.70f, 3.70f), Random.Range(-3.30f, 1.30f));
+        const float minDistance = 0.72f;
+
+        for (int attempt = 0; attempt < 25; attempt++)
+        {
+            Vector2 candidate = new Vector2(Random.Range(-3.70f, 3.70f), Random.Range(-3.30f, 1.30f));
+            bool tooClose = false;
+            for (int i = 0; i < usedPositions.Count; i++)
+            {
+                if (Vector2.Distance(candidate, usedPositions[i]) < minDistance)
+                {
+                    tooClose = true;
+                    break;
+                }
+            }
+            if (!tooClose)
+            {
+                chosenPos = candidate;
+                break;
+            }
+        }
+
+        usedPositions.Add(chosenPos);
+        SpawnPrefabAt(prefab, chosenPos.x, chosenPos.y);
+    }
+
     private void SpawnAtRandomPosition(GameObject prefab)
     {
-        float x = Random.Range(-3.75f, 3.75f);
-        float y = Random.Range(-3.35f, 1.3f);
-        Instantiate(prefab, new Vector3(x, y, 0f), Quaternion.identity);
+        float x = Random.Range(-3.70f, 3.70f);
+        float y = Random.Range(-3.30f, 1.30f);
+        SpawnPrefabAt(prefab, x, y);
+    }
+
+    private void SpawnPrefabAt(GameObject prefab, float x, float y)
+    {
+        if (prefab == null) return;
+        GameObject instance = Instantiate(prefab, new Vector3(x, y, 0f), Quaternion.identity);
+
+        if (prefab == trashPrefab && trashSprites != null && trashSprites.Length > 0)
+        {
+            Sprite chosen = trashSprites[Random.Range(0, trashSprites.Length)];
+            if (chosen != null)
+            {
+                SpriteRenderer sr = instance.GetComponent<SpriteRenderer>();
+                if (sr != null) sr.sprite = chosen;
+
+                float maxDim = Mathf.Max(chosen.bounds.size.x, chosen.bounds.size.y);
+                if (maxDim > 0.01f)
+                {
+                    float scale = 0.68f / maxDim;
+                    instance.transform.localScale = new Vector3(scale, scale, 1f);
+                }
+
+                CircleCollider2D col = instance.GetComponent<CircleCollider2D>();
+                if (col != null)
+                {
+                    float minDim = Mathf.Min(chosen.bounds.size.x, chosen.bounds.size.y);
+                    col.radius = Mathf.Clamp(minDim * 0.42f, 0.25f, 3f);
+                }
+            }
+        }
     }
 
     public void OnEmptyMiss()
@@ -328,7 +406,7 @@ public class Aljibe3GameController : MonoBehaviour
             ApplyHookSpeedMultiplier();
             SetStatus($"<color=#FF5555><b>¡LODO PESADO!</b></color> -{Mathf.Abs(item.Points)} pts y caña lenta {slowDebuffDuration:0}s.");
             UpdateHUD();
-            SpawnRandomHazard();
+            if (!HasRemainingScorableItems(item)) FinishGame(false, "¡No quedan más objetos puntuables en el pozo!");
             return;
         }
 
@@ -340,8 +418,14 @@ public class Aljibe3GameController : MonoBehaviour
             remainingTime = Mathf.Max(0f, remainingTime - hazardTimePenalty);
             SetStatus($"<color=#FF5555><b>¡TRAMPA OXIDADA!</b></color> -{Mathf.Abs(item.Points)} pts y -{hazardTimePenalty:0}s de tiempo.");
             UpdateHUD();
-            SpawnRandomHazard();
-            if (remainingTime <= 0f) FinishGame(false);
+            if (remainingTime <= 0f)
+            {
+                FinishGame(false);
+            }
+            else if (!HasRemainingScorableItems(item))
+            {
+                FinishGame(false, "¡No quedan más objetos puntuables en el pozo!");
+            }
             return;
         }
 
@@ -399,12 +483,35 @@ public class Aljibe3GameController : MonoBehaviour
         }
 
         UpdateHUD();
-        SpawnRandomStandardItem();
 
         if (currentScore >= targetScore)
         {
             FinishGame(true);
+            return;
         }
+
+        if (!HasRemainingScorableItems(item))
+        {
+            FinishGame(false, "¡No quedan más objetos puntuables en el pozo!");
+        }
+    }
+
+    private bool HasRemainingScorableItems(AljibeFishingItem excludingItem)
+    {
+        AljibeFishingItem[] remaining = FindObjectsByType<AljibeFishingItem>(FindObjectsSortMode.None);
+        for (int i = 0; i < remaining.Length; i++)
+        {
+            AljibeFishingItem candidate = remaining[i];
+            if (candidate == null || candidate == excludingItem || candidate.IsCaught) continue;
+
+            if (candidate.ItemKind == FishingItemKind.Leaf
+                || candidate.ItemKind == FishingItemKind.Trash
+                || candidate.ItemKind == FishingItemKind.Coin)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     private string GetItemLabel(FishingItemKind kind)
@@ -418,7 +525,7 @@ public class Aljibe3GameController : MonoBehaviour
         }
     }
 
-    private void FinishGame(bool victory)
+    private void FinishGame(bool victory, string customSubtitle = null)
     {
         isGameRunning = false;
         if (bonusCoroutine != null)
@@ -444,9 +551,17 @@ public class Aljibe3GameController : MonoBehaviour
 
         if (endSubtitleText != null)
         {
-            endSubtitleText.text = victory
-                ? $"Alcanzaste <b>{currentScore} puntos</b> con {remainingTime:0.0}s restantes."
-                : $"Conseguiste {currentScore} / {targetScore} puntos antes de acabarse el tiempo.";
+            endSubtitleText.text = !string.IsNullOrEmpty(customSubtitle)
+                ? customSubtitle
+                : (victory
+                    ? $"Alcanzaste <b>{currentScore} puntos</b> con {remainingTime:0.0}s restantes."
+                    : $"Conseguiste {currentScore} / {targetScore} puntos antes de acabarse el tiempo.");
+        }
+
+        if (retryButton != null)
+        {
+            TextMeshProUGUI btnTmp = retryButton.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (btnTmp != null) btnTmp.text = victory ? "VOLVER A JUGAR" : "REINTENTAR";
         }
     }
 

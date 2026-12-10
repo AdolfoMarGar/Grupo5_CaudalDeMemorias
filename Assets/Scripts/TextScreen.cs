@@ -250,6 +250,12 @@ public class TextScreen : MonoBehaviour
 
         while (visibles < totalCaracteres)
         {
+            if (Time.timeScale == 0f || PauseMenuController.IsInputBlocked)
+            {
+                yield return null;
+                continue;
+            }
+
             if (SeHizoClick())
             {
                 textoUI.maxVisibleCharacters = totalCaracteres;
@@ -307,6 +313,8 @@ public class TextScreen : MonoBehaviour
 
     private bool SeHizoClick()
     {
+        if (Time.timeScale == 0f || PauseMenuController.IsInputBlocked) return false;
+
         bool mouseClick = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
         bool touchClick = Touchscreen.current != null && Touchscreen.current.primaryTouch.press.wasPressedThisFrame;
         bool spaceClick = Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame;
@@ -316,6 +324,8 @@ public class TextScreen : MonoBehaviour
 
     private bool SeMantienePresionado()
     {
+        if (Time.timeScale == 0f || PauseMenuController.IsInputBlocked) return true;
+
         bool mouseHold = Mouse.current != null && Mouse.current.leftButton.isPressed;
         bool touchHold = Touchscreen.current != null && Touchscreen.current.primaryTouch.press.isPressed;
         bool spaceHold = Keyboard.current != null && Keyboard.current.spaceKey.isPressed;

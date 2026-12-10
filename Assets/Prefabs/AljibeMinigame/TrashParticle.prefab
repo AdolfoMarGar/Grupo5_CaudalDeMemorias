@@ -82,7 +82,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 5
+  m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: -991738260842778694, guid: a2cf273ffd77dd241a3a9a7351b61a7b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -108,9 +108,9 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 0.75
+  m_LinearDamping: 0.25
+  m_AngularDamping: 0.2
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -171,3 +171,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AljibeParticle
   particleType: 1
+  maxHitsToBreak: 2
+  maxBounceSpeed: 11.5
+  flowSpeed: 2.4
+  swayAmplitude: 0.45
+  swayFrequency: 1.6
+  swatRecoveryTime: 0.55

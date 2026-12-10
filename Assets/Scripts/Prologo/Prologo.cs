@@ -577,7 +577,7 @@ public class Prologo : MonoBehaviour
 
         while (tiempo < duracion)
         {
-            tiempo += Time.unscaledDeltaTime;
+            tiempo += Time.deltaTime;
             float t = Mathf.Clamp01(tiempo / duracion);
 
 

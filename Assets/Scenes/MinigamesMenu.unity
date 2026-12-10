@@ -450,7 +450,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: TEXTO DE EJEMPLO
+  m_text: Lanza el gancho y alcanza 200 puntos antes de que acabe el tiempo recogiendo
+    objetos y monedas.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -861,7 +862,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 52963d17068d8244ba9bca90fd646da2, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e3aeae3d577a9e74cb91020c1376af74, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1569,7 +1570,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2328603790874742881, guid: 23f10e8e52ffe5043a356485ec0c50ad, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3ac3714349ae8a5428e5e84fd7351e58, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1963,7 +1964,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: TEXTO DE EJEMPLO
+  m_text: Despeja las ramas secas del tronco y descubre el orden correcto en que
+    debes activar los glifos.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2100,7 +2102,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 0ab3ec0aeb522404cae001077f11213d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2879,7 +2881,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 729614bc84b46e640b783711a6b07078, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2954,7 +2956,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 2bc21271eac548f46b2b0da9fdff7fb9, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3011,52 +3013,59 @@ MonoBehaviour:
   minigames:
   - id: bar_card
     title: Cartas de la Taberna
-    description: "Adivina si la siguiente carta ser\xE1 mayor o menor para multiplicar
-      tus monedas."
+    description: "Adivina si la siguiente carta ser\xE1 mayor o menor que la actual
+      para doblar el bote acumulado."
     sceneName: BarCardMinigame
-    thumbnail: {fileID: -2328603790874742881, guid: 23f10e8e52ffe5043a356485ec0c50ad, type: 3}
+    thumbnail: {fileID: 21300000, guid: 3ac3714349ae8a5428e5e84fd7351e58, type: 3}
     isUnlocked: 1
   - id: tree_branches
     title: "Ritual del \xC1rbol"
-    description: TEXTO DE EJEMPLO
+    description: Despeja las ramas secas del tronco y descubre el orden correcto
+      en que debes activar los glifos.
     sceneName: MinijuegoArbol
-    thumbnail: {fileID: 21300000, guid: 1db82d42887ad404192d920ed4ae374c, type: 3}
+    thumbnail: {fileID: 21300000, guid: 2288f0c4f363ab643ab28c6e330dd61d, type: 3}
     isUnlocked: 1
   - id: aljibe_1
     title: Aljibe 1
-    description: TEXTO DE EJEMPLO
+    description: Limpia el flujo de agua golpeando a tiempo con las palancas los
+      restos que arrastra la corriente.
     sceneName: AljibePinballMinigame
-    thumbnail: {fileID: 21300000, guid: 81191eca7c720a340ac3717c988d6990, type: 3}
+    thumbnail: {fileID: 21300000, guid: 028c1c55c99244b4bb61a94abc1f7a41, type: 3}
     isUnlocked: 1
   - id: aljibe_2
     title: Aljibe 2
-    description: TEXTO DE EJEMPLO
+    description: Sube el cubo por el aljibe esquivando piedras y evitando movimientos
+      bruscos para no derramar el agua.
     sceneName: AljibeBucketMinigame
-    thumbnail: {fileID: 21300000, guid: 52963d17068d8244ba9bca90fd646da2, type: 3}
+    thumbnail: {fileID: 21300000, guid: e3aeae3d577a9e74cb91020c1376af74, type: 3}
     isUnlocked: 1
   - id: bar_dice
     title: Dados de bar
-    description: TEXTO DE EJEMPLO
+    description: "Predice si la suma de los dos dados ser\xE1 pares o nones a contrarreloj
+      para encadenar tres aciertos."
     sceneName: BarDiceMinigame
-    thumbnail: {fileID: 0}
+    thumbnail: {fileID: 21300000, guid: 2bc21271eac548f46b2b0da9fdff7fb9, type: 3}
     isUnlocked: 1
   - id: aljibe_3
     title: Pesca en el pozo
-    description: TEXTO DE EJEMPLO
+    description: Lanza el gancho y alcanza 200 puntos antes de que acabe el tiempo
+      recogiendo objetos y monedas.
     sceneName: AljibeFishingMinigame
-    thumbnail: {fileID: 0}
+    thumbnail: {fileID: 21300000, guid: 729614bc84b46e640b783711a6b07078, type: 3}
     isUnlocked: 1
   - id: senia
     title: "S\xE9nia"
-    description: TEXTO DE EJEMPLO
+    description: Sigue el ritmo de la noria pulsando en la zona superior con cada
+      cubo marcado sin tocar los sucios.
     sceneName: SeniaRhythmMinigame
-    thumbnail: {fileID: 0}
+    thumbnail: {fileID: 21300000, guid: 0ab3ec0aeb522404cae001077f11213d, type: 3}
     isUnlocked: 1
   - id: molinet
     title: El Molinet
-    description: TEXTO DE EJEMPLO
+    description: Completa los planos del molino encajando piezas dentro de la silueta
+      azul sin acumular escombros.
     sceneName: MolinetTetrisMinigame
-    thumbnail: {fileID: 0}
+    thumbnail: {fileID: 21300000, guid: 3f0bffa2c3729524eba6cc2714308c8a, type: 3}
     isUnlocked: 1
   musicSource: {fileID: 0}
   sfxSource: {fileID: 0}
@@ -4212,7 +4221,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: TEXTO DE EJEMPLO
+  m_text: Sigue el ritmo de la noria pulsando en la zona superior con cada cubo marcado
+    sin tocar los sucios.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -4717,7 +4727,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: TEXTO DE EJEMPLO
+  m_text: Completa los planos del molino encajando piezas dentro de la silueta azul
+    sin acumular escombros.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -5797,7 +5808,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 1db82d42887ad404192d920ed4ae374c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2288f0c4f363ab643ab28c6e330dd61d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6009,7 +6020,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: TEXTO DE EJEMPLO
+  m_text: "Predice si la suma de los dos dados ser\xE1 pares o nones a contrarreloj
+    para encadenar tres aciertos."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -6146,8 +6158,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Adivina si la siguiente carta ser\xE1 mayor o menor para multiplicar tus
-    monedas."
+  m_text: "Adivina si la siguiente carta ser\xE1 mayor o menor que la actual para
+    doblar el bote acumulado."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -6284,7 +6296,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: TEXTO DE EJEMPLO
+  m_text: Sube el cubo por el aljibe esquivando piedras y evitando movimientos bruscos
+    para no derramar el agua.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -6489,7 +6502,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 3f0bffa2c3729524eba6cc2714308c8a, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -10287,7 +10300,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: TEXTO DE EJEMPLO
+  m_text: Limpia el flujo de agua golpeando a tiempo con las palancas los restos
+    que arrastra la corriente.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -10978,7 +10992,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 81191eca7c720a340ac3717c988d6990, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 028c1c55c99244b4bb61a94abc1f7a41, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

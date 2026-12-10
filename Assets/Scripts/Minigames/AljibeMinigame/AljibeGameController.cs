@@ -5,16 +5,17 @@ using TMPro;
 
 public class AljibeGameController : MonoBehaviour
 {
-    [SerializeField] private int targetCleanWater = 15;
     [SerializeField] private int maxContamination = 5;
     [SerializeField] private float spawnInterval = 1.15f;
-    [SerializeField] private float minSpawnInterval = 0.65f;
-    [SerializeField] [Range(0f, 1f)] private float trashChance = 0.45f;
-    [SerializeField] private float spawnY = 4.2f;
-    [SerializeField] private float spawnHalfWidth = 1.9f;
+    [SerializeField] private float minSpawnInterval = 0.54f;
+    [SerializeField] private float baseFlowSpeed = 2.85f;
+    [SerializeField] private float maxFlowSpeed = 4.35f;
+    [SerializeField] private float spawnY = 4.05f;
+    [SerializeField] private float spawnHalfWidth = 2.15f;
 
-    [SerializeField] private GameObject waterParticlePrefab;
     [SerializeField] private GameObject trashParticlePrefab;
+    [SerializeField] private Sprite[] debrisSprites;
+    [SerializeField] private AljibeWaterFlow waterFlow;
 
     [SerializeField] private TextMeshProUGUI waterText;
     [SerializeField] private TextMeshProUGUI contaminationText;
@@ -33,22 +34,28 @@ public class AljibeGameController : MonoBehaviour
     [SerializeField] private AudioClip contaminationSfx;
     [SerializeField] private AudioClip victorySfx;
 
-    private int cleanWaterCount;
+    private float fillProgress;
     private int contaminationCount;
     private int trashClearedCount;
     private bool isGameRunning;
     private Coroutine spawnCoroutine;
 
-    public GameObject WaterParticlePrefab
-    {
-        get => waterParticlePrefab;
-        set => waterParticlePrefab = value;
-    }
-
     public GameObject TrashParticlePrefab
     {
         get => trashParticlePrefab;
         set => trashParticlePrefab = value;
+    }
+
+    public Sprite[] DebrisSprites
+    {
+        get => debrisSprites;
+        set => debrisSprites = value;
+    }
+
+    public AljibeWaterFlow WaterFlow
+    {
+        get => waterFlow;
+        set => waterFlow = value;
     }
 
     public TextMeshProUGUI WaterText
@@ -93,7 +100,7 @@ public class AljibeGameController : MonoBehaviour
         set => retryButton = value;
     }
 
-    public int CleanWaterCount => cleanWaterCount;
+    public float FillProgress => fillProgress;
     public int ContaminationCount => contaminationCount;
     public int TrashClearedCount => trashClearedCount;
     public bool IsGameRunning => isGameRunning;
@@ -106,6 +113,8 @@ public class AljibeGameController : MonoBehaviour
             retryButton.onClick.AddListener(StartNewGame);
         }
 
+        // preparado para sonidos y musica
+        GameAudioHooks.PlayMusic(musicSource, minigameMusic);
         StartNewGame();
     }
 
@@ -122,62 +131,165 @@ public class AljibeGameController : MonoBehaviour
             Destroy(existing[i].gameObject);
         }
 
-        cleanWaterCount = 0;
+        fillProgress = 0f;
         contaminationCount = 0;
         trashClearedCount = 0;
         isGameRunning = true;
 
+        if (waterFlow != null)
+        {
+            waterFlow.SetContaminationRatio(0f);
+        }
+
         if (endPanel != null) endPanel.SetActive(false);
 
         UpdateHUD();
-        SetStatus("Deja pasar el <color=#4FD8FF><b>AGUA</b></color> y expulsa la <color=#9EDB57><b>BASURA</b></color> con las palancas (A / D o Flechas).");
+        SetStatus("Golpea a tiempo con las palancas (A / D o Flechas) para limpiar la suciedad del flujo.");
 
         spawnCoroutine = StartCoroutine(SpawnRoutine());
     }
 
     private IEnumerator SpawnRoutine()
     {
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.55f);
 
         while (isGameRunning)
         {
-            SpawnParticle();
+            float firstX = SpawnDebris(null);
 
-            float progress = targetCleanWater > 0 ? Mathf.Clamp01((float)cleanWaterCount / targetCleanWater) : 0f;
+            float progress = Mathf.Clamp01(fillProgress / 100f);
+            if (progress >= 0.20f)
+            {
+                float doubleChance = Mathf.Lerp(0.25f, 0.45f, Mathf.Clamp01((progress - 0.20f) / 0.80f));
+                if (Random.value < doubleChance)
+                {
+                    yield return new WaitForSeconds(0.28f);
+                    if (!isGameRunning) yield break;
+                    float oppositeX = firstX >= 0f
+                        ? Random.Range(-spawnHalfWidth, -0.55f)
+                        : Random.Range(0.55f, spawnHalfWidth);
+                    SpawnDebris(oppositeX);
+                }
+            }
+
             float waitTime = Mathf.Lerp(spawnInterval, minSpawnInterval, progress);
             yield return new WaitForSeconds(waitTime);
         }
     }
 
-    private void SpawnParticle()
+    private float SpawnDebris(float? forcedX)
     {
-        bool spawnTrash = Random.value < trashChance;
-        GameObject prefab = spawnTrash ? trashParticlePrefab : waterParticlePrefab;
-        if (prefab == null) return;
+        if (trashParticlePrefab == null) return 0f;
 
-        float x = Random.Range(-spawnHalfWidth, spawnHalfWidth);
+        float x = forcedX.HasValue ? forcedX.Value : Random.Range(-spawnHalfWidth, spawnHalfWidth);
         Vector3 pos = new Vector3(x, spawnY, 0f);
-        GameObject instance = Instantiate(prefab, pos, Quaternion.identity);
+        GameObject instance = Instantiate(trashParticlePrefab, pos, Quaternion.Euler(0f, 0f, Random.Range(0f, 360f)));
+
+        Sprite chosenSprite = null;
+        if (debrisSprites != null && debrisSprites.Length > 0)
+        {
+            chosenSprite = debrisSprites[Random.Range(0, debrisSprites.Length)];
+        }
+
+        GetDebrisProfile(
+            chosenSprite,
+            out int hitsToBreak,
+            out int contamination,
+            out float reward,
+            out float speedMult,
+            out float swayAmp,
+            out float desiredSize);
+
+        float progress = Mathf.Clamp01(fillProgress / 100f);
+        float speed = Mathf.Lerp(baseFlowSpeed, maxFlowSpeed, progress) * speedMult * Random.Range(0.92f, 1.12f);
+        float scale = desiredSize;
+        if (chosenSprite != null)
+        {
+            float maxDim = Mathf.Max(chosenSprite.bounds.size.x, chosenSprite.bounds.size.y);
+            if (maxDim > 0.01f)
+            {
+                scale = desiredSize / maxDim;
+            }
+        }
 
         AljibeParticle particle = instance.GetComponent<AljibeParticle>();
         if (particle != null)
         {
-            particle.GameController = this;
+            particle.ConfigureDebris(this, chosenSprite, speed, scale, swayAmp, hitsToBreak, contamination, reward);
         }
 
-        Rigidbody2D rb = instance.GetComponent<Rigidbody2D>();
-        if (rb != null)
-        {
-            rb.linearVelocity = new Vector2(Random.Range(-0.8f, 0.8f), Random.Range(-1.2f, -0.4f));
-        }
+        return x;
     }
 
-    public void OnTrashBroken()
+    private void GetDebrisProfile(
+        Sprite sprite,
+        out int hitsToBreak,
+        out int contamination,
+        out float reward,
+        out float speedMult,
+        out float swayAmp,
+        out float desiredSize)
+    {
+        string spriteName = sprite != null ? sprite.name.ToLowerInvariant() : string.Empty;
+
+        if (spriteName.Contains("roca"))
+        {
+            hitsToBreak = 2;
+            contamination = 2;
+            reward = 7f;
+            speedMult = 1.24f;
+            swayAmp = 0.18f;
+            desiredSize = Random.Range(0.84f, 1.02f);
+            return;
+        }
+
+        if (spriteName.Contains("algas") || spriteName.Contains("musgo"))
+        {
+            hitsToBreak = 1;
+            contamination = 1;
+            reward = 5f;
+            speedMult = 0.92f;
+            swayAmp = 0.65f;
+            desiredSize = Random.Range(0.78f, 0.96f);
+            return;
+        }
+
+        hitsToBreak = 2;
+        contamination = 1;
+        reward = 6f;
+        speedMult = 1.08f;
+        swayAmp = 0.36f;
+        desiredSize = Random.Range(0.76f, 0.95f);
+    }
+
+    public void OnTrashBroken(AljibeParticle particle = null)
+    {
+        float reward = particle != null ? particle.FillReward : 5f;
+        RegisterTrashCleared("¡Suciedad eliminada!", reward);
+    }
+
+    public void OnTrashExpelled(AljibeParticle particle = null)
+    {
+        float reward = particle != null ? particle.FillReward : 5f;
+        RegisterTrashCleared("¡Suciedad expulsada!", reward);
+    }
+
+    private void RegisterTrashCleared(string label, float reward)
     {
         if (!isGameRunning) return;
 
         trashClearedCount++;
-        SetStatus($"<color=#9EDB57>¡Impureza destruida!</color> (Total limpiado: {trashClearedCount})");
+        fillProgress = Mathf.Min(100f, fillProgress + reward);
+        // preparado para sonidos y musica
+        GameAudioHooks.PlaySfx(sfxSource, trashHitSfx);
+
+        UpdateHUD();
+        SetStatus($"<color=#9EDB57>{label}</color> (+{reward:0.#}% • Total: {trashClearedCount})");
+
+        if (fillProgress >= 100f)
+        {
+            FinishGame(true);
+        }
     }
 
     public void OnParticleEnteredZone(AljibeParticle particle, AljibeZoneType zoneType)
@@ -186,40 +298,29 @@ public class AljibeGameController : MonoBehaviour
 
         if (zoneType == AljibeZoneType.CleanCistern)
         {
-            if (particle.ParticleType == AljibeParticleType.Water)
+            int penalty = Mathf.Max(1, particle.ContaminationValue);
+            contaminationCount += penalty;
+            if (waterFlow != null)
             {
-                cleanWaterCount++;
-                UpdateHUD();
-                SetStatus($"<color=#4FD8FF>+1 Agua limpia</color> ({cleanWaterCount}/{targetCleanWater})");
-
-                if (cleanWaterCount >= targetCleanWater)
-                {
-                    FinishGame(true);
-                }
+                waterFlow.SetContaminationRatio((float)contaminationCount / Mathf.Max(1, maxContamination));
             }
-            else
-            {
-                contaminationCount++;
-                UpdateHUD();
-                SetStatus($"<color=#FF5555>¡Basura en el aljibe!</color> Contaminación: {contaminationCount}/{maxContamination}");
+            // preparado para sonidos y musica
+            GameAudioHooks.PlaySfx(sfxSource, contaminationSfx);
 
-                if (contaminationCount >= maxContamination)
-                {
-                    FinishGame(false);
-                }
+            UpdateHUD();
+            string msg = penalty > 1
+                ? $"<color=#FF5555>¡Roca en el aljibe! (+{penalty} contaminación)</color> {contaminationCount}/{maxContamination}"
+                : $"<color=#FF5555>¡Suciedad en el aljibe!</color> Contaminación: {contaminationCount}/{maxContamination}";
+            SetStatus(msg);
+
+            if (contaminationCount >= maxContamination)
+            {
+                FinishGame(false);
             }
         }
         else if (zoneType == AljibeZoneType.TrashChute)
         {
-            if (particle.ParticleType == AljibeParticleType.Trash)
-            {
-                trashClearedCount++;
-                SetStatus($"<color=#9EDB57>¡Impureza expulsada!</color> (Total limpiado: {trashClearedCount})");
-            }
-            else
-            {
-                SetStatus("<color=#FFD166>¡Cuidado! Desperdiciaste una gota de agua.</color>");
-            }
+            OnTrashExpelled(particle);
         }
     }
 
@@ -251,8 +352,14 @@ public class AljibeGameController : MonoBehaviour
         if (endSubtitleText != null)
         {
             endSubtitleText.text = victory
-                ? $"Has filtrado {cleanWaterCount} gotas de agua limpia y expulsado {trashClearedCount} impurezas."
-                : $"Entraron demasiadas impurezas al aljibe ({contaminationCount}/{maxContamination}).";
+                ? $"Has limpiado el flujo y retirado {trashClearedCount} restos de suciedad."
+                : $"Entró demasiada suciedad al aljibe ({contaminationCount}/{maxContamination}).";
+        }
+
+        if (retryButton != null)
+        {
+            TextMeshProUGUI btnTmp = retryButton.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (btnTmp != null) btnTmp.text = victory ? "VOLVER A JUGAR" : "REINTENTAR";
         }
     }
 
@@ -260,7 +367,7 @@ public class AljibeGameController : MonoBehaviour
     {
         if (waterText != null)
         {
-            waterText.text = $"Agua limpia: <color=#4FD8FF><b>{cleanWaterCount} / {targetCleanWater}</b></color>";
+            waterText.text = $"Aljibe limpio: <color=#4FD8FF><b>{Mathf.RoundToInt(fillProgress)}%</b></color>";
         }
 
         if (contaminationText != null)

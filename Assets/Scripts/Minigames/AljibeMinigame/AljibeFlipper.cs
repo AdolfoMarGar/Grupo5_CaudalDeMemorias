@@ -4,14 +4,17 @@ using UnityEngine.InputSystem;
 public class AljibeFlipper : MonoBehaviour
 {
     [SerializeField] private bool isRightFlipper;
-    [SerializeField] private float restAngle = -28f;
-    [SerializeField] private float activeAngle = 30f;
-    [SerializeField] private float flipSpeed = 1150f;
-    [SerializeField] private float returnSpeed = 900f;
+    [SerializeField] private float restAngle = -38f;
+    [SerializeField] private float activeAngle = 36f;
+    [SerializeField] private float flipSpeed = 1280f;
+    [SerializeField] private float returnSpeed = 760f;
+    [SerializeField] private float apexHoldDuration = 0.06f;
+    [SerializeField] private float swingCooldown = 0.22f;
 
     private Rigidbody2D rb;
-    private bool pointerPressed;
-    private bool tapQueued;
+    private bool isSwingingUp;
+    private float apexHoldTimer;
+    private float cooldownTimer;
 
     public bool IsRightFlipper
     {
@@ -31,6 +34,8 @@ public class AljibeFlipper : MonoBehaviour
         set => activeAngle = value;
     }
 
+    public bool IsActivelySwinging { get; private set; }
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -45,12 +50,31 @@ public class AljibeFlipper : MonoBehaviour
 
     public void SetPressed(bool pressed)
     {
-        pointerPressed = pressed;
-        if (pressed) tapQueued = true;
+        if (Time.timeScale == 0f || MinigameTutorialOverlay.IsInputBlocked) return;
+        if (pressed)
+        {
+            TriggerSwing();
+        }
+    }
+
+    private void TriggerSwing()
+    {
+        if (isSwingingUp || cooldownTimer > 0f) return;
+
+        isSwingingUp = true;
+        apexHoldTimer = apexHoldDuration;
+        cooldownTimer = swingCooldown;
     }
 
     private void Update()
     {
+        if (Time.timeScale == 0f || MinigameTutorialOverlay.IsInputBlocked) return;
+
+        if (cooldownTimer > 0f)
+        {
+            cooldownTimer = Mathf.Max(0f, cooldownTimer - Time.deltaTime);
+        }
+
         Keyboard kb = Keyboard.current;
         if (kb == null) return;
 
@@ -60,7 +84,7 @@ public class AljibeFlipper : MonoBehaviour
 
         if (keyDown)
         {
-            tapQueued = true;
+            TriggerSwing();
         }
     }
 
@@ -68,25 +92,26 @@ public class AljibeFlipper : MonoBehaviour
     {
         if (rb == null) return;
 
-        bool keyHeld = false;
-        Keyboard kb = Keyboard.current;
-        if (kb != null)
+        if (isSwingingUp)
         {
-            keyHeld = isRightFlipper
-                ? (kb.dKey.isPressed || kb.rightArrowKey.isPressed)
-                : (kb.aKey.isPressed || kb.leftArrowKey.isPressed);
+            float nextAngle = Mathf.MoveTowardsAngle(rb.rotation, activeAngle, flipSpeed * Time.fixedDeltaTime);
+            rb.MoveRotation(nextAngle);
+
+            if (Mathf.Abs(Mathf.DeltaAngle(nextAngle, activeAngle)) < 1.5f)
+            {
+                apexHoldTimer -= Time.fixedDeltaTime;
+                if (apexHoldTimer <= 0f)
+                {
+                    isSwingingUp = false;
+                }
+            }
+        }
+        else
+        {
+            float nextAngle = Mathf.MoveTowardsAngle(rb.rotation, restAngle, returnSpeed * Time.fixedDeltaTime);
+            rb.MoveRotation(nextAngle);
         }
 
-        bool wantActive = pointerPressed || keyHeld || tapQueued;
-        float target = wantActive ? activeAngle : restAngle;
-        float speed = wantActive ? flipSpeed : returnSpeed;
-
-        float nextAngle = Mathf.MoveTowardsAngle(rb.rotation, target, speed * Time.fixedDeltaTime);
-        rb.MoveRotation(nextAngle);
-
-        if (tapQueued && Mathf.Abs(Mathf.DeltaAngle(nextAngle, activeAngle)) < 1f)
-        {
-            tapQueued = false;
-        }
+        IsActivelySwinging = isSwingingUp && apexHoldTimer >= apexHoldDuration * 0.5f;
     }
 }

@@ -72,6 +72,7 @@ public class AljibeFishingHook : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f || MinigameTutorialOverlay.IsInputBlocked) return;
         if (gameController == null || !gameController.IsGameRunning)
         {
             UpdateLine();

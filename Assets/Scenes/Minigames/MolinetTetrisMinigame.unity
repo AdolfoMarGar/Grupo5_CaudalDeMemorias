@@ -710,6 +710,136 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &384013460
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3661527507663113120, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_text
+      value: "<color=#FFD166><b>C\xD3MO JUGAR</b></color>\nCompleta 3 fases encajando
+        bloques dentro de la silueta azul para reconstruir el molino. Tienes 3 cambios
+        de pieza por fase.\n\n<color=#FFD166><b>CONTROLES</b></color>\nA / D o Flechas
+        para mover, W / R para rotar, C para cambiar pieza, ESPACIO / S para encajar
+        (o botones en pantalla).\n\n<color=#FF7B7B><b>DERROTA</b></color>\nPierdes
+        si acumulas m\xE1s de 8 bloques fuera de la silueta, si bloqueas verticalmente
+        un hueco del plano o si la pila llega arriba."
+      objectReference: {fileID: 0}
+    - target: {fileID: 5623848238077512069, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: controlsText
+      value: A / D o Flechas para mover, W / R para rotar, C para cambiar pieza,
+        ESPACIO / S para encajar (o botones en pantalla).
+      objectReference: {fileID: 0}
+    - target: {fileID: 5623848238077512069, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: howToPlayText
+      value: Completa 3 fases encajando bloques dentro de la silueta azul para reconstruir
+        el molino. Tienes 3 cambios de pieza por fase.
+      objectReference: {fileID: 0}
+    - target: {fileID: 5623848238077512069, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: minigameTitle
+      value: "EL MOLINET \u2014 RECONSTRUCCI\xD3N"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5623848238077512069, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: loseConditionText
+      value: "Pierdes si acumulas m\xE1s de 8 bloques fuera de la silueta, si bloqueas
+        verticalmente un hueco del plano o si la pila llega arriba."
+      objectReference: {fileID: 0}
+    - target: {fileID: 7424546274064155057, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_text
+      value: "EL MOLINET \u2014 RECONSTRUCCI\xD3N"
+      objectReference: {fileID: 0}
+    - target: {fileID: 9096055325657336054, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_Name
+      value: MinigameTutorialOverlay
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b2bb28f633347f64f98e55460761459e, type: 3}
 --- !u!1 &428573982
 GameObject:
   m_ObjectHideFlags: 0
@@ -3515,3 +3645,4 @@ SceneRoots:
   - {fileID: 879693534}
   - {fileID: 353626347}
   - {fileID: 344556781}
+  - {fileID: 384013460}
