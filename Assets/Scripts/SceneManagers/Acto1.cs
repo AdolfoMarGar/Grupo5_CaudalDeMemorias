@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 public class Acto1 : GameplayManager
 {
     [Header("=== Canvas y TextScreens ===")]
-    [Tooltip("TextScreen exclusivo para Memòria (0) e Iaio (6). El heredado 'textScreen' se usa para el resto de NPCs.")]
+    [Tooltip("TextScreen exclusivo para Memòria (0) e Iaio (7). El heredado 'textScreen' se usa para el resto de NPCs.")]
     [SerializeField] private TextScreen textScreenMcAb;
     [SerializeField] private Canvas canvasMcAb;
 
@@ -40,27 +40,30 @@ public class Acto1 : GameplayManager
         return null;
     }
 
-
-
     protected override void Start()
     {
         Debug.Log("Iniciando Pueblo - Acto I");
         base.Start();
         playerMovementScript.SetLimitsPosition(topPositions[3], bottomPositions[3]);
 
-
         // Ocultamos el mapa (SceneObject ID 2) solo si existe en la lista
-        ////SceneObject mapaObj = sceneObjects[2];
-        //if (mapaObj != null && !mapaRecogido)
-        //{
-        //    mapaObj.gameObject.SetActive(false);
-        //}
+        // SceneObject mapaObj = sceneObjects[2];
+        // if (mapaObj != null && !mapaRecogido)
+        // {
+        //     mapaObj.gameObject.SetActive(false);
+        // }
 
         GameAudioHooks.PlayMusic(musicSource, puebloMusic);
 
         if (!introCentroVinoVista)
         {
             StartCoroutine(Cinematica_IntroCentroVino());
+        }
+        else if (!habladoConAle)
+        {
+            Npcs ale = GetNpc(1);
+            if (ale != null) StartCoroutine(ConversacionAle(ale));
+            else ActivarControlJugador(true);
         }
         else
         {
@@ -110,7 +113,7 @@ public class Acto1 : GameplayManager
         Debug.Log("Manejando interactuable: " + objetoClickeado.name);
 
         // 1. INTERACCIÓN CON NPCs SEGÚN ID
-        // IDs: 0=Player(Memòria), 1=Ale, 2=Cepa, 3=J, 4=Lara, 5=Maite, 6=Ellut(Iaio), 7=Extras
+        // IDs: 0=Player(Memòria), 1=Ale, 2=Cepa, 3=J, 4=Lara, 5=Maite, 6=SrEllut, 7=Iaio, 8=Extras
         if (objetoClickeado is Npcs npc)
         {
             int id = npc.GetId();
@@ -125,9 +128,9 @@ public class Acto1 : GameplayManager
                 StartCoroutine(ConversacionMaite(npc));
                 return;
             }
-            if (id == 7) // EXTRAS / PATRONES DEL BAR
+            if (id == 8) // EXTRAS / PATRONES DEL BAR
             {
-                StartCoroutine(ConversacionPatronesBar(npc));
+                StartCoroutine(ConversacionExtraBar(npc));
                 return;
             }
 
@@ -135,8 +138,8 @@ public class Acto1 : GameplayManager
 
             if (sonidoNpc != null) sonidoNpc.ReproducirUnaVez();
 
-            // Canvas Protagonistas ('textScreenMcAb') para Player (0) e Iaio (6)
-            if (id == 0 || id == 6)
+            // Canvas Protagonistas ('textScreenMcAb') para Player (0) e Iaio (7)
+            if (id == 0 || id == 7)
             {
                 int closeUpProta = (id == 0) ? 0 : 1;
                 StartCoroutine(TextoInteractable(npc, textScreenMcAb, closeUpProta));
@@ -217,30 +220,35 @@ public class Acto1 : GameplayManager
 
     private IEnumerator ConversacionAle(Npcs ale)
     {
+
         ActivarControlJugador(false);
         if (sonidoNpc != null) sonidoNpc.ReproducirUnaVez();
 
         Npcs memoria = GetNpc(0);
-        Npcs iaio = GetNpc(6);
+        Npcs iaio = GetNpc(7);
 
         if (!habladoConAle)
         {
-            yield return HablarEnCanvas(ale, textScreen, ObtenerCloseUpNpc(1), 0);
-            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 1);
-            yield return HablarEnCanvas(ale, textScreen, ObtenerCloseUpNpc(1), 1);
+            yield return HablarEnCanvas(ale, textScreen, ObtenerCloseUpNpc(1), null);
+            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, null);
+            yield return HablarEnCanvas(ale, textScreen, ObtenerCloseUpNpc(1), null);
 
             habladoConAle = true;
             ale.SetSelectedTextGroup(2);
 
-            yield return HablarEnCanvas(iaio, textScreenMcAb, 1, 0);
-            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 2);
-            yield return HablarEnCanvas(iaio, textScreenMcAb, 1, 1);
-            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 3);
-            yield return HablarEnCanvas(iaio, textScreenMcAb, 1, 2);
-            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 4);
-            yield return HablarEnCanvas(iaio, textScreenMcAb, 1, 3);
+            yield return HablarEnCanvas(iaio, textScreenMcAb, 1, null);
+            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, null);
+            yield return HablarEnCanvas(iaio, textScreenMcAb, 1, null);
+            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, null);
+            yield return HablarEnCanvas(iaio, textScreenMcAb, 1, null);
+            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, null);
+            yield return HablarEnCanvas(iaio, textScreenMcAb, 1, null);
 
-            if (memoria != null) memoria.SetSelectedTextGroup(5);
+            //Salimos del interior del centro cultural del vino a su puerta
+            // TODO: Cuando se salga del centro cultural del vino, se activa la conversación de Memoria sola
+            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, null);
+
+            if (memoria != null) memoria.SetSelectedTextGroup(6);
             if (iaio != null) iaio.SetSelectedTextGroup(4);
         }
         else
@@ -250,8 +258,7 @@ public class Acto1 : GameplayManager
 
         ActivarControlJugador(true);
     }
-
-    private IEnumerator ConversacionPatronesBar(Npcs patron)
+        private IEnumerator ConversacionExtraBar(Npcs extra)
     {
         ActivarControlJugador(false);
         if (sonidoNpc != null) sonidoNpc.ReproducirUnaVez();
@@ -261,19 +268,21 @@ public class Acto1 : GameplayManager
         if (calleBarVista && !habladoConMaiteInterior)
         {
             int closeUpMaite = ObtenerCloseUpNpc(5);
-            int closeUpPatron = ObtenerCloseUpNpc(7);
+            int closeUpExtra = ObtenerCloseUpNpc(8);
 
             yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 5);
-            yield return HablarEnCanvas(patron, textScreen, closeUpPatron, 1);
-            yield return HablarEnCanvas(patron, textScreen, closeUpPatron, 2);
-            yield return HablarEnCanvas(patron, textScreen, closeUpPatron, 3);
+            yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 1);
+            yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 2);
+            yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 3);
             yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 6);
+            //salimos del centro cultural del vino
+            //conversacion de memoria sola hasta el grupo de texto 5
 
-            patron.SetSelectedTextGroup(4);
+            extra.SetSelectedTextGroup(4);
         }
         else
         {
-            yield return HablarEnCanvas(patron, textScreen, ObtenerCloseUpNpc(7), null);
+            yield return HablarEnCanvas(extra, textScreen, ObtenerCloseUpNpc(8), null);
         }
 
         ActivarControlJugador(true);
@@ -400,7 +409,7 @@ public class Acto1 : GameplayManager
 
         ActivarControlJugador(false);
         Npcs memoria = GetNpc(0);
-        Npcs iaio = GetNpc(6);
+        Npcs iaio = GetNpc(7);
 
         yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 32);
         yield return HablarEnCanvas(iaio, textScreenMcAb, 1, 6);
@@ -431,14 +440,23 @@ public class Acto1 : GameplayManager
     {
         ActivarControlJugador(false);
         Npcs memoria = GetNpc(0);
+        Npcs ale = GetNpc(1);
 
         if (cuadradoNegro != null) cuadradoNegro.color = new Color(0, 0, 0, 1);
-        yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 0);
+        yield return HablarEnCanvas(memoria, textScreenMcAb, 0, null);
 
         yield return StartCoroutine(FundidoBloque(cuadradoNegro, 0f, 1.5f));
-
         introCentroVinoVista = true;
-        ActivarControlJugador(true);
+
+        // Encadena directamente con la conversación inicial de Ale e Iaio
+        if (ale != null)
+        {
+            yield return StartCoroutine(ConversacionAle(ale));
+        }
+        else
+        {
+            ActivarControlJugador(true);
+        }
     }
 
     public void TriggerCalleBar()
@@ -454,7 +472,7 @@ public class Acto1 : GameplayManager
 
         Npcs memoria = GetNpc(0);
         Npcs maite = GetNpc(5);
-        Npcs patron = GetNpc(7);
+        Npcs extra = GetNpc(8);
         int closeUpMaite = ObtenerCloseUpNpc(5);
 
         yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 6);
@@ -462,7 +480,7 @@ public class Acto1 : GameplayManager
         yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 7);
         yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 1);
         yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 8);
-        yield return HablarEnCanvas(patron, textScreen, ObtenerCloseUpNpc(7), 0);
+        yield return HablarEnCanvas(extra, textScreen, ObtenerCloseUpNpc(8), 0);
         yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 2);
         yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 3);
         yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 4);
@@ -477,17 +495,17 @@ public class Acto1 : GameplayManager
         ActivarControlJugador(false);
 
         Npcs maite = GetNpc(5);
-        Npcs patron = GetNpc(7);
+        Npcs extra = GetNpc(8);
         int closeUpMaite = ObtenerCloseUpNpc(5);
-        int closeUpPatron = ObtenerCloseUpNpc(7);
+        int closeUpExtra = ObtenerCloseUpNpc(8);
 
         yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 5);
-        yield return HablarEnCanvas(patron, textScreen, closeUpPatron, 1);
-        yield return HablarEnCanvas(patron, textScreen, closeUpPatron, 2);
-        yield return HablarEnCanvas(patron, textScreen, closeUpPatron, 3);
+        yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 1);
+        yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 2);
+        yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 3);
         yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 6);
 
-        if (patron != null) patron.SetSelectedTextGroup(4);
+        if (extra != null) extra.SetSelectedTextGroup(4);
         ActivarControlJugador(true);
     }
 
@@ -497,7 +515,7 @@ public class Acto1 : GameplayManager
         enLaRuta = true;
 
         Npcs memoria = GetNpc(0);
-        Npcs iaio = GetNpc(6);
+        Npcs iaio = GetNpc(7);
 
         yield return StartCoroutine(FundidoBloque(cuadradoNegro, 1f, 1f));
         InteractionExit(idExitTo, idCamara, idCamaraTo);
@@ -540,7 +558,6 @@ public class Acto1 : GameplayManager
             default: return -1;
         }
     }
-
     private IEnumerator HablarEnCanvas(Interactable interact, TextScreen targetScreen, int closeUpId, int? idTextGroup)
     {
         if (interact == null || targetScreen == null) yield break;
@@ -576,6 +593,16 @@ public class Acto1 : GameplayManager
         targetScreen.OnDialogosTerminados -= AlTerminar;
         targetScreen.HideAllCloseUps();
         targetScreen.OcultarTodo();
+
+        // Si idTextGroup es null, avanza automáticamente al siguiente grupo (sin pasarse del total)
+        if (!idTextGroup.HasValue)
+        {
+            int siguienteIndice = indice + 1;
+            if (siguienteIndice < grupos.Count)
+            {
+                interact.SetSelectedTextGroup(siguienteIndice);
+            }
+        }
     }
 
     private IEnumerator TextoInteractable(
