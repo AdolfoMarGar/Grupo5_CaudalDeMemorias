@@ -40,17 +40,19 @@ public class Acto1 : GameplayManager
         return null;
     }
 
+
+
     protected override void Start()
     {
         Debug.Log("Iniciando Pueblo - Acto I");
         base.Start();
 
-        // Ocultamos el mapa (SceneObject ID 2) solo si existe en escena
-        SceneObject mapaObj = BuscarSceneObjectPorId(2);
-        if (mapaObj != null && !mapaRecogido)
-        {
-            mapaObj.gameObject.SetActive(false);
-        }
+        // Ocultamos el mapa (SceneObject ID 2) solo si existe en la lista
+        ////SceneObject mapaObj = sceneObjects[2];
+        //if (mapaObj != null && !mapaRecogido)
+        //{
+        //    mapaObj.gameObject.SetActive(false);
+        //}
 
         GameAudioHooks.PlayMusic(musicSource, puebloMusic);
 
@@ -93,19 +95,6 @@ public class Acto1 : GameplayManager
 
         Debug.LogWarning($"[Acto1] '{interact.name}' solo contiene líneas vacías en el grupo {interact.GetSelectedTextGroup()}.");
         return false;
-    }
-
-    // Devuelve null sin error si el SceneObject aún no está colocado en escena
-    private SceneObject BuscarSceneObjectPorId(int idBuscado)
-    {
-        SceneObject[] objetos = FindObjectsByType<SceneObject>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-        if (objetos == null || objetos.Length == 0) return null;
-
-        foreach (SceneObject obj in objetos)
-        {
-            if (obj != null && obj.GetId() == idBuscado) return obj;
-        }
-        return null;
     }
 
     // =========================================================================
@@ -374,7 +363,7 @@ public class Acto1 : GameplayManager
             aljibePuebloVisto = true;
             yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 27);
 
-            SceneObject mapaObj = BuscarSceneObjectPorId(2);
+            SceneObject mapaObj = sceneObjects[2];
             if (mapaObj != null) mapaObj.gameObject.SetActive(true);
 
             if (memoria != null) memoria.SetSelectedTextGroup(28);
@@ -536,7 +525,7 @@ public class Acto1 : GameplayManager
 
     private int ObtenerCloseUpNpc(int npcId)
     {
-        // IDs: 1=ale, 2=cepa, 3=J, 4=lara, 5=Maite, 7=extras
+        // IDs: 1=Ale, 2=Cepa, 3=J, 4=Lara, 5=Maite, 6=SrEllut, 8=Extras
         switch (npcId)
         {
             case 1: return 0; // Ale
@@ -544,7 +533,8 @@ public class Acto1 : GameplayManager
             case 3: return 2; // J
             case 4: return 3; // Lara
             case 5: return 4; // Maite
-            case 7: return 5; // Extras
+            case 6: return 5; // SrEllut
+            case 8: return 6; // Extras
             default: return -1;
         }
     }
