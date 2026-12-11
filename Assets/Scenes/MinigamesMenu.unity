@@ -315,8 +315,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: DISPONIBLE
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
-  m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -453,8 +453,8 @@ MonoBehaviour:
   m_text: Lanza el gancho y alcanza 200 puntos antes de que acabe el tiempo recogiendo
     objetos y monedas.
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -727,8 +727,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Dados del bar Colores
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
-  m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1298,8 +1298,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Selecciona un desaf\xEDo para rejugar tus memorias"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1647,8 +1647,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: DISPONIBLE
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
-  m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1967,8 +1967,8 @@ MonoBehaviour:
   m_text: Despeja las ramas secas del tronco y descubre el orden correcto en que
     debes activar los glifos.
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2620,8 +2620,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Aljibe I
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
-  m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3798,8 +3798,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Ritual del Olivo Centenario
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
-  m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4224,8 +4224,8 @@ MonoBehaviour:
   m_text: Sigue el ritmo de la noria pulsando en la zona superior con cada cubo marcado
     sin tocar los sucios.
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4730,8 +4730,8 @@ MonoBehaviour:
   m_text: Completa los planos del molino encajando piezas dentro de la silueta azul
     sin acumular escombros.
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5186,8 +5186,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Cartas del bar Colores
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
-  m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5673,8 +5673,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: DISPONIBLE
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
-  m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6023,8 +6023,8 @@ MonoBehaviour:
   m_text: "Predice si la suma de los dos dados ser\xE1 pares o nones a contrarreloj
     para encadenar tres aciertos."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6161,8 +6161,8 @@ MonoBehaviour:
   m_text: "Adivina si la siguiente carta ser\xE1 mayor o menor que la actual para
     doblar el bote acumulado."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6299,8 +6299,8 @@ MonoBehaviour:
   m_text: Sube el cubo por el aljibe esquivando piedras y evitando movimientos bruscos
     para no derramar el agua.
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6731,8 +6731,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: DISPONIBLE
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
-  m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6868,8 +6868,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "La S\xE9nia"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
-  m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7005,8 +7005,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: DISPONIBLE
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
-  m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7233,8 +7233,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: DISPONIBLE
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
-  m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7935,8 +7935,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: MINIJUEGOS
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
-  m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9399,8 +9399,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: DISPONIBLE
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
-  m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9627,8 +9627,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Limpieza en el Pozo
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
-  m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9891,8 +9891,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: DISPONIBLE
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
-  m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -10028,8 +10028,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Aljibe II
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
-  m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -10303,8 +10303,8 @@ MonoBehaviour:
   m_text: Limpia el flujo de agua golpeando a tiempo con las palancas los restos
     que arrastra la corriente.
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -10515,8 +10515,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: '"El Molinet"'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
-  m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -11114,8 +11114,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "<  VOLVER AL MEN\xDA"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
-  m_sharedMaterial: {fileID: -7028297388143769059, guid: 3011ae62cf4d325459fa596a59f5c6b2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
+  m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
