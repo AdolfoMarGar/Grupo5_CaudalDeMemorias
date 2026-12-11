@@ -1157,7 +1157,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!1 &540205013
+--- !u!1 &507369988
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1165,8 +1165,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 540205015}
-  - component: {fileID: 540205014}
+  - component: {fileID: 507369990}
+  - component: {fileID: 507369989}
   m_Layer: 0
   m_Name: MusicaAmbiental
   m_TagString: Untagged
@@ -1174,20 +1174,20 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!82 &540205014
+--- !u!82 &507369989
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 540205013}
+  m_GameObject: {fileID: 507369988}
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: aac6ef279ab972e46836c700c1543c7d, type: 3}
+  m_Resource: {fileID: 8300000, guid: 2c6ccd4116c36e446a09027eedd4be16, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.148
+  m_Volume: 1
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -1271,13 +1271,13 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!4 &540205015
+--- !u!4 &507369990
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 540205013}
+  m_GameObject: {fileID: 507369988}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 44.91162, y: -16.4073, z: 0}
@@ -1444,7 +1444,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4289253861
   m_fontColor: {r: 0.898, g: 0.82, b: 0.659, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -2484,7 +2484,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4289253861
   m_fontColor: {r: 0.898, g: 0.82, b: 0.659, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -3726,6 +3726,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3594192118107263170, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -4624,7 +4628,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4289253861
   m_fontColor: {r: 0.898, g: 0.82, b: 0.659, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -5680,5 +5684,5 @@ SceneRoots:
   - {fileID: 41121842}
   - {fileID: 2080850465}
   - {fileID: 15272168}
-  - {fileID: 540205015}
   - {fileID: 1451742938}
+  - {fileID: 507369990}

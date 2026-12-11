@@ -197,7 +197,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CinemachineZoomTrigger
   camara: {fileID: 1937741114}
   lensObjetivo: 3
-  velocidad: 2
+  tiempoZoomIn: 0.35
+  tiempoZoomOut: 0.7
+  panToRightEdgeOnTrigger: 0
+  tiempoPanDerecha: 0.5
+  tiempoRetornoJugador: 0.65
+  seguirAlturaJugadorEnPan: 1
+  playerTag: Player
 --- !u!4 &14752427
 Transform:
   m_ObjectHideFlags: 0
@@ -7524,7 +7530,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1383530927}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d53125a04895d554e992ec0d444bb871, type: 3}
   m_Name: 
@@ -7728,7 +7734,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CinemachineZoomTrigger
   camara: {fileID: 1228682538}
   lensObjetivo: 3
-  velocidad: 2
+  tiempoZoomIn: 0.35
+  tiempoZoomOut: 0.7
+  panToRightEdgeOnTrigger: 0
+  tiempoPanDerecha: 0.5
+  tiempoRetornoJugador: 0.65
+  seguirAlturaJugadorEnPan: 1
+  playerTag: Player
 --- !u!61 &1428792886
 BoxCollider2D:
   m_ObjectHideFlags: 0

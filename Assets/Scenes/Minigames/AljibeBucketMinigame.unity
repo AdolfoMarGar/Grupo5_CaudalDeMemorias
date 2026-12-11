@@ -506,7 +506,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4289253861
   m_fontColor: {r: 0.898, g: 0.82, b: 0.659, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -1010,7 +1010,7 @@ Transform:
   - {fileID: 1991595942}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &544412685
+--- !u!1 &604129416
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1018,8 +1018,78 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 544412687}
-  - component: {fileID: 544412686}
+  - component: {fileID: 604129418}
+  - component: {fileID: 604129417}
+  m_Layer: 0
+  m_Name: Aljibe2GameController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &604129417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 604129416}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 889ecdb86b4d3ab47af2f78d45d9796a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Aljibe2GameController
+  ascentDuration: 22
+  minRequiredWaterPercent: 40
+  spawnInterval: 1.05
+  minSpawnInterval: 0.58
+  baseObstacleSpeed: 3.6
+  maxObstacleSpeed: 5.4
+  spawnHalfWidth: 4.2
+  bucketPlayer: {fileID: 1523898692}
+  obstaclePrefab: {fileID: 7187093679895843144, guid: 42e9ec47f48f923448ac106866f3a4a0, type: 3}
+  backgroundTransform: {fileID: 1009244476}
+  bgStartY: 4.6
+  bgEndY: -4.6
+  waterPercentText: {fileID: 1223451650}
+  progressText: {fileID: 1814302271}
+  progressFillImage: {fileID: 751673555}
+  statusText: {fileID: 2091605744}
+  endPanel: {fileID: 499757055}
+  endTitleText: {fileID: 293119689}
+  endSubtitleText: {fileID: 1679506879}
+  retryButton: {fileID: 911728014}
+  musicSource: {fileID: 0}
+  sfxSource: {fileID: 0}
+  minigameMusic: {fileID: 0}
+  spillSfx: {fileID: 0}
+  obstacleHitSfx: {fileID: 0}
+  victorySfx: {fileID: 0}
+--- !u!4 &604129418
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 604129416}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &659901269
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 659901271}
+  - component: {fileID: 659901270}
   m_Layer: 0
   m_Name: MusicaAmbiental
   m_TagString: Untagged
@@ -1027,18 +1097,18 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!82 &544412686
+--- !u!82 &659901270
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 544412685}
+  m_GameObject: {fileID: 659901269}
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: aac6ef279ab972e46836c700c1543c7d, type: 3}
+  m_Resource: {fileID: 8300000, guid: 2c6ccd4116c36e446a09027eedd4be16, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0.148
   m_Pitch: 1
@@ -1124,86 +1194,16 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!4 &544412687
+--- !u!4 &659901271
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 544412685}
+  m_GameObject: {fileID: 659901269}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 44.91162, y: -16.4073, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &604129416
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 604129418}
-  - component: {fileID: 604129417}
-  m_Layer: 0
-  m_Name: Aljibe2GameController
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &604129417
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 604129416}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 889ecdb86b4d3ab47af2f78d45d9796a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Aljibe2GameController
-  ascentDuration: 22
-  minRequiredWaterPercent: 40
-  spawnInterval: 1.05
-  minSpawnInterval: 0.58
-  baseObstacleSpeed: 3.6
-  maxObstacleSpeed: 5.4
-  spawnHalfWidth: 4.2
-  bucketPlayer: {fileID: 1523898692}
-  obstaclePrefab: {fileID: 7187093679895843144, guid: 42e9ec47f48f923448ac106866f3a4a0, type: 3}
-  backgroundTransform: {fileID: 1009244476}
-  bgStartY: 4.6
-  bgEndY: -4.6
-  waterPercentText: {fileID: 1223451650}
-  progressText: {fileID: 1814302271}
-  progressFillImage: {fileID: 751673555}
-  statusText: {fileID: 2091605744}
-  endPanel: {fileID: 499757055}
-  endTitleText: {fileID: 293119689}
-  endSubtitleText: {fileID: 1679506879}
-  retryButton: {fileID: 911728014}
-  musicSource: {fileID: 0}
-  sfxSource: {fileID: 0}
-  minigameMusic: {fileID: 0}
-  spillSfx: {fileID: 0}
-  obstacleHitSfx: {fileID: 0}
-  victorySfx: {fileID: 0}
---- !u!4 &604129418
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 604129416}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1518,7 +1518,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4289253861
   m_fontColor: {r: 0.898, g: 0.82, b: 0.659, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -1945,7 +1945,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4289253861
   m_fontColor: {r: 0.898, g: 0.82, b: 0.659, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -3356,6 +3356,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3594192118107263170, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -3715,5 +3719,5 @@ SceneRoots:
   - {fileID: 1523898693}
   - {fileID: 2106759842}
   - {fileID: 522011004}
-  - {fileID: 544412687}
   - {fileID: 2069014294}
+  - {fileID: 659901271}

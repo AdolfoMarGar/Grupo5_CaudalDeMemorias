@@ -211,7 +211,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &348208251
+--- !u!1 &805689201
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -219,8 +219,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 348208253}
-  - component: {fileID: 348208252}
+  - component: {fileID: 805689203}
+  - component: {fileID: 805689202}
   m_Layer: 0
   m_Name: MusicaAmbiental
   m_TagString: Untagged
@@ -228,20 +228,20 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!82 &348208252
+--- !u!82 &805689202
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 348208251}
+  m_GameObject: {fileID: 805689201}
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: aac6ef279ab972e46836c700c1543c7d, type: 3}
+  m_Resource: {fileID: 8300000, guid: 2c6ccd4116c36e446a09027eedd4be16, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.148
+  m_Volume: 1
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -325,13 +325,13 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!4 &348208253
+--- !u!4 &805689203
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 348208251}
+  m_GameObject: {fileID: 805689201}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 44.91162, y: -16.4073, z: 0}
@@ -348,6 +348,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3594192118107263170, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -378,6 +382,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
       propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
+      propertyPath: m_LocalScale.z
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3645287588665283695, guid: b2bb28f633347f64f98e55460761459e, type: 3}
@@ -707,5 +723,5 @@ SceneRoots:
   - {fileID: 314947659}
   - {fileID: 1631939175}
   - {fileID: 8171893760501375659}
-  - {fileID: 348208253}
   - {fileID: 1451742938}
+  - {fileID: 805689203}
