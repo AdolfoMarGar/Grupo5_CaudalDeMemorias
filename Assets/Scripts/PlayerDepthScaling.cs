@@ -13,22 +13,16 @@ public class PlayerDepthScaling : MonoBehaviour
     public float MaxScale
     {
         get => maxScale;
-        set
-        {
-            maxScale = value;
-            ApplyDepthScale();
-        }
+        set => maxScale = value;
+
     }
 
     public float MinScale
     {
         get => minScale;
-        set
-        {
-            minScale = value;
-            ApplyDepthScale();
-        }
+        set => minScale = value;
     }
+
 
     public float MinY => minY;
     public float MaxY => maxY;
@@ -42,7 +36,7 @@ public class PlayerDepthScaling : MonoBehaviour
         }
 
         UpdateLimits();
-        ApplyDepthScale();
+        //ApplyDepthScale();
     }
 
     private void Update()

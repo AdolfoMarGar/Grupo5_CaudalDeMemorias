@@ -46,6 +46,8 @@ public class Acto1 : GameplayManager
     {
         Debug.Log("Iniciando Pueblo - Acto I");
         base.Start();
+        playerMovementScript.SetLimitsPosition(topPositions[3], bottomPositions[3]);
+
 
         // Ocultamos el mapa (SceneObject ID 2) solo si existe en la lista
         ////SceneObject mapaObj = sceneObjects[2];

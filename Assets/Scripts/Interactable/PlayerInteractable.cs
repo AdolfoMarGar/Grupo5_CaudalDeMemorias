@@ -8,8 +8,27 @@ public class PlayerInteractable : MonoBehaviour
     public event Action<Interactable> OnPlayerInteractRequest;
     public bool puedeInteractuar = true;
 
+    [Header("=== Collider de Interacción ===")]
+    [Tooltip("Asigna aquí el BoxCollider2D (Trigger) encargado de detectar objetos interactuables")]
+    [SerializeField] private BoxCollider2D interactionTrigger;
+
     private List<Interactable> interactablesEnRango = new List<Interactable>();
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private List<Collider2D> collidersDetectados = new List<Collider2D>();
+    private ContactFilter2D contactFilter;
+
+    private void Awake()
+    {
+        // Si no se asigna en el inspector, busca automáticamente el BoxCollider2D del objeto
+        if (interactionTrigger == null)
+        {
+            interactionTrigger = GetComponent<BoxCollider2D>();
+        }
+
+        // Configuramos el filtro para que detecte también otros colliders que sean Trigger
+        contactFilter = new ContactFilter2D();
+        contactFilter.useTriggers = true;
+    }
+
     private void Update()
     {
         if (Time.timeScale == 0f || !puedeInteractuar) return;
@@ -23,36 +42,36 @@ public class PlayerInteractable : MonoBehaviour
 
         if (spacePressed || mousePressed)
         {
+            ActualizarInteractablesEnRango();
+
             if (interactablesEnRango.Count > 0)
             {
-                interactablesEnRango.RemoveAll(item => item == null);
+                Interactable objetivo = interactablesEnRango[interactablesEnRango.Count - 1];
 
-                if (interactablesEnRango.Count > 0)
+                if (objetivo != null && objetivo.IsActive())
                 {
-                    Interactable objetivo = interactablesEnRango[interactablesEnRango.Count - 1];
-
-                    if (objetivo.IsActive())
-                    {
-                        OnPlayerInteractRequest?.Invoke(objetivo);
-                    }
+                    OnPlayerInteractRequest?.Invoke(objetivo);
                 }
             }
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void ActualizarInteractablesEnRango()
     {
-        if (collision.TryGetComponent(out Interactable interactable) && !interactablesEnRango.Contains(interactable))
-        {
-            interactablesEnRango.Add(interactable);
-        }
-    }
+        interactablesEnRango.Clear();
+        if (interactionTrigger == null) return;
 
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if (collision.TryGetComponent(out Interactable interactable) && interactablesEnRango.Contains(interactable))
+        collidersDetectados.Clear();
+        interactionTrigger.Overlap(contactFilter, collidersDetectados);
+
+        foreach (Collider2D col in collidersDetectados)
         {
-            interactablesEnRango.Remove(interactable);
+            if (col == null || col.gameObject == gameObject) continue;
+
+            if (col.TryGetComponent(out Interactable interactable) && !interactablesEnRango.Contains(interactable))
+            {
+                interactablesEnRango.Add(interactable);
+            }
         }
     }
 }
