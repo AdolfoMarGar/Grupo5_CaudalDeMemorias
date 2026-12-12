@@ -228,7 +228,6 @@ public class Acto1 : GameplayManager
 
     private IEnumerator ConversacionAle(Npcs ale)
     {
-
         ActivarControlJugador(false);
         if (sonidoNpc != null) sonidoNpc.ReproducirUnaVez();
 
@@ -252,9 +251,8 @@ public class Acto1 : GameplayManager
             yield return HablarEnCanvas(memoria, textScreenMcAb, 0, null);
             yield return HablarEnCanvas(iaio, textScreenMcAb, 1, null);
 
-            //Salimos del interior del centro cultural del vino a su puerta
-            CambiarPrioridadCamara(9,4);//no cambia la camara y por ende lo que se ve
-            // TODO: Cuando se salga del centro cultural del vino, se activa la conversación de Memoria sola
+            // Salimos del interior del centro cultural del vino a su puerta
+            yield return StartCoroutine(CambiarCamaraConFundido(9, 4));
             yield return HablarEnCanvas(memoria, textScreenMcAb, 0, null);
 
             if (memoria != null) memoria.SetSelectedTextGroup(6);
@@ -267,6 +265,7 @@ public class Acto1 : GameplayManager
 
         ActivarControlJugador(true);
     }
+
     private IEnumerator ConversacionExtraBar(Npcs extra)
     {
         ActivarControlJugador(false);
@@ -274,8 +273,9 @@ public class Acto1 : GameplayManager
 
         Npcs maite = GetNpc(5);
 
-        if (calleBarVista && !habladoConMaiteInterior)
+        if (calleBarVista && !entradoAlBarColores && !habladoConMaiteInterior)
         {
+            entradoAlBarColores = true;
             int closeUpMaite = ObtenerCloseUpNpc(5);
             int closeUpExtra = ObtenerCloseUpNpc(8);
 
@@ -284,8 +284,6 @@ public class Acto1 : GameplayManager
             yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 2);
             yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 3);
             yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 6);
-            //salimos del centro cultural del vino
-            //conversacion de memoria sola hasta el grupo de texto 5
 
             extra.SetSelectedTextGroup(4);
         }
@@ -468,13 +466,13 @@ public class Acto1 : GameplayManager
         }
     }
 
-    public void TriggerCalleBar(Transform position)
+    public void TriggerCalleBar(Transform position, Transform position2 = null)
     {
         if (!habladoConAle || calleBarVista) return;
-        StartCoroutine(Cinematica_CalleBar(position));
+        StartCoroutine(Cinematica_CalleBar(position, position2));
     }
 
-    private IEnumerator Cinematica_CalleBar(Transform position)
+    private IEnumerator Cinematica_CalleBar(Transform position, Transform position2 = null)
     {
         Debug.Log("[Acto1] Cinemática de Calle Bar iniciada.");
         calleBarVista = true;
@@ -484,12 +482,9 @@ public class Acto1 : GameplayManager
         Npcs maite = GetNpc(5);
         Npcs extra = GetNpc(8);
         int closeUpMaite = ObtenerCloseUpNpc(5);
+
         Coroutine dialogoInicial = StartCoroutine(HablarEnCanvas(memoria, textScreenMcAb, 0, 6, true));
-
-        // Memòria anda a la posición mientras el texto está en pantalla
         yield return StartCoroutine(AndarMcAPos(position));
-
-        // Espera a que el jugador haya pasado también el diálogo antes de cerrarlo
         yield return dialogoInicial;
 
         if (textScreenMcAb != null)
@@ -498,8 +493,24 @@ public class Acto1 : GameplayManager
             textScreenMcAb.OcultarTodo();
         }
 
-        // 4. Continúa el resto de la conversación normal
-        yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 0);
+        if (position2 != null)
+        {
+            dialogoInicial = StartCoroutine(HablarEnCanvas(maite, textScreen, closeUpMaite, 0, true));
+            yield return StartCoroutine(AndarMcAPos(position2));
+            yield return dialogoInicial;
+
+            if (textScreen != null)
+            {
+                textScreen.HideAllCloseUps();
+                textScreen.OcultarTodo();
+            }
+        }
+        else
+        {
+            yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 0);
+        }
+
+        // Continúa el resto de la conversación normal
         yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 7);
         yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 1);
         yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 8);
@@ -508,18 +519,15 @@ public class Acto1 : GameplayManager
         yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 3);
         yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 4);
         yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 9);
-
-        if (exits[18] is not null)
-        {
-            Debug.Log("maite pos: " + maite.gameObject.transform.position);
-            Debug.Log("destino pos: " + exits[18].transform.position);
-            yield return StartCoroutine(AndarNpcYDesaparecer(maite, exits[18].transform));
-        }
-
+        maite.gameObject.SetActive(false);
+        exits[18].gameObject.SetActive(true); // Habilitamos la entrada del bar
+        //yield return StartCoroutine(Cinematica_EntrarBarColores());
 
         ActivarControlJugador(true);
+
     }
-    private IEnumerator AndarMcAPos(Transform destinoTransform, float velocidad = 5f)
+
+    private IEnumerator AndarMcAPos(Transform destinoTransform, float duracion = 1.4f)
     {
         Npcs memoria = GetNpc(0);
         if (memoria == null || destinoTransform == null) yield break;
@@ -530,7 +538,7 @@ public class Acto1 : GameplayManager
         Vector3 inicio = memoria.transform.position;
         Vector3 destino = new Vector3(destinoTransform.position.x, destinoTransform.position.y, inicio.z);
 
-        if (Vector2.Distance(inicio, destino) <= 0.03f)
+        if (Vector2.Distance(inicio, destino) <= 0.03f || duracion <= 0f)
         {
             memoria.transform.position = destino;
             yield break;
@@ -548,9 +556,12 @@ public class Acto1 : GameplayManager
             anim.Play(bajando ? "Walk_DOWN" : "Walk_UP");
         }
 
-        while (Vector2.Distance(memoria.transform.position, destino) > 0.03f)
+        float tiempo = 0f;
+        while (tiempo < duracion)
         {
-            Vector3 nuevaPos = Vector3.MoveTowards(memoria.transform.position, destino, velocidad * Time.deltaTime);
+            tiempo += Time.deltaTime;
+            float t = Mathf.Clamp01(tiempo / duracion);
+            Vector3 nuevaPos = Vector3.Lerp(inicio, destino, t);
 
             if (rb != null) rb.MovePosition(nuevaPos);
             else memoria.transform.position = nuevaPos;
@@ -576,17 +587,81 @@ public class Acto1 : GameplayManager
         ActivarControlJugador(false);
 
         Npcs maite = GetNpc(5);
+        Npcs j = GetNpc(3);
+        Npcs memoria = GetNpc(0);
         Npcs extra = GetNpc(8);
         int closeUpMaite = ObtenerCloseUpNpc(5);
+        int closeUpJ = ObtenerCloseUpNpc(3);
         int closeUpExtra = ObtenerCloseUpNpc(8);
+        int closeUpMemoria = 0; // En textScreenMcAb, Memòria es 0 (ObtenerCloseUpNpc(0) devolvía -1)
+
+        // Fundido de entrada al interior del bar
+        yield return StartCoroutine(CambiarCamaraConFundido(6, 10));
 
         yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 5);
+
+        // Cortes directos en el interior (sin fundido)
         yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 1);
         yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 2);
         yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 3);
         yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 6);
 
+        yield return HablarEnCanvas(memoria, textScreenMcAb, closeUpMemoria, 10);
+        yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 7);
+        yield return HablarEnCanvas(memoria, textScreenMcAb, closeUpMemoria, 11);
+        yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 8);
+        yield return HablarEnCanvas(memoria, textScreenMcAb, closeUpMemoria, 12);
+        yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 9);
+        yield return HablarEnCanvas(j, textScreen, closeUpJ, null);
+
+        // Transición con fundido de cámara 10 a 11
+        yield return StartCoroutine(CambiarCamaraConFundido(10, 11));
+
+        // Conversación entre Memòria y Maite hasta Memòria 23 y Maite 25
+        yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 10);
+        yield return HablarEnCanvas(memoria, textScreenMcAb, closeUpMemoria, 13);
+        yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 11);
+        yield return HablarEnCanvas(memoria, textScreenMcAb, closeUpMemoria, 14);
+        yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 12);
+        yield return HablarEnCanvas(memoria, textScreenMcAb, closeUpMemoria, 15);
+        yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 13);
+        yield return HablarEnCanvas(memoria, textScreenMcAb, closeUpMemoria, 16);
+        yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 14);
+        yield return HablarEnCanvas(memoria, textScreenMcAb, closeUpMemoria, 17);
+        yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 15);
+        yield return HablarEnCanvas(memoria, textScreenMcAb, closeUpMemoria, 18);
+        yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 16);
+        yield return HablarEnCanvas(memoria, textScreenMcAb, closeUpMemoria, 19);
+        yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 17);
+        yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 18);
+        yield return HablarEnCanvas(memoria, textScreenMcAb, closeUpMemoria, 20);
+        yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 19);
+        yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 20);
+        yield return HablarEnCanvas(memoria, textScreenMcAb, closeUpMemoria, 21);
+        yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 21);
+        yield return HablarEnCanvas(memoria, textScreenMcAb, closeUpMemoria, 22);
+        yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 22);
+        yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 23);
+        yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 24);
+        yield return HablarEnCanvas(memoria, textScreenMcAb, closeUpMemoria, 23);
+        yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 25);
+        yield return HablarEnCanvas(memoria, textScreenMcAb, closeUpMemoria, 24);
+        yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 26);
+        yield return HablarEnCanvas(memoria, textScreenMcAb, closeUpMemoria, 25);
+        yield return HablarEnCanvas(memoria, textScreenMcAb, closeUpMemoria, 26);
+
+        // Actualizamos estados e índices para desbloquear el Aljibe del pueblo
+        habladoConMaiteInterior = true;
+        if (maite != null) maite.SetSelectedTextGroup(27);
+        if (memoria != null) memoria.SetSelectedTextGroup(27);
+        if (j != null) j.SetSelectedTextGroup(2);
         if (extra != null) extra.SetSelectedTextGroup(4);
+
+        //if (extra != null) extra.SetSelectedTextGroup(4);
+
+        // Fundido de salida de vuelta a la calle (desde la 11, que es la activa ahora)
+        yield return StartCoroutine(CambiarCamaraConFundido(11, 6));
+
         ActivarControlJugador(true);
     }
 
@@ -621,7 +696,7 @@ public class Acto1 : GameplayManager
     }
 
     // =========================================================================
-    // HELPERS DE DIÁLOGO, SALIDAS Y CLOSE-UPS
+    // HELPERS DE DIÁLOGO, SALIDAS, CÁMARAS Y CLOSE-UPS
     // =========================================================================
 
     private int ObtenerCloseUpNpc(int npcId)
@@ -639,12 +714,13 @@ public class Acto1 : GameplayManager
             default: return -1;
         }
     }
+
     private IEnumerator HablarEnCanvas(
-     Interactable interact,
-     TextScreen targetScreen,
-     int closeUpId,
-     int? idTextGroup,
-     bool mantenerAbierto = false)
+        Interactable interact,
+        TextScreen targetScreen,
+        int closeUpId,
+        int? idTextGroup,
+        bool mantenerAbierto = false)
     {
         if (interact == null || targetScreen == null) yield break;
 
@@ -694,6 +770,7 @@ public class Acto1 : GameplayManager
             }
         }
     }
+
     private IEnumerator TextoInteractable(
         Interactable interact,
         TextScreen targetTextScreen,
@@ -731,83 +808,6 @@ public class Acto1 : GameplayManager
         ActivarControlJugador(true);
     }
 
-    private void EjecutarCambioCamara(int idExitTo, int idCamara, int idCamaraTo)
-    {
-        InteractionExit(idExitTo, idCamara, idCamaraTo);
-
-        //// Comprobamos idCamaraTo == 6 (tercer parámetro) al entrar al Bar Colores
-        //if (idCamaraTo == 6 && calleBarVista && !entradoAlBarColores)
-        //{
-        //    StartCoroutine(Cinematica_EntrarBarColores());
-        //}
-    }
-
-
-    private void ProcesarSalidasNormales(int id)
-    {
-        if (id == 1) EjecutarCambioCamara(6, 1, 2);
-        else if (id == 2) EjecutarCambioCamara(5, 1, 2);
-        else if (id == 3) EjecutarCambioCamara(17, 1, 7);
-        else if (id == 4) EjecutarCambioCamara(16, 1, 6);
-        else if (id == 5) EjecutarCambioCamara(2, 2, 1);
-        else if (id == 6) EjecutarCambioCamara(1, 2, 1);
-        else if (id == 7) EjecutarCambioCamara(8, 2, 3);
-        else if (id == 8) EjecutarCambioCamara(7, 3, 2);
-        else if (id == 9) EjecutarCambioCamara(10, 3, 4);
-        else if (id == 10) EjecutarCambioCamara(9, 4, 3);
-        else if (id == 11) EjecutarCambioCamara(14, 4, 6);
-        else if (id == 12) EjecutarCambioCamara(13, 4, 5);
-        else if (id == 13) EjecutarCambioCamara(12, 5, 4);
-        else if (id == 14) EjecutarCambioCamara(11, 6, 4);
-        else if (id == 15) EjecutarCambioCamara(18, 6, 8);
-        else if (id == 16) EjecutarCambioCamara(4, 6, 1);
-        else if (id == 17) EjecutarCambioCamara(3, 7, 1);
-        else if (id == 18) EjecutarCambioCamara(15, 8, 6);
-        else if (id == 19)//texto en canva plano
-        {
-            //Creame la corrutina para el texto plano
-            StartCoroutine(MostrarTextoPlanoEnCanvas("ZONA BAR WIP. Tienes que buscar un mapa en el aljibe."));
-        }
-        else if (id == 22)
-        {
-            Debug.Log("[Acto1] Exit 22 activado: transición de escena pendiente.");
-            // SceneManager.LoadScene("NombreEscena");
-        }
-
-        if ((id == 4 || id == 11 || id == 18) && !calleBarVista)
-        {
-            Transform posDir = null;
-            if (id == 4) posDir = pos16;
-            else if (id == 11) posDir = pos14;
-            else if (id == 18) posDir = pos15;
-
-            TriggerCalleBar(posDir);
-        }
-    }
-    private IEnumerator FundidoBloque(SpriteRenderer sprite, float alphaObjetivo, float duracion)
-    {
-        if (sprite == null) yield break;
-        sprite.gameObject.SetActive(true);
-        yield return null;
-
-        Color colorActual = sprite.color;
-        float alphaInicial = colorActual.a;
-        float tiempo = 0f;
-        bool desvaneciendo = alphaObjetivo < alphaInicial;
-
-        while (tiempo < duracion)
-        {
-            tiempo += Time.deltaTime;
-            float t = Mathf.Clamp01(tiempo / duracion);
-            float curvaBase = desvaneciendo ? (t * t) : 1f - ((1f - t) * (1f - t));
-            float tFluido = Mathf.Lerp(t, curvaBase, 0.8f);
-            sprite.color = new Color(colorActual.r, colorActual.g, colorActual.b, Mathf.Lerp(alphaInicial, alphaObjetivo, tFluido));
-            yield return null;
-        }
-
-        sprite.color = new Color(colorActual.r, colorActual.g, colorActual.b, alphaObjetivo);
-        if (alphaObjetivo <= 0f) sprite.gameObject.SetActive(false);
-    }
     private IEnumerator MostrarTextoPlanoEnCanvas(string mensaje)
     {
         if (textScreenPlano == null) yield break;
@@ -836,55 +836,111 @@ public class Acto1 : GameplayManager
 
         ActivarControlJugador(true);
     }
-    private IEnumerator AndarNpcYDesaparecer(Npcs npc, Transform destinoTransform, float velocidad = 4f, float duracionFade = 0.6f)
+
+    private void EjecutarCambioCamara(int idExitTo, int idCamara, int idCamaraTo, Action alTerminar = null)
     {
-        if (npc == null || destinoTransform == null) yield break;
+        StartCoroutine(RutinaCambioCamara(idExitTo, idCamara, idCamaraTo, alTerminar));
+    }
 
-        Animator anim = npc.GetComponentInChildren<Animator>();
-        Rigidbody2D rb = npc.GetComponent<Rigidbody2D>();
-        SpriteRenderer sr = npc.GetComponentInChildren<SpriteRenderer>();
+    private IEnumerator RutinaCambioCamara(int idExitTo, int idCamara, int idCamaraTo, Action alTerminar)
+    {
+        ActivarControlJugador(false);
 
-        Vector3 inicio = npc.transform.position;
-        Vector3 destino = new Vector3(destinoTransform.position.x, destinoTransform.position.y, inicio.z);
+        yield return StartCoroutine(FundidoBloque(cuadradoNegro, 1f, 0.25f));
+        InteractionExit(idExitTo, idCamara, idCamaraTo);
+        yield return StartCoroutine(FundidoBloque(cuadradoNegro, 0f, 0.25f));
 
-        if (anim != null)
+        if (alTerminar != null)
         {
-            anim.SetBool("isMoving", true);
+            alTerminar.Invoke();
+        }
+        else
+        {
+            ActivarControlJugador(true);
+        }
+    }
+
+    private IEnumerator CambiarCamaraConFundido(int idCamara, int idCamaraTo, float duracion = 0.35f)
+    {
+        yield return StartCoroutine(FundidoBloque(cuadradoNegro, 1f, duracion));
+        CambiarPrioridadCamara(idCamara, idCamaraTo);
+        yield return StartCoroutine(FundidoBloque(cuadradoNegro, 0f, duracion));
+    }
+
+    private void ProcesarSalidasNormales(int id)
+    {
+        Action alTerminar = null;
+
+        if ((id == 4 || id == 11 || id == 18) && !calleBarVista)
+        {
+            Transform posDir = null;
+            Transform posDir2 = null;
+
+            if (id == 4) posDir = pos16;
+            else if (id == 11 || id == 18)
+            {
+                posDir = pos14;
+                posDir2 = pos15;
+            }
+
+            alTerminar = () => TriggerCalleBar(posDir, posDir2);
         }
 
-        // 1. Camina hasta la puerta (exit 19)
-        while (Vector2.Distance(npc.transform.position, destino) > 0.03f)
+        if (id == 1) EjecutarCambioCamara(6, 1, 2);
+        else if (id == 2) EjecutarCambioCamara(5, 1, 2);
+        else if (id == 3) EjecutarCambioCamara(17, 1, 7);
+        else if (id == 4) EjecutarCambioCamara(16, 1, 6, alTerminar);
+        else if (id == 5) EjecutarCambioCamara(2, 2, 1);
+        else if (id == 6) EjecutarCambioCamara(1, 2, 1);
+        else if (id == 7) EjecutarCambioCamara(8, 2, 3);
+        else if (id == 8) EjecutarCambioCamara(7, 3, 2);
+        else if (id == 9) EjecutarCambioCamara(10, 3, 4);
+        else if (id == 10) EjecutarCambioCamara(9, 4, 3);
+        else if (id == 11) EjecutarCambioCamara(14, 4, 6, alTerminar);
+        else if (id == 12) EjecutarCambioCamara(13, 4, 5);
+        else if (id == 13) EjecutarCambioCamara(12, 5, 4);
+        else if (id == 14) EjecutarCambioCamara(11, 6, 4);
+        else if (id == 15) EjecutarCambioCamara(18, 6, 8);
+        else if (id == 16) EjecutarCambioCamara(4, 6, 1);
+        else if (id == 17) EjecutarCambioCamara(3, 7, 1);
+        else if (id == 18) EjecutarCambioCamara(15, 8, 6, alTerminar);
+        else if (id == 19)
         {
-            Vector3 nuevaPos = Vector3.MoveTowards(npc.transform.position, destino, velocidad * Time.deltaTime);
+            if (!entradoAlBarColores)
+                StartCoroutine(Cinematica_EntrarBarColores());
+            else
+                //StartCoroutine(ConversacionExtraBar(GetNpc(8)));
+                StartCoroutine(MostrarTextoPlanoEnCanvas("Se escucha el ruido de varias voces en el bar, pero decides no entrar."));
+        }
+        else if (id == 22)
+        {
+            Debug.Log("[Acto1] Exit 22 activado: transición de escena pendiente.");
+            // SceneManager.LoadScene("NombreEscena");
+        }
+    }
 
-            if (rb != null) rb.MovePosition(nuevaPos);
-            else npc.transform.position = nuevaPos;
+    private IEnumerator FundidoBloque(SpriteRenderer sprite, float alphaObjetivo, float duracion)
+    {
+        if (sprite == null) yield break;
+        sprite.gameObject.SetActive(true);
+        yield return null;
 
+        Color colorActual = sprite.color;
+        float alphaInicial = colorActual.a;
+        float tiempo = 0f;
+        bool desvaneciendo = alphaObjetivo < alphaInicial;
+
+        while (tiempo < duracion)
+        {
+            tiempo += Time.deltaTime;
+            float t = Mathf.Clamp01(tiempo / duracion);
+            float curvaBase = desvaneciendo ? (t * t) : 1f - ((1f - t) * (1f - t));
+            float tFluido = Mathf.Lerp(t, curvaBase, 0.8f);
+            sprite.color = new Color(colorActual.r, colorActual.g, colorActual.b, Mathf.Lerp(alphaInicial, alphaObjetivo, tFluido));
             yield return null;
         }
 
-        npc.transform.position = destino;
-        if (rb != null) rb.linearVelocity = Vector2.zero;
-        if (anim != null) anim.SetBool("isMoving", false);
-
-        // 2. Fade out del sprite de Maite
-        if (sr != null)
-        {
-            Color colorInicial = sr.color;
-            float tiempo = 0f;
-
-            while (tiempo < duracionFade)
-            {
-                tiempo += Time.deltaTime;
-                float alpha = Mathf.Lerp(colorInicial.a, 0f, tiempo / duracionFade);
-                sr.color = new Color(colorInicial.r, colorInicial.g, colorInicial.b, alpha);
-                yield return null;
-            }
-
-            sr.color = new Color(colorInicial.r, colorInicial.g, colorInicial.b, 0f);
-        }
-
-        // 3. Desactivamos al NPC de la escena
-        npc.gameObject.SetActive(false);
+        sprite.color = new Color(colorActual.r, colorActual.g, colorActual.b, alphaObjetivo);
+        if (alphaObjetivo <= 0f) sprite.gameObject.SetActive(false);
     }
 }

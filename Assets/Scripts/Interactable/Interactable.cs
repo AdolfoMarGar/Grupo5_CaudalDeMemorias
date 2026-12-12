@@ -17,9 +17,9 @@ public class Interactable : MonoBehaviour
     protected bool inRange = false;
     public event Action<Interactable> OnClicked;
 
-    void Awake() 
+    void Awake()
     {
-        
+
         col2D = GetComponent<Collider2D>();
         if (col2D == null)
             Debug.LogWarning("No Collider2D en " + gameObject.name);
@@ -56,9 +56,9 @@ public class Interactable : MonoBehaviour
     {
         this.active = active;
         var sr = gameObject.GetComponent<SpriteRenderer>();
-        if(sr == null)
+        if (sr == null)
         {
-            sr= gameObject.GetComponentInChildren<SpriteRenderer>();
+            sr = gameObject.GetComponentInChildren<SpriteRenderer>();
         }
 
         if (!active)
@@ -92,12 +92,19 @@ public class Interactable : MonoBehaviour
             return;
         }
 
-        if (index < 0 || index >= textGroups.Count)
+        if (index >= textGroups.Count)
         {
-            Debug.LogError("Index out of bounds in Interactable with id " + this.id);
+            Debug.LogWarning("Index more than total count in Interactable with id " + this.id);
+
+            this.selectedTextGroup = textGroups.Count - 1; // Set to last valid index
             return;
         }
 
+        if (index < 0)
+        {
+            Debug.LogError("Index less thanbounds in Interactable with id " + this.id);
+            return;
+        }
         if (textGroups[index] == null || textGroups[index].lines == null)
         {
             Debug.LogError("Selected text group is null in Interactable with id " + this.id);
@@ -109,7 +116,7 @@ public class Interactable : MonoBehaviour
 
     public List<string> GetTexts()
     {
-        if(textGroups == null || selectedTextGroup < 0 || selectedTextGroup >= textGroups.Count)
+        if (textGroups == null || selectedTextGroup < 0 || selectedTextGroup >= textGroups.Count)
         {
             Debug.LogError("Text groups list is null or selected index is out of bounds in Interactable with id " + this.id);
             return new List<string>();
