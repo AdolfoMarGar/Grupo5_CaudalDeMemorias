@@ -2240,6 +2240,13 @@ MonoBehaviour:
     closeUpText: {fileID: 2004044571104024122}
     espera: 2000
     parpadeo: 150
+  - groupName: Extras
+    partUp: {fileID: 0}
+    partDown: {fileID: 0}
+    wink: {fileID: 0}
+    closeUpText: {fileID: 0}
+    espera: 0
+    parpadeo: 0
   velocidadLetra: 0.03
 --- !u!1 &6800014630819799213
 GameObject:

@@ -161,4 +161,23 @@ public class GameplayManager : MonoBehaviour
         cameras[idCamaraTo - 1].Priority.Value += 1;
 
     }
+    public void CambiarPrioridadCamara(int idCamara, int idCamaraTo)
+    {
+        if (cameras == null || idCamara < 1 || idCamara > cameras.Count || idCamaraTo < 1 || idCamaraTo > cameras.Count)
+        {
+            Debug.LogWarning($"[GameplayManager] Índices de cámara fuera de rango: {idCamara} -> {idCamaraTo}");
+            return;
+        }
+
+        var camActual = cameras[idCamara - 1];
+        var camDestino = cameras[idCamaraTo - 1];
+
+        if (!camDestino.gameObject.activeSelf)
+            camDestino.gameObject.SetActive(true);
+
+        camActual.Priority = 0;
+        camDestino.Priority = 1;
+
+        Debug.Log($"[Camara] Bajada '{camActual.name}' (0) -> Subida '{camDestino.name}' (1)");
+    }
 }

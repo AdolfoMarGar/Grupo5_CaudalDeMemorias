@@ -332,4 +332,49 @@ public class TextScreen : MonoBehaviour
 
         return mouseHold || touchHold || spaceHold;
     }
+    public void MostrarTextoPlano(string texto)
+    {
+        if (estaMostrando) return;
+
+        if (textoUI == null || string.IsNullOrEmpty(texto))
+        {
+            Debug.LogWarning("Texto plano vacío o textoUI no asignado en MostrarTextoPlano.", this);
+            return;
+        }
+
+        estaMostrando = true;
+        HideAllCloseUps();
+
+        if (imageText != null)
+        {
+            imageText.gameObject.SetActive(true);
+            imageText.enabled = true;
+            SetImageAlpha(imageText, 1f);
+        }
+
+        textoUI.gameObject.SetActive(true);
+        textoUI.enabled = true;
+        SetTextAlpha(textoUI, 1f);
+        PrepararTexto(textoUI, texto, int.MaxValue);
+
+        if (rutinaActual != null)
+        {
+            StopCoroutine(rutinaActual);
+        }
+
+        rutinaActual = StartCoroutine(RutinaMostrarTextoPlano());
+    }
+
+    private IEnumerator RutinaMostrarTextoPlano()
+    {
+        yield return EsperarAQueSuelteClick();
+        yield return null;
+
+        yield return EsperarAQuePresioneClick();
+        yield return EsperarAQueSuelteClick();
+
+        estaMostrando = false;
+        rutinaActual = null;
+        OnDialogosTerminados?.Invoke();
+    }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -9,6 +10,9 @@ public class Acto1 : GameplayManager
     [Tooltip("TextScreen exclusivo para Memòria (0) e Iaio (7). El heredado 'textScreen' se usa para el resto de NPCs.")]
     [SerializeField] private TextScreen textScreenMcAb;
     [SerializeField] private Canvas canvasMcAb;
+    [Tooltip("TextScreen para personajes sin closeUps.")]
+    [SerializeField] private TextScreen textScreenPlano;
+    [SerializeField] private Canvas canvasPlano;
 
     [Header("=== Escena / Transiciones ===")]
     [SerializeField] private SpriteRenderer cuadradoNegro;
@@ -32,6 +36,10 @@ public class Acto1 : GameplayManager
     public bool acto1Terminado = false;
 
     private bool interactuable = true;
+
+    [SerializeField] private Transform pos14;
+    [SerializeField] private Transform pos15;
+    [SerializeField] private Transform pos16;
 
     private Npcs GetNpc(int id)
     {
@@ -245,6 +253,7 @@ public class Acto1 : GameplayManager
             yield return HablarEnCanvas(iaio, textScreenMcAb, 1, null);
 
             //Salimos del interior del centro cultural del vino a su puerta
+            CambiarPrioridadCamara(9,4);//no cambia la camara y por ende lo que se ve
             // TODO: Cuando se salga del centro cultural del vino, se activa la conversación de Memoria sola
             yield return HablarEnCanvas(memoria, textScreenMcAb, 0, null);
 
@@ -258,7 +267,7 @@ public class Acto1 : GameplayManager
 
         ActivarControlJugador(true);
     }
-        private IEnumerator ConversacionExtraBar(Npcs extra)
+    private IEnumerator ConversacionExtraBar(Npcs extra)
     {
         ActivarControlJugador(false);
         if (sonidoNpc != null) sonidoNpc.ReproducirUnaVez();
@@ -459,14 +468,15 @@ public class Acto1 : GameplayManager
         }
     }
 
-    public void TriggerCalleBar()
+    public void TriggerCalleBar(Transform position)
     {
         if (!habladoConAle || calleBarVista) return;
-        StartCoroutine(Cinematica_CalleBar());
+        StartCoroutine(Cinematica_CalleBar(position));
     }
 
-    private IEnumerator Cinematica_CalleBar()
+    private IEnumerator Cinematica_CalleBar(Transform position)
     {
+        Debug.Log("[Acto1] Cinemática de Calle Bar iniciada.");
         calleBarVista = true;
         ActivarControlJugador(false);
 
@@ -474,9 +484,22 @@ public class Acto1 : GameplayManager
         Npcs maite = GetNpc(5);
         Npcs extra = GetNpc(8);
         int closeUpMaite = ObtenerCloseUpNpc(5);
+        Coroutine dialogoInicial = StartCoroutine(HablarEnCanvas(memoria, textScreenMcAb, 0, 6, true));
 
-        yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 6);
-        yield return HablarEnCanvas(maite, textScreen, -1, 0);
+        // Memòria anda a la posición mientras el texto está en pantalla
+        yield return StartCoroutine(AndarMcAPos(position));
+
+        // Espera a que el jugador haya pasado también el diálogo antes de cerrarlo
+        yield return dialogoInicial;
+
+        if (textScreenMcAb != null)
+        {
+            textScreenMcAb.HideAllCloseUps();
+            textScreenMcAb.OcultarTodo();
+        }
+
+        // 4. Continúa el resto de la conversación normal
+        yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 0);
         yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 7);
         yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 1);
         yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 8);
@@ -486,7 +509,65 @@ public class Acto1 : GameplayManager
         yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 4);
         yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 9);
 
+        if (exits[18] is not null)
+        {
+            Debug.Log("maite pos: " + maite.gameObject.transform.position);
+            Debug.Log("destino pos: " + exits[18].transform.position);
+            yield return StartCoroutine(AndarNpcYDesaparecer(maite, exits[18].transform));
+        }
+
+
         ActivarControlJugador(true);
+    }
+    private IEnumerator AndarMcAPos(Transform destinoTransform, float velocidad = 5f)
+    {
+        Npcs memoria = GetNpc(0);
+        if (memoria == null || destinoTransform == null) yield break;
+
+        Animator anim = memoria.GetComponentInChildren<Animator>();
+        Rigidbody2D rb = memoria.GetComponent<Rigidbody2D>();
+
+        Vector3 inicio = memoria.transform.position;
+        Vector3 destino = new Vector3(destinoTransform.position.x, destinoTransform.position.y, inicio.z);
+
+        if (Vector2.Distance(inicio, destino) <= 0.03f)
+        {
+            memoria.transform.position = destino;
+            yield break;
+        }
+
+        // Desactivamos PlayerMovement temporalmente para que su Update() no pise el Animator
+        bool movementEstabaActivo = playerMovementScript != null && playerMovementScript.enabled;
+        if (playerMovementScript != null) playerMovementScript.enabled = false;
+
+        if (anim != null)
+        {
+            bool bajando = destino.y < inicio.y;
+            anim.SetBool("isDown", bajando);
+            anim.SetBool("isMoving", true);
+            anim.Play(bajando ? "Walk_DOWN" : "Walk_UP");
+        }
+
+        while (Vector2.Distance(memoria.transform.position, destino) > 0.03f)
+        {
+            Vector3 nuevaPos = Vector3.MoveTowards(memoria.transform.position, destino, velocidad * Time.deltaTime);
+
+            if (rb != null) rb.MovePosition(nuevaPos);
+            else memoria.transform.position = nuevaPos;
+
+            yield return null;
+        }
+
+        memoria.transform.position = destino;
+        if (rb != null) rb.linearVelocity = Vector2.zero;
+
+        if (anim != null)
+        {
+            anim.SetBool("isMoving", false);
+        }
+
+        // Restauramos PlayerMovement (canMove sigue en false hasta que acabe la cinemática)
+        if (playerMovementScript != null) playerMovementScript.enabled = movementEstabaActivo;
     }
 
     private IEnumerator Cinematica_EntrarBarColores()
@@ -558,7 +639,12 @@ public class Acto1 : GameplayManager
             default: return -1;
         }
     }
-    private IEnumerator HablarEnCanvas(Interactable interact, TextScreen targetScreen, int closeUpId, int? idTextGroup)
+    private IEnumerator HablarEnCanvas(
+     Interactable interact,
+     TextScreen targetScreen,
+     int closeUpId,
+     int? idTextGroup,
+     bool mantenerAbierto = false)
     {
         if (interact == null || targetScreen == null) yield break;
 
@@ -574,7 +660,7 @@ public class Acto1 : GameplayManager
         if (grupos == null || indice < 0 || indice >= grupos.Count)
         {
             Debug.LogWarning($"[Acto1] '{interact.name}' no tiene grupo en el índice {indice}.");
-            targetScreen.OcultarTodo();
+            if (!mantenerAbierto) targetScreen.OcultarTodo();
             yield break;
         }
 
@@ -591,8 +677,12 @@ public class Acto1 : GameplayManager
         yield return new WaitUntil(() => terminado);
 
         targetScreen.OnDialogosTerminados -= AlTerminar;
-        targetScreen.HideAllCloseUps();
-        targetScreen.OcultarTodo();
+
+        if (!mantenerAbierto)
+        {
+            targetScreen.HideAllCloseUps();
+            targetScreen.OcultarTodo();
+        }
 
         // Si idTextGroup es null, avanza automáticamente al siguiente grupo (sin pasarse del total)
         if (!idTextGroup.HasValue)
@@ -604,7 +694,6 @@ public class Acto1 : GameplayManager
             }
         }
     }
-
     private IEnumerator TextoInteractable(
         Interactable interact,
         TextScreen targetTextScreen,
@@ -646,12 +735,13 @@ public class Acto1 : GameplayManager
     {
         InteractionExit(idExitTo, idCamara, idCamaraTo);
 
-        // Comprobamos idCamaraTo == 6 (tercer parámetro) al entrar al Bar Colores
-        if (idCamaraTo == 6 && calleBarVista && !entradoAlBarColores)
-        {
-            StartCoroutine(Cinematica_EntrarBarColores());
-        }
+        //// Comprobamos idCamaraTo == 6 (tercer parámetro) al entrar al Bar Colores
+        //if (idCamaraTo == 6 && calleBarVista && !entradoAlBarColores)
+        //{
+        //    StartCoroutine(Cinematica_EntrarBarColores());
+        //}
     }
+
 
     private void ProcesarSalidasNormales(int id)
     {
@@ -673,13 +763,27 @@ public class Acto1 : GameplayManager
         else if (id == 16) EjecutarCambioCamara(4, 6, 1);
         else if (id == 17) EjecutarCambioCamara(3, 7, 1);
         else if (id == 18) EjecutarCambioCamara(15, 8, 6);
+        else if (id == 19)//texto en canva plano
+        {
+            //Creame la corrutina para el texto plano
+            StartCoroutine(MostrarTextoPlanoEnCanvas("ZONA BAR WIP. Tienes que buscar un mapa en el aljibe."));
+        }
         else if (id == 22)
         {
             Debug.Log("[Acto1] Exit 22 activado: transición de escena pendiente.");
             // SceneManager.LoadScene("NombreEscena");
         }
-    }
 
+        if ((id == 4 || id == 11 || id == 18) && !calleBarVista)
+        {
+            Transform posDir = null;
+            if (id == 4) posDir = pos16;
+            else if (id == 11) posDir = pos14;
+            else if (id == 18) posDir = pos15;
+
+            TriggerCalleBar(posDir);
+        }
+    }
     private IEnumerator FundidoBloque(SpriteRenderer sprite, float alphaObjetivo, float duracion)
     {
         if (sprite == null) yield break;
@@ -703,5 +807,84 @@ public class Acto1 : GameplayManager
 
         sprite.color = new Color(colorActual.r, colorActual.g, colorActual.b, alphaObjetivo);
         if (alphaObjetivo <= 0f) sprite.gameObject.SetActive(false);
+    }
+    private IEnumerator MostrarTextoPlanoEnCanvas(string mensaje)
+    {
+        if (textScreenPlano == null) yield break;
+
+        ActivarControlJugador(false);
+
+        if (canvasPlano != null && !canvasPlano.gameObject.activeSelf)
+        {
+            canvasPlano.gameObject.SetActive(true);
+        }
+        if (!textScreenPlano.gameObject.activeSelf)
+        {
+            textScreenPlano.gameObject.SetActive(true);
+        }
+
+        bool terminado = false;
+        void AlTerminar() => terminado = true;
+
+        textScreenPlano.OnDialogosTerminados += AlTerminar;
+        textScreenPlano.MostrarTextoPlano(mensaje);
+
+        yield return new WaitUntil(() => terminado);
+
+        textScreenPlano.OnDialogosTerminados -= AlTerminar;
+        textScreenPlano.OcultarTodo();
+
+        ActivarControlJugador(true);
+    }
+    private IEnumerator AndarNpcYDesaparecer(Npcs npc, Transform destinoTransform, float velocidad = 4f, float duracionFade = 0.6f)
+    {
+        if (npc == null || destinoTransform == null) yield break;
+
+        Animator anim = npc.GetComponentInChildren<Animator>();
+        Rigidbody2D rb = npc.GetComponent<Rigidbody2D>();
+        SpriteRenderer sr = npc.GetComponentInChildren<SpriteRenderer>();
+
+        Vector3 inicio = npc.transform.position;
+        Vector3 destino = new Vector3(destinoTransform.position.x, destinoTransform.position.y, inicio.z);
+
+        if (anim != null)
+        {
+            anim.SetBool("isMoving", true);
+        }
+
+        // 1. Camina hasta la puerta (exit 19)
+        while (Vector2.Distance(npc.transform.position, destino) > 0.03f)
+        {
+            Vector3 nuevaPos = Vector3.MoveTowards(npc.transform.position, destino, velocidad * Time.deltaTime);
+
+            if (rb != null) rb.MovePosition(nuevaPos);
+            else npc.transform.position = nuevaPos;
+
+            yield return null;
+        }
+
+        npc.transform.position = destino;
+        if (rb != null) rb.linearVelocity = Vector2.zero;
+        if (anim != null) anim.SetBool("isMoving", false);
+
+        // 2. Fade out del sprite de Maite
+        if (sr != null)
+        {
+            Color colorInicial = sr.color;
+            float tiempo = 0f;
+
+            while (tiempo < duracionFade)
+            {
+                tiempo += Time.deltaTime;
+                float alpha = Mathf.Lerp(colorInicial.a, 0f, tiempo / duracionFade);
+                sr.color = new Color(colorInicial.r, colorInicial.g, colorInicial.b, alpha);
+                yield return null;
+            }
+
+            sr.color = new Color(colorInicial.r, colorInicial.g, colorInicial.b, 0f);
+        }
+
+        // 3. Desactivamos al NPC de la escena
+        npc.gameObject.SetActive(false);
     }
 }
