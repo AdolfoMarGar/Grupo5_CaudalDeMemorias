@@ -3,17 +3,15 @@ using System.Collections.Generic;
 using Unity.VectorGraphics;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class Prologo : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     [Tooltip("CanvasBase texto")]
     [SerializeField] private Canvas canvaText;
     [SerializeField] private TextScreen textScreen;
-
-
-
 
     [Header("=== Otros ===")]
 
@@ -42,6 +40,41 @@ public class Prologo : MonoBehaviour
     [SerializeField] private AnimatorController animatorMc;
     [SerializeField] private AnimatorController animatorAb;
 
+    [Header("Skip Prólogo")]
+    [SerializeField] private GameObject canvaSkip;
+    [SerializeField] private Button botonSkip;
+    [SerializeField] private Image barraProgresoSkip;
+    [SerializeField] private float tiempoHoldSkip = 3f;
+
+    private Coroutine corrutinaHoldSkip;
+    private bool estaManteniendoSkip = false;
+    private bool saltandoAlMinijuego = false;
+    private Coroutine corrutinaPrincipal;
+    private Coroutine corrutinaTramoActual;
+    private Coroutine corrutinaDialogoActual;
+    private Coroutine corrutinaLuzCreciente;
+    private bool prologoCancelado = false;
+    private bool cancelarDialogoEnCurso = false;
+
+    // --- Banderas de estado de cada etapa de movimiento ---
+    private bool pasoArbolIntroducido = false;
+    private bool pasoMcAnduvoAlArbol = false;
+    private bool abueloActivado = false;
+    private bool pasoMcCorrioAlAb = false;
+    private bool pasoMcSeparadaDeAb = false;
+    private bool pasoAbAnduvoAlArbol = false;
+    private bool pasoMcCercaDeAb = false;
+    private bool pasoMcCorrioAlArbol = false;
+
+    // --- Seguimiento del movimiento activo y la cola en segundo plano ---
+    private bool movimientoActivo = false;
+    private Coroutine corrutinaMovimientosBg;
+
+    // --- Control del temblor de MC para poder cancelarlo limpiamente al hacer skip ---
+    private Coroutine corrutinaTemblar;
+    private Vector3 posAntesDeTemblar;
+    private bool estaTemblando = false;
+
     private enum CloseUp
     {
         Ninguno = -1,
@@ -50,22 +83,276 @@ public class Prologo : MonoBehaviour
         AbPre = 2
     }
 
-
-
-
-
     void Start()
     {
-        //canvaText.gameObject.SetActive(false);
-        //canvaFondoNegro.gameObject.SetActive(false);
         ab.gameObject.SetActive(false);
         arbol.gameObject.SetActive(false);
         secondaryCamera.enabled = false;
-        StartCoroutine(SecuenciaPrologo());
         luzPostMinigame.SetActive(false);
 
+        ResetearBanderasCoreografia();
 
+        if (canvaSkip != null) canvaSkip.SetActive(true);
+        if (barraProgresoSkip != null) barraProgresoSkip.fillAmount = 0f;
+
+        ConfigurarEventosBotonSkip();
+        corrutinaPrincipal = StartCoroutine(SecuenciaPrologo());
     }
+
+    private void ResetearBanderasCoreografia()
+    {
+        pasoArbolIntroducido = false;
+        pasoMcAnduvoAlArbol = false;
+        abueloActivado = false;
+        pasoMcCorrioAlAb = false;
+        pasoMcSeparadaDeAb = false;
+        pasoAbAnduvoAlArbol = false;
+        pasoMcCercaDeAb = false;
+        pasoMcCorrioAlArbol = false;
+        movimientoActivo = false;
+        cancelarDialogoEnCurso = false;
+        corrutinaMovimientosBg = null;
+        corrutinaLuzCreciente = null;
+        estaTemblando = false;
+        corrutinaTemblar = null;
+    }
+
+    private Coroutine LanzarMovimiento(IEnumerator rutinaMovimiento)
+    {
+        return StartCoroutine(rutinaMovimiento);
+    }
+
+    private Coroutine LanzarMovimientoRegistrado(IEnumerator rutinaMovimiento, System.Action alCompletar = null)
+    {
+        return StartCoroutine(EnvolverMovimiento(rutinaMovimiento, alCompletar));
+    }
+
+    private IEnumerator EnvolverMovimiento(IEnumerator rutinaMovimiento, System.Action alCompletar)
+    {
+        movimientoActivo = true;
+        yield return StartCoroutine(rutinaMovimiento);
+        alCompletar?.Invoke();
+        movimientoActivo = false;
+    }
+
+    IEnumerator SecuenciaPrologo()
+    {
+        prologoCancelado = false;
+        if (canvaSkip != null) canvaSkip.SetActive(true);
+
+        corrutinaTramoActual = StartCoroutine(SecuenciaPrologoSkipeable());
+        yield return corrutinaTramoActual;
+
+        if (prologoCancelado) yield break;
+
+        corrutinaTramoActual = StartCoroutine(SecuenciaMinijuegoYFinal(venimosDeSkip: false));
+        yield return corrutinaTramoActual;
+    }
+
+    private void ConfigurarEventosBotonSkip()
+    {
+        if (botonSkip == null) return;
+
+        EventTrigger trigger = botonSkip.GetComponent<EventTrigger>();
+        if (trigger == null)
+        {
+            trigger = botonSkip.gameObject.AddComponent<EventTrigger>();
+        }
+
+        trigger.triggers.Clear();
+
+        EventTrigger.Entry entryDown = new EventTrigger.Entry
+        {
+            eventID = EventTriggerType.PointerDown
+        };
+        entryDown.callback.AddListener((_) => IniciarHoldSkip());
+        trigger.triggers.Add(entryDown);
+
+        EventTrigger.Entry entryUp = new EventTrigger.Entry
+        {
+            eventID = EventTriggerType.PointerUp
+        };
+        entryUp.callback.AddListener((_) => CancelarHoldSkip());
+        trigger.triggers.Add(entryUp);
+
+        EventTrigger.Entry entryExit = new EventTrigger.Entry
+        {
+            eventID = EventTriggerType.PointerExit
+        };
+        entryExit.callback.AddListener((_) => CancelarHoldSkip());
+        trigger.triggers.Add(entryExit);
+    }
+
+    public void IniciarHoldSkip()
+    {
+        if (saltandoAlMinijuego || estaManteniendoSkip) return;
+
+        estaManteniendoSkip = true;
+        if (corrutinaHoldSkip != null) StopCoroutine(corrutinaHoldSkip);
+        corrutinaHoldSkip = StartCoroutine(ProcesarHoldSkip());
+    }
+
+    public void CancelarHoldSkip()
+    {
+        if (saltandoAlMinijuego) return;
+
+        estaManteniendoSkip = false;
+        if (corrutinaHoldSkip != null)
+        {
+            StopCoroutine(corrutinaHoldSkip);
+            corrutinaHoldSkip = null;
+        }
+
+        if (barraProgresoSkip != null)
+        {
+            barraProgresoSkip.fillAmount = 0f;
+        }
+    }
+
+    private IEnumerator ProcesarHoldSkip()
+    {
+        float timer = 0f;
+
+        while (timer < tiempoHoldSkip)
+        {
+            if (!estaManteniendoSkip || saltandoAlMinijuego)
+            {
+                if (barraProgresoSkip != null) barraProgresoSkip.fillAmount = 0f;
+                yield break;
+            }
+
+            timer += Time.deltaTime;
+            if (barraProgresoSkip != null)
+            {
+                barraProgresoSkip.fillAmount = Mathf.Clamp01(timer / tiempoHoldSkip);
+            }
+
+            yield return null;
+        }
+
+        if (barraProgresoSkip != null) barraProgresoSkip.fillAmount = 1f;
+        SaltarDirectamenteAlMinijuegoArbol();
+    }
+
+    public void SaltarDirectamenteAlMinijuegoArbol()
+    {
+        if (saltandoAlMinijuego) return;
+        saltandoAlMinijuego = true;
+        prologoCancelado = true;
+        cancelarDialogoEnCurso = true;
+        estaManteniendoSkip = false;
+
+        if (corrutinaHoldSkip != null) { StopCoroutine(corrutinaHoldSkip); corrutinaHoldSkip = null; }
+        if (corrutinaDialogoActual != null) { StopCoroutine(corrutinaDialogoActual); corrutinaDialogoActual = null; }
+        if (corrutinaLuzCreciente != null) { StopCoroutine(corrutinaLuzCreciente); corrutinaLuzCreciente = null; }
+        if (corrutinaTramoActual != null) { StopCoroutine(corrutinaTramoActual); corrutinaTramoActual = null; }
+        if (corrutinaPrincipal != null) { StopCoroutine(corrutinaPrincipal); corrutinaPrincipal = null; }
+
+        // Si estaba temblando en ese instante, lo detenemos y restauramos su posición
+        if (estaTemblando)
+        {
+            if (corrutinaTemblar != null) StopCoroutine(corrutinaTemblar);
+            if (mc != null) mc.transform.position = posAntesDeTemblar;
+            estaTemblando = false;
+            corrutinaTemblar = null;
+        }
+
+        if (botonSkip != null) botonSkip.interactable = false;
+        if (canvaSkip != null) canvaSkip.SetActive(false);
+
+        // Parar y ocultar textos al instante sin desactivar los Canvas
+        LimpiarTodosLosTextos();
+
+        // Bloqueamos el minijuego desde ya para que no sea interactuable durante la transición
+        if (treeMinigame != null) treeMinigame.textOngoing = true;
+
+        // El movimiento en curso (movimientoActivo == true) no se detiene: terminará y encadenará el resto
+        corrutinaPrincipal = StartCoroutine(SecuenciaMinijuegoYFinal(venimosDeSkip: true));
+    }
+
+    private void LimpiarTodosLosTextos()
+    {
+        if (treeMinigame != null) treeMinigame.textOngoing = false;
+
+        if (textScreen != null)
+        {
+            textScreen.HideAllCloseUps();
+            textScreen.OcultarTodo();
+        }
+        if (textScreenFondoNegro != null)
+        {
+            textScreenFondoNegro.HideAllCloseUps();
+            textScreenFondoNegro.OcultarTodo();
+        }
+        if (textScreenFondoBlanco != null)
+        {
+            textScreenFondoBlanco.HideAllCloseUps();
+            textScreenFondoBlanco.OcultarTodo();
+        }
+    }
+
+    private IEnumerator ContinuarMovimientosPendientesEnSegundoPlano()
+    {
+        // 0. Si al pulsar skip había un desplazamiento a medias, esperamos a que termine completamente
+        yield return new WaitWhile(() => movimientoActivo);
+
+        // 1. Introducir árbol y frenar el scroll
+        if (!pasoArbolIntroducido)
+        {
+            yield return LanzarMovimientoRegistrado(IntroducirArbol(), () => pasoArbolIntroducido = true);
+        }
+
+        // 2. MC camina hacia el árbol
+        if (!pasoMcAnduvoAlArbol)
+        {
+            yield return LanzarMovimientoRegistrado(AndarMcAlArbol(), () => pasoMcAnduvoAlArbol = true);
+        }
+
+        // 3. Aparece el abuelo
+        if (!abueloActivado && ab != null)
+        {
+            ab.gameObject.SetActive(true);
+            abueloActivado = true;
+        }
+
+        // 4. MC corre hacia el abuelo
+        if (!pasoMcCorrioAlAb)
+        {
+            yield return LanzarMovimientoRegistrado(CorrerMcAlAb(), () => pasoMcCorrioAlAb = true);
+        }
+
+        // 5. MC se separa ligeramente del abuelo
+        if (!pasoMcSeparadaDeAb)
+        {
+            yield return LanzarMovimientoRegistrado(SepararMcAlAb(), () => pasoMcSeparadaDeAb = true);
+        }
+
+        // 6. El abuelo camina hacia el árbol
+        if (!pasoAbAnduvoAlArbol)
+        {
+            yield return LanzarMovimientoRegistrado(AndarAbAlArbol(), () => pasoAbAnduvoAlArbol = true);
+        }
+
+        // 7. MC se coloca detrás del abuelo
+        if (!pasoMcCercaDeAb)
+        {
+            yield return LanzarMovimientoRegistrado(AcercarMcDetrasDeAb(), () => pasoMcCercaDeAb = true);
+        }
+
+        // 8. MC corre junto al árbol (posición final pre-minijuego)
+        if (!pasoMcCorrioAlArbol)
+        {
+            yield return LanzarMovimientoRegistrado(CorrerMcAlArbol(), () => pasoMcCorrioAlArbol = true);
+        }
+
+        if (arbol != null)
+        {
+            CentrarCamaraEnX(cam, arbol.gameObject.transform);
+        }
+
+        corrutinaMovimientosBg = null;
+    }
+
     public void ToggleCamera()
     {
         bool useSecondary = secondaryCamera != null && !secondaryCamera.enabled;
@@ -73,41 +360,55 @@ public class Prologo : MonoBehaviour
         if (normalCamera != null) normalCamera.enabled = !useSecondary;
     }
 
-    // Update is called once per frame
     void Update()
     {
-
     }
+
     private IEnumerator Hablar(Interactable personaje, CloseUp retrato, bool mantenerAbierto = false, int? idTextGroup = null)
     {
-        yield return TextoInteractable(personaje, canvaText, textScreen, (int)retrato, mantenerAbierto, idTextGroup);
+        if (prologoCancelado && !saltandoAlMinijuego) yield break;
+        corrutinaDialogoActual = StartCoroutine(TextoInteractable(personaje, canvaText, textScreen, (int)retrato, mantenerAbierto, idTextGroup));
+        yield return corrutinaDialogoActual;
+        corrutinaDialogoActual = null;
     }
 
     private IEnumerator TextoNegro(bool mantenerAbierto = false, int? idTextGroup = null)
     {
-        yield return TextoInteractable(mc, canvaFondoNegro, textScreenFondoNegro, -1, mantenerAbierto, idTextGroup);
+        if (prologoCancelado && !saltandoAlMinijuego) yield break;
+        corrutinaDialogoActual = StartCoroutine(TextoInteractable(mc, canvaFondoNegro, textScreenFondoNegro, -1, mantenerAbierto, idTextGroup));
+        yield return corrutinaDialogoActual;
+        corrutinaDialogoActual = null;
     }
 
     private IEnumerator TextoBlanco(bool mantenerAbierto = false, int? idTextGroup = null)
     {
-        yield return TextoInteractable(ab, canvaFondoBlanco, textScreenFondoBlanco, -1, mantenerAbierto, idTextGroup);
+        if (prologoCancelado && !saltandoAlMinijuego) yield break;
+        corrutinaDialogoActual = StartCoroutine(TextoInteractable(ab, canvaFondoBlanco, textScreenFondoBlanco, -1, mantenerAbierto, idTextGroup));
+        yield return corrutinaDialogoActual;
+        corrutinaDialogoActual = null;
     }
 
-    IEnumerator SecuenciaPrologo()
+    private IEnumerator SecuenciaPrologoSkipeable()
     {
-        // Fundido desde negro inicial 
-        yield return StartCoroutine(FundidoBloque(cuadradoNegro, 0f, 2f)); // Fundido a negro
+        yield return StartCoroutine(FundidoBloque(cuadradoNegro, 0f, 2f));
+        if (prologoCancelado) yield break;
 
         animatorMc.AndarR();
         yield return new WaitForSeconds(1.5f);
+        if (prologoCancelado) yield break;
 
         yield return Hablar(mc, CloseUp.Mc); // mc [0]
-        yield return new WaitForSeconds(3f); // Pausa breve mientras sigue caminando
+        if (prologoCancelado) yield break;
+        yield return new WaitForSeconds(3f);
+        if (prologoCancelado) yield break;
 
         yield return Hablar(mc, CloseUp.Mc); // mc [1]
-        yield return new WaitForSeconds(2f); // Pausa de silencio mientras avanza para interiorizar el entorno
+        if (prologoCancelado) yield break;
+        yield return new WaitForSeconds(2f);
+        if (prologoCancelado) yield break;
 
         yield return Hablar(mc, CloseUp.Mc); // mc [2]
+        if (prologoCancelado) yield break;
 
         var rend = scroll2DFg[0].GetComponent<Renderer>();
         yield return new WaitUntil(() =>
@@ -115,156 +416,245 @@ public class Prologo : MonoBehaviour
             float x = rend.material.mainTextureOffset.x;
             return Mathf.Abs(x - 0.7f) <= 0.01f || (x >= 0.7f && x < 0.75f);
         });
+        if (prologoCancelado) yield break;
 
-        yield return StartCoroutine(IntroducirArbol()); // Aparece el árbol en escena y paramos el scroll
-                                                        // Mc se detiene en seco al presenciar el árbol
-        animatorMc.BaseR();
+        yield return LanzarMovimientoRegistrado(IntroducirArbol(), () => pasoArbolIntroducido = true);
+        if (prologoCancelado) yield break;
 
         yield return Hablar(mc, CloseUp.Mc); // mc [3]
+        if (prologoCancelado) yield break;
 
-        // Mc camina lentamente hacia el árbol
-        animatorMc.AndarR();
-        yield return StartCoroutine(AndarMcAlArbol());
-        animatorMc.BaseR();
-        //!TO DO¡ Mc mira el árbol unos segundos en silencio y lo abraza sentidamente (animación de abrazo)
+        yield return LanzarMovimientoRegistrado(AndarMcAlArbol(), () => pasoMcAnduvoAlArbol = true);
+        if (prologoCancelado) yield break;
 
         yield return new WaitForSeconds(1f);
-        yield return StartCoroutine(FundidoBloque(cuadradoNegro, 1f, 1.5f)); // Fundido a negro
+        if (prologoCancelado) yield break;
+        yield return StartCoroutine(FundidoBloque(cuadradoNegro, 1f, 1.5f));
+        if (prologoCancelado) yield break;
         yield return new WaitForSeconds(1f);
+        if (prologoCancelado) yield break;
 
         yield return TextoNegro(); // mc [4]
-                                   //!TO DO¡ Mc se aparta y mira hacia arriba, aún sosteniendo el tronco (animación)
+        if (prologoCancelado) yield break;
         yield return new WaitForSeconds(1f);
+        if (prologoCancelado) yield break;
 
         yield return TextoNegro(); // mc [5]
-                                   //!TO DO¡ Pausa larga en negro acompañada de música (reproducir pista de audio y reactivar espera)
-                                   //yield return new WaitForSeconds(2.5f);
+        if (prologoCancelado) yield break;
 
         Debug.Log("Activamos abuelo");
-        ab.gameObject.SetActive(true); // Activamos abuelo en posición detrás de Mc
+        ab.gameObject.SetActive(true);
+        abueloActivado = true;
 
         yield return Hablar(ab, CloseUp.AbPre); // ab [0]
-        yield return StartCoroutine(FundidoBloque(cuadradoNegro, 0f, 0.3f)); // Fundido desde negro
+        if (prologoCancelado) yield break;
+        yield return StartCoroutine(FundidoBloque(cuadradoNegro, 0f, 0.3f));
+        if (prologoCancelado) yield break;
 
         yield return new WaitForSeconds(1f);
+        if (prologoCancelado) yield break;
 
         yield return Hablar(mc, CloseUp.Mc); // mc [6]
-                                             //!TO DO¡ Mc se gira lentamente, incrédula, hacia su Iaio (hacer giro lento / animación de sorpresa)
+        if (prologoCancelado) yield break;
         animatorMc.BaseL();
 
         yield return Hablar(mc, CloseUp.Mc, true); // mc [7]
+        if (prologoCancelado) yield break;
 
-        // Mc corre hacia el Iaio
-        animatorMc.AndarL();
-        yield return StartCoroutine(CorrerMcAlAb());
-        animatorMc.BaseL();
-        //!TO DO¡ Mc abraza al Iaio con energía y él la rodea con ternura (animación de abrazo mutuo)
-        Vector3 posAntesDeTemblar = mc.transform.position;
-        Coroutine corrutinaTemblar = StartCoroutine(TemblarMc(Mathf.Infinity, 0.01f));
+        yield return LanzarMovimientoRegistrado(CorrerMcAlAb(), () => pasoMcCorrioAlAb = true);
+        if (prologoCancelado) yield break;
+
+        posAntesDeTemblar = mc.transform.position;
+        estaTemblando = true;
+        corrutinaTemblar = StartCoroutine(TemblarMc(Mathf.Infinity, 0.01f));
 
         yield return Hablar(mc, CloseUp.Mc); // mc [8]
+        if (prologoCancelado)
+        {
+            if (corrutinaTemblar != null) StopCoroutine(corrutinaTemblar);
+            mc.transform.position = posAntesDeTemblar;
+            estaTemblando = false;
+            corrutinaTemblar = null;
+            yield break;
+        }
         yield return Hablar(ab, CloseUp.Ab); // ab [1]
 
         if (corrutinaTemblar != null) StopCoroutine(corrutinaTemblar);
         mc.transform.position = posAntesDeTemblar;
+        estaTemblando = false;
+        corrutinaTemblar = null;
+        if (prologoCancelado) yield break;
 
-        // Mc se aparta un poco del abrazo, aún sujetando al Iaio por los brazos
-        StartCoroutine(SepararMcAlAb());
+        LanzarMovimientoRegistrado(SepararMcAlAb(), () => pasoMcSeparadaDeAb = true);
 
         yield return Hablar(mc, CloseUp.Mc); // mc [9]
+        if (prologoCancelado) yield break;
         yield return Hablar(ab, CloseUp.Ab); // ab [2]
-                                             //!TO DO¡ El Iaio la observa en silencio con una sonrisa; Mc mantiene la mirada expectante y confusa (pausa / expresiones)
+        if (prologoCancelado) yield break;
         yield return Hablar(ab, CloseUp.Ab); // ab [3]
+        if (prologoCancelado) yield break;
         yield return Hablar(mc, CloseUp.Mc); // mc [10]
-                                             //!TO DO¡ El Iaio ríe con ternura y posa una mano sobre la cabeza de la niña (animación abuelo)
-                                             //!TO DO¡ El Iaio mira al árbol tras Mc (orientar/animar vista del abuelo)
+        if (prologoCancelado) yield break;
         yield return Hablar(ab, CloseUp.Ab); // ab [4]
+        if (prologoCancelado) yield break;
         yield return new WaitForSeconds(1f);
-        yield return Hablar(ab, CloseUp.Ab); // ab [4]
+        if (prologoCancelado) yield break;
+        yield return Hablar(ab, CloseUp.Ab); // ab [5]
+        if (prologoCancelado) yield break;
 
         yield return Hablar(mc, CloseUp.Mc); // mc [11]
+        if (prologoCancelado) yield break;
         yield return new WaitForSeconds(1f);
+        if (prologoCancelado) yield break;
 
-        yield return Hablar(ab, CloseUp.Ab); // ab [5]
-
-        // El Iaio camina lentamente hacia el árbol mientras Mc permanece quieta observándolo
-        yield return StartCoroutine(AndarAbAlArbol());
         yield return Hablar(ab, CloseUp.Ab); // ab [6]
+        if (prologoCancelado) yield break;
 
-        // Mc se acerca al árbol y a su Iaio colocándose detrás de él
-        yield return StartCoroutine(AcercarMcDetrasDeAb());
-        yield return Hablar(mc, CloseUp.Mc); // mc [12]
-                                             //!TO DO¡ El Iaio no aparta la mirada del árbol, sus ojos se tornan un poco cristalinos (expresión / retrato)
+        yield return LanzarMovimientoRegistrado(AndarAbAlArbol(), () => pasoAbAnduvoAlArbol = true);
+        if (prologoCancelado) yield break;
         yield return Hablar(ab, CloseUp.Ab); // ab [7]
-                                             //!TO DO¡ Mc mira a su alrededor, apenada (animación de mirar alrededor)
-        yield return Hablar(mc, CloseUp.Mc); // mc [13]
+        if (prologoCancelado) yield break;
+
+        yield return LanzarMovimientoRegistrado(AcercarMcDetrasDeAb(), () => pasoMcCercaDeAb = true);
+        if (prologoCancelado) yield break;
+        yield return Hablar(mc, CloseUp.Mc); // mc [12]
+        if (prologoCancelado) yield break;
         yield return Hablar(ab, CloseUp.Ab); // ab [8]
+        if (prologoCancelado) yield break;
+        yield return Hablar(mc, CloseUp.Mc); // mc [13]
+        if (prologoCancelado) yield break;
+        yield return Hablar(ab, CloseUp.Ab); // ab [9]
+        if (prologoCancelado) yield break;
 
-        // Mientras su Iaio le sonríe, Mc no puede parar de temblar (±0.01 en X durante 2s)
-        yield return StartCoroutine(TemblarMc(2f, 0.01f));
+        posAntesDeTemblar = mc.transform.position;
+        estaTemblando = true;
+        corrutinaTemblar = StartCoroutine(TemblarMc(2f, 0.01f));
+        yield return corrutinaTemblar;
+        estaTemblando = false;
+        corrutinaTemblar = null;
+        if (prologoCancelado) yield break;
+
         yield return Hablar(mc, CloseUp.Mc); // mc [14]
+        if (prologoCancelado) yield break;
 
-        //!TO DO¡ Mc se lanza una vez más en brazos de su Iaio llorando desconsoladamente (mover 'mc' al abuelo y animación de abrazo/llanto)
-
-        // Fundido a negro
         yield return StartCoroutine(FundidoBloque(cuadradoNegro, 1f, 1.5f));
+        if (prologoCancelado) yield break;
         yield return TextoNegro(); // mc [15]
+        if (prologoCancelado) yield break;
 
-        // Fundido a blanco (Flashback)
         yield return StartCoroutine(FundidoBloque(cuadradoBlanco, 1f, 1.5f));
-        yield return TextoBlanco(); // ab [9]
+        if (prologoCancelado) yield break;
+        yield return TextoBlanco(); // ab [10]
+        if (prologoCancelado) yield break;
 
-        // Fundido de blanco a negro
         yield return StartCoroutine(FundidoBloque(cuadradoBlanco, 0f, 0.5f));
+        if (prologoCancelado) yield break;
         yield return TextoNegro(); // mc [16]
+        if (prologoCancelado) yield break;
 
-        //!TO DO¡ Texto fading antes del 1er flash amarillo (desvanecer texto en pantalla negra)
         yield return StartCoroutine(FundidoBloque(cuadradoAmarillo, 1f, 0.3f));
+        if (prologoCancelado) yield break;
         yield return StartCoroutine(FundidoBloque(cuadradoAmarillo, 0f, 0.3f));
+        if (prologoCancelado) yield break;
         yield return TextoNegro(); // mc [17]
+        if (prologoCancelado) yield break;
 
-        // 2º flash amarillo
         yield return StartCoroutine(FundidoBloque(cuadradoAmarillo, 1f, 0.3f));
+        if (prologoCancelado) yield break;
         yield return StartCoroutine(FundidoBloque(cuadradoAmarillo, 0f, 0.3f));
+        if (prologoCancelado) yield break;
         yield return TextoNegro(); // mc [18]
+        if (prologoCancelado) yield break;
 
-        // Pantalla en amarillo
         yield return StartCoroutine(FundidoBloque(cuadradoAmarillo, 1f, 1.5f));
-        //!TO DO¡ Texto de mc con letras negras sobre fondo amarillo (ajustar color de fuente o TextScreen dedicado)
+        if (prologoCancelado) yield break;
         yield return TextoInteractable(mc, canvaFondoBlanco, textScreenFondoBlanco, -1); // mc [19]
+        if (prologoCancelado) yield break;
 
-        // Fundido desde amarillo [ LA RUTA - ÁRBOL CENTENARIO ]
-        //!TO DO¡ Hacer que la cámara se mueva lentamente hacia el árbol en lugar de teletransportarse de golpe
         CentrarCamaraEnX(cam, arbol.gameObject.transform);
         yield return new WaitForSeconds(0.5f);
+        if (prologoCancelado) yield break;
 
         yield return StartCoroutine(FundidoBloque(cuadradoNegro, 0f, 0f));
+        if (prologoCancelado) yield break;
         yield return StartCoroutine(FundidoBloque(cuadradoAmarillo, 0f, 1.5f));
+        if (prologoCancelado) yield break;
 
-        //!TO DO¡ El olivo emite una tenue luz (activar brillo/partículas/luz en el árbol)
         yield return Hablar(mc, CloseUp.Mc); // mc [20]
+        if (prologoCancelado) yield break;
         animatorAb.BaseL();
-        yield return Hablar(ab, CloseUp.Ab); // ab [10]
-        yield return Hablar(mc, CloseUp.Mc); // mc [21]
         yield return Hablar(ab, CloseUp.Ab); // ab [11]
-        yield return Hablar(mc, CloseUp.Mc); // mc [22]
+        if (prologoCancelado) yield break;
+        yield return Hablar(mc, CloseUp.Mc); // mc [21]
+        if (prologoCancelado) yield break;
         yield return Hablar(ab, CloseUp.Ab); // ab [12]
+        if (prologoCancelado) yield break;
+        yield return Hablar(mc, CloseUp.Mc); // mc [22]
+        if (prologoCancelado) yield break;
+        yield return Hablar(ab, CloseUp.Ab); // ab [13]
+        if (prologoCancelado) yield break;
         yield return Hablar(mc, CloseUp.Mc); // mc [23]
+        if (prologoCancelado) yield break;
 
-        // Mc se acerca al árbol
-        animatorMc.AndarR();
-        animatorAb.BaseR();
-        yield return CorrerMcAlArbol();
-        animatorMc.BaseR();
+        yield return LanzarMovimientoRegistrado(CorrerMcAlArbol(), () => pasoMcCorrioAlArbol = true);
+        if (prologoCancelado) yield break;
 
-        // Círculo de luz amarilla crece desde el árbol cubriendo la pantalla
-        yield return StartCoroutine(LuzCreciente(CirculoAmarilloArbol, 50, 4));
-        if (treeMinigame != null) treeMinigame.textOngoing = true;
+        corrutinaLuzCreciente = StartCoroutine(LuzCreciente(CirculoAmarilloArbol, 50, 4));
+        yield return corrutinaLuzCreciente;
+        corrutinaLuzCreciente = null;
+    }
 
-        ToggleCamera(); // Cambio a pantalla de minijuego
+    private IEnumerator SecuenciaMinijuegoYFinal(bool venimosDeSkip)
+    {
+        if (canvaSkip != null) canvaSkip.SetActive(false);
 
-        yield return StartCoroutine(FundidoBloque(CirculoAmarilloArbol, 0f, 1.5f));
+        if (venimosDeSkip)
+        {
+            // 1. Ocultar textos residuales y asegurar bloqueo del minijuego
+            LimpiarTodosLosTextos();
+            if (treeMinigame != null) treeMinigame.textOngoing = true;
 
+            // 2. Fade in amarillo inmediato para tapar la transición
+            yield return StartCoroutine(FundidoBloque(cuadradoAmarillo, 1f, 0.5f));
+
+            // 3. Con la pantalla ya tapada en amarillo, limpiamos el resto al instante
+            if (cuadradoNegro != null) StartCoroutine(FundidoBloque(cuadradoNegro, 0f, 0f));
+            if (cuadradoBlanco != null) StartCoroutine(FundidoBloque(cuadradoBlanco, 0f, 0f));
+            if (CirculoAmarilloArbol != null) StartCoroutine(FundidoBloque(CirculoAmarilloArbol, 0f, 0f));
+
+            Canvas[] canvasDialogo = { canvaText, canvaFondoNegro, canvaFondoBlanco };
+            foreach (Canvas c in canvasDialogo)
+            {
+                if (c != null)
+                {
+                    CanvasGroup cg = c.GetComponent<CanvasGroup>();
+                    if (cg != null)
+                    {
+                        cg.alpha = 1f;
+                        cg.interactable = true;
+                        cg.blocksRaycasts = true;
+                    }
+                }
+            }
+
+            // 4. Cambiamos a la cámara del minijuego
+            ToggleCamera();
+
+            // 5. Lanzamos en segundo plano el resto de movimientos sin conversaciones
+            corrutinaMovimientosBg = StartCoroutine(ContinuarMovimientosPendientesEnSegundoPlano());
+
+            // 6. Fade out amarillo en paralelo mientras ya sale el primer diálogo del abuelo
+            StartCoroutine(FundidoBloque(cuadradoAmarillo, 0f, 1.5f));
+        }
+        else
+        {
+            if (treeMinigame != null) treeMinigame.textOngoing = true;
+
+            ToggleCamera();
+            yield return StartCoroutine(FundidoBloque(CirculoAmarilloArbol, 0f, 1.5f));
+        }
+
+        // Aparece al instante con el minijuego y mantiene textOngoing = true hasta que el jugador lo cierra
         yield return Hablar(ab, CloseUp.Ab, false, 17); // texto abuelo
 
         yield return new WaitUntil(() => treeMinigame.ramasLimpias);
@@ -272,7 +662,6 @@ public class Prologo : MonoBehaviour
         yield return Hablar(mc, CloseUp.Mc, false, 29); // texto mc
         yield return Hablar(ab, CloseUp.Ab, false, 18); // texto abuelo
 
-        // Mientras el minijuego no haya terminado, avisa cada vez que fallosGlyphs sea un múltiplo nuevo de 3
         int ultimoAvisoFallos = 0;
         while (!treeMinigame.ended)
         {
@@ -288,48 +677,43 @@ public class Prologo : MonoBehaviour
         yield return Hablar(ab, CloseUp.Ab, false, 20); // texto abuelo
         yield return StartCoroutine(FundidoBloque(cuadradoAmarillo, 1f, 1.5f));
 
-        //!TO DO¡ Cambiar sprite/estado del olivo a brillante y sano
+        // Salvaguarda: si el jugador terminó el minijuego antes de que acabaran los desplazamientos de fondo
+        if (corrutinaMovimientosBg != null)
+        {
+            yield return corrutinaMovimientosBg;
+        }
+
         ToggleCamera();
         StartCoroutine(PulsoLuz(luzPostMinigame, 3f, 2f));
         yield return StartCoroutine(FundidoBloque(cuadradoAmarillo, 0f, 1.5f));
 
-
-        yield return Hablar(mc, CloseUp.Mc); // mc [24]
-        yield return Hablar(ab, CloseUp.Ab); // ab [13]
-                                             //!TO DO¡ Mc se gira ligeramente a mirar a su Iaio (animatorMc.BaseL())
-        yield return Hablar(ab, CloseUp.Ab); // ab [14]
-
-        //!TO DO¡ mc alza sus manos al cielo observando sus palmas bajo el olivo (animación)
-        yield return Hablar(mc, CloseUp.Mc); // mc [25]
-                                             //!TO DO¡ Mc baja los brazos con sus palmas mirando al verdor (animación)
-        yield return Hablar(mc, CloseUp.Mc); // mc [26]
-                                             //!TO DO¡ El Iaio posa una mano sobre el hombro de Mc y ella la acuna en su mejilla (animación)
-        yield return Hablar(mc, CloseUp.Mc); // mc [27]
-
-        //!TO DO¡ MUSIC IN [ INTRO BG ] (iniciar música de introducción)
+        yield return Hablar(mc, CloseUp.Mc, false, 24); // mc [24]
+        yield return Hablar(ab, CloseUp.Ab, false, 14); // ab [14]
+        yield return Hablar(ab, CloseUp.Ab, false, 15); // ab [15]
+        yield return Hablar(mc, CloseUp.Mc, false, 25); // mc [25]
+        yield return Hablar(mc, CloseUp.Mc, false, 26); // mc [26]
+        yield return Hablar(mc, CloseUp.Mc, false, 27); // mc [27]
 
         animatorMc.BaseL();
 
-        yield return Hablar(ab, CloseUp.Ab); // ab [15]
+        yield return Hablar(ab, CloseUp.Ab, false, 16); // ab [16]
+        yield return Hablar(mc, CloseUp.Mc, false, 28); // mc [28]
 
-        //!TO DO¡ La niña se gira sonriendo y le tiende la mano a su Iaio (girar hacia ab y animación)
-        yield return Hablar(mc, CloseUp.Mc); // mc [28]
+        yield return LanzarMovimiento(AcercarMcAlAbueloParaIrse());
 
-        yield return StartCoroutine(AcercarMcAlAbueloParaIrse());
+        LanzarMovimiento(CaminarJuntosIzquierda(10f, 2.2f));
+        yield return new WaitForSeconds(1.5f);
 
-        // 2. Se van andando juntos
-        StartCoroutine(CaminarJuntosIzquierda(10f, 2.2f));
-        yield return new WaitForSeconds(1.5f); // Breve margen para verlos caminar juntos antes del fundido
+        yield return StartCoroutine(FundidoBloque(cuadradoNegro, 1f, 1.5f));
 
-        yield return StartCoroutine(FundidoBloque(cuadradoNegro, 1f, 1.5f)); // Fundido a negro
-
-        SceneManager.LoadScene("Pueblo");
-        yield return StartCoroutine(FundidoBloque(cuadradoNegro, 1f, 1.5f)); // Fundido a negro
-
-        SceneManager.LoadScene("Pueblo");
+        SceneManager.LoadScene("Acto 1");
     }
+
     IEnumerator CorrerMcAlArbol()
     {
+        if (animatorMc != null) animatorMc.AndarR();
+        if (animatorAb != null) animatorAb.BaseR();
+
         float velocidad = 4f;
         Vector3 destino = new Vector3(
             arbol.transform.position.x - 0.7f,
@@ -349,8 +733,9 @@ public class Prologo : MonoBehaviour
         }
 
         mc.transform.position = destino;
-
+        if (animatorMc != null) animatorMc.BaseR();
     }
+
     public static void CentrarCamaraEnX(Camera camara, Transform objetivo, float offsetX = 0f)
     {
         if (camara == null || objetivo == null) return;
@@ -362,8 +747,11 @@ public class Prologo : MonoBehaviour
             camTransform.position.z
         );
     }
+
     IEnumerator CorrerMcAlAb()
     {
+        if (animatorMc != null) animatorMc.AndarL();
+
         float velocidad = 8f;
         Vector3 destino = new Vector3(
             ab.transform.position.x + 0.3f,
@@ -383,8 +771,9 @@ public class Prologo : MonoBehaviour
         }
 
         mc.transform.position = destino;
-
+        if (animatorMc != null) animatorMc.BaseL();
     }
+
     IEnumerator SepararMcAlAb()
     {
         float velocidad = 10f;
@@ -406,15 +795,17 @@ public class Prologo : MonoBehaviour
         }
 
         mc.transform.position = destino;
-
+        if (animatorMc != null) animatorMc.BaseL();
     }
+
     IEnumerator IntroducirArbol()
     {
+        if (animatorMc != null) animatorMc.AndarR();
+
         var rendererFg = scroll2DFg[0].GetComponent<Renderer>();
 
         arbol.gameObject.SetActive(true);
 
-        // La velocidad real en unidades del mundo equivale a: scrollSpeed * ancho del Quad
         float anchoEscenario = rendererFg.bounds.size.x;
         float velocidad = scroll2DBg[0].scrollSpeed * anchoEscenario;
 
@@ -428,17 +819,22 @@ public class Prologo : MonoBehaviour
 
         foreach (var scroll2D in scroll2DFg)
         {
-            scroll2D.scrollSpeed = 0f;
+            if (scroll2D != null) scroll2D.scrollSpeed = 0f;
         }
 
         foreach (var scroll2D in scroll2DBg)
         {
-            scroll2D.scrollSpeed = 0f;
+            if (scroll2D != null) scroll2D.scrollSpeed = 0f;
         }
+
+        if (animatorMc != null) animatorMc.BaseR();
+        pasoArbolIntroducido = true;
     }
 
     IEnumerator AndarMcAlArbol()
     {
+        if (animatorMc != null) animatorMc.AndarR();
+
         float velocidad = 2f;
         Vector3 destino = new Vector3(
             arbol.transform.position.x,
@@ -458,27 +854,31 @@ public class Prologo : MonoBehaviour
         }
 
         mc.transform.position = destino;
-
+        if (animatorMc != null) animatorMc.BaseR();
     }
+
     private IEnumerator TextoInteractable(
-    Interactable interact,
-    Canvas canva,
-    TextScreen targetTextScreen,
-    int closeUpId,
-    bool mantenerAbierto = false,
-    int? idTextGroup = null)
+        Interactable interact,
+        Canvas canva,
+        TextScreen targetTextScreen,
+        int closeUpId,
+        bool mantenerAbierto = false,
+        int? idTextGroup = null)
     {
+        if (prologoCancelado && !saltandoAlMinijuego) yield break;
+
         if (interact == null || targetTextScreen == null)
         {
             Debug.LogError("Falta asignar Interactable o TextScreen en Prologo.", this);
             yield break;
         }
+
+        cancelarDialogoEnCurso = false;
         if (treeMinigame != null) treeMinigame.textOngoing = true;
 
         int indiceAMostrar = idTextGroup.HasValue ? idTextGroup.Value : interact.GetSelectedTextGroup();
         var grupos = interact.GetTextGroups();
 
-        // 1. Comprobamos el rango ANTES de llamar a GetTextGroup() para no disparar Debug.LogError
         if (grupos == null || indiceAMostrar < 0 || indiceAMostrar >= grupos.Count)
         {
             Debug.LogWarning($"[Prologo] '{interact.name}' no tiene grupo en el índice {indiceAMostrar} (Total: {grupos?.Count ?? 0}). Saltando diálogo.", this);
@@ -489,7 +889,6 @@ public class Prologo : MonoBehaviour
             yield break;
         }
 
-        // 2. Ahora es seguro obtener el grupo
         DialogueLineGroup grupo = interact.GetTextGroup(indiceAMostrar);
 
         if (!TieneTextoValido(grupo))
@@ -524,9 +923,17 @@ public class Prologo : MonoBehaviour
 
         targetTextScreen.MostrarDialogos(grupo);
 
-        yield return new WaitUntil(() => dialogosTerminados);
+        yield return new WaitUntil(() => dialogosTerminados || cancelarDialogoEnCurso);
 
         targetTextScreen.OnDialogosTerminados -= TerminoElTexto;
+
+        if (cancelarDialogoEnCurso)
+        {
+            targetTextScreen.HideAllCloseUps();
+            targetTextScreen.OcultarTodo();
+            if (treeMinigame != null) treeMinigame.textOngoing = false;
+            yield break;
+        }
 
         if (!idTextGroup.HasValue)
         {
@@ -560,6 +967,7 @@ public class Prologo : MonoBehaviour
         }
         return false;
     }
+
     IEnumerator FundidoBloque(SpriteRenderer sprite, float alphaObjetivo, float duracion)
     {
         if (sprite == null) yield break;
@@ -579,7 +987,6 @@ public class Prologo : MonoBehaviour
         {
             tiempo += Time.deltaTime;
             float t = Mathf.Clamp01(tiempo / duracion);
-
 
             float curvaBase = desvaneciendo
                 ? (t * t)
@@ -601,9 +1008,9 @@ public class Prologo : MonoBehaviour
     }
 
     public IEnumerator LuzCreciente(
-    SpriteRenderer circulo,
-    float escalaObjetivo = 60f,
-    float duracion = 5.5f)
+        SpriteRenderer circulo,
+        float escalaObjetivo = 60f,
+        float duracion = 5.5f)
     {
         if (circulo == null) yield break;
 
@@ -612,12 +1019,10 @@ public class Prologo : MonoBehaviour
         Transform tr = circulo.transform;
         float zInicial = tr.localScale.z;
 
-        // Asegura alpha = 1f en todo momento
         Color colorBase = circulo.color;
         colorBase.a = 1f;
         circulo.color = colorBase;
 
-        // Empieza en escala 0
         tr.localScale = new Vector3(0f, 0f, zInicial);
 
         float duracionSegura = Mathf.Max(0.0001f, duracion);
@@ -634,16 +1039,15 @@ public class Prologo : MonoBehaviour
             yield return null;
         }
 
-        // Valor final exacto con alpha 1
         tr.localScale = new Vector3(escalaObjetivo, escalaObjetivo, zInicial);
         colorBase.a = 1f;
         circulo.color = colorBase;
     }
+
     IEnumerator AndarAbAlArbol()
     {
-        animatorMc.BaseR();
-        float velocidad = 1.8f; // Paso lento del abuelo
-                                // Se detiene un poco a la izquierda del árbol mirando hacia él
+        if (animatorMc != null) animatorMc.BaseR();
+        float velocidad = 1.8f;
         Vector3 destino = new Vector3(
             arbol.transform.position.x - 2.5f,
             ab.transform.position.y,
@@ -667,6 +1071,7 @@ public class Prologo : MonoBehaviour
         }
 
         ab.transform.position = destino;
+        pasoAbAnduvoAlArbol = true;
 
         if (animatorAb != null)
         {
@@ -678,7 +1083,6 @@ public class Prologo : MonoBehaviour
     IEnumerator AcercarMcDetrasDeAb()
     {
         float velocidad = 2.2f;
-        // Se coloca ligeramente detrás del abuelo (a su izquierda, asumiendo que ambos miran al árbol a la derecha)
         float offsetDetras = (arbol.transform.position.x >= ab.transform.position.x) ? -0.8f : 0.8f;
         Vector3 destino = new Vector3(
             ab.transform.position.x + offsetDetras,
@@ -703,6 +1107,7 @@ public class Prologo : MonoBehaviour
         }
 
         mc.transform.position = destino;
+        pasoMcCercaDeAb = true;
 
         if (animatorMc != null)
         {
@@ -718,7 +1123,6 @@ public class Prologo : MonoBehaviour
 
         while (tiempo < duracion)
         {
-            // Oscilación rápida en X entre -amplitud y +amplitud
             float offsetX = Mathf.Sin(tiempo * 45f) * amplitud;
             mc.transform.position = new Vector3(posBase.x + offsetX, posBase.y, posBase.z);
 
@@ -726,9 +1130,9 @@ public class Prologo : MonoBehaviour
             yield return null;
         }
 
-        // Restauramos su posición exacta al terminar
         mc.transform.position = posBase;
     }
+
     IEnumerator AcercarMcAlAbueloParaIrse()
     {
         float velocidad = 2.5f;
@@ -788,6 +1192,7 @@ public class Prologo : MonoBehaviour
         mc.transform.position = destinoMc;
         ab.transform.position = destinoAb;
     }
+
     IEnumerator PulsoLuz(GameObject luz, float incrementoEscala = 3f, float velocidad = 2f)
     {
         luzPostMinigame.SetActive(true);
@@ -802,7 +1207,6 @@ public class Prologo : MonoBehaviour
         while (luz != null && luz.activeInHierarchy)
         {
             tiempo += Time.deltaTime * velocidad;
-            // Mathf.PingPong oscila continuamente entre 0 y incrementoEscala (0 -> 3 -> 0)
             float offset = Mathf.PingPong(tiempo, incrementoEscala);
             tr.localScale = new Vector3(
                 escalaOriginal.x + offset,
