@@ -46,14 +46,25 @@ public class Prologo : MonoBehaviour
     [SerializeField] private Image barraProgresoSkip;
     [SerializeField] private float tiempoHoldSkip = 3f;
 
+    private enum ModoSkip
+    {
+        Ninguno,
+        HaciaMinijuego,
+        HaciaFinalPostMinijuego
+    }
+
+    private ModoSkip modoSkipActual = ModoSkip.Ninguno;
     private Coroutine corrutinaHoldSkip;
     private bool estaManteniendoSkip = false;
+    private bool yaSaltoEnFaseActual = false;
     private bool saltandoAlMinijuego = false;
     private Coroutine corrutinaPrincipal;
     private Coroutine corrutinaTramoActual;
     private Coroutine corrutinaDialogoActual;
     private Coroutine corrutinaLuzCreciente;
+    private Coroutine corrutinaFundidoPostMinigame;
     private bool prologoCancelado = false;
+    private bool postMinigameCancelado = false;
     private bool cancelarDialogoEnCurso = false;
 
     // --- Banderas de estado de cada etapa de movimiento ---
@@ -92,10 +103,8 @@ public class Prologo : MonoBehaviour
 
         ResetearBanderasCoreografia();
 
-        if (canvaSkip != null) canvaSkip.SetActive(true);
-        if (barraProgresoSkip != null) barraProgresoSkip.fillAmount = 0f;
-
         ConfigurarEventosBotonSkip();
+        ActivarBotonSkip(ModoSkip.HaciaMinijuego);
         corrutinaPrincipal = StartCoroutine(SecuenciaPrologo());
     }
 
@@ -111,8 +120,10 @@ public class Prologo : MonoBehaviour
         pasoMcCorrioAlArbol = false;
         movimientoActivo = false;
         cancelarDialogoEnCurso = false;
+        postMinigameCancelado = false;
         corrutinaMovimientosBg = null;
         corrutinaLuzCreciente = null;
+        corrutinaFundidoPostMinigame = null;
         estaTemblando = false;
         corrutinaTemblar = null;
     }
@@ -138,7 +149,7 @@ public class Prologo : MonoBehaviour
     IEnumerator SecuenciaPrologo()
     {
         prologoCancelado = false;
-        if (canvaSkip != null) canvaSkip.SetActive(true);
+        ActivarBotonSkip(ModoSkip.HaciaMinijuego);
 
         corrutinaTramoActual = StartCoroutine(SecuenciaPrologoSkipeable());
         yield return corrutinaTramoActual;
@@ -183,9 +194,42 @@ public class Prologo : MonoBehaviour
         trigger.triggers.Add(entryExit);
     }
 
+    private void ActivarBotonSkip(ModoSkip nuevoModo)
+    {
+        modoSkipActual = nuevoModo;
+        yaSaltoEnFaseActual = false;
+        estaManteniendoSkip = false;
+
+        if (corrutinaHoldSkip != null)
+        {
+            StopCoroutine(corrutinaHoldSkip);
+            corrutinaHoldSkip = null;
+        }
+
+        if (barraProgresoSkip != null) barraProgresoSkip.fillAmount = 0f;
+        if (botonSkip != null) botonSkip.interactable = true;
+        if (canvaSkip != null) canvaSkip.SetActive(true);
+    }
+
+    private void DesactivarBotonSkip()
+    {
+        modoSkipActual = ModoSkip.Ninguno;
+        estaManteniendoSkip = false;
+
+        if (corrutinaHoldSkip != null)
+        {
+            StopCoroutine(corrutinaHoldSkip);
+            corrutinaHoldSkip = null;
+        }
+
+        if (barraProgresoSkip != null) barraProgresoSkip.fillAmount = 0f;
+        if (botonSkip != null) botonSkip.interactable = false;
+        if (canvaSkip != null) canvaSkip.SetActive(false);
+    }
+
     public void IniciarHoldSkip()
     {
-        if (saltandoAlMinijuego || estaManteniendoSkip) return;
+        if (modoSkipActual == ModoSkip.Ninguno || yaSaltoEnFaseActual || estaManteniendoSkip) return;
 
         estaManteniendoSkip = true;
         if (corrutinaHoldSkip != null) StopCoroutine(corrutinaHoldSkip);
@@ -194,7 +238,7 @@ public class Prologo : MonoBehaviour
 
     public void CancelarHoldSkip()
     {
-        if (saltandoAlMinijuego) return;
+        if (yaSaltoEnFaseActual) return;
 
         estaManteniendoSkip = false;
         if (corrutinaHoldSkip != null)
@@ -215,7 +259,7 @@ public class Prologo : MonoBehaviour
 
         while (timer < tiempoHoldSkip)
         {
-            if (!estaManteniendoSkip || saltandoAlMinijuego)
+            if (!estaManteniendoSkip || yaSaltoEnFaseActual || modoSkipActual == ModoSkip.Ninguno)
             {
                 if (barraProgresoSkip != null) barraProgresoSkip.fillAmount = 0f;
                 yield break;
@@ -231,18 +275,25 @@ public class Prologo : MonoBehaviour
         }
 
         if (barraProgresoSkip != null) barraProgresoSkip.fillAmount = 1f;
-        SaltarDirectamenteAlMinijuegoArbol();
+
+        if (modoSkipActual == ModoSkip.HaciaMinijuego)
+        {
+            SaltarDirectamenteAlMinijuegoArbol();
+        }
+        else if (modoSkipActual == ModoSkip.HaciaFinalPostMinijuego)
+        {
+            SaltarAlUltimoMensajeMc();
+        }
     }
 
     public void SaltarDirectamenteAlMinijuegoArbol()
     {
-        if (saltandoAlMinijuego) return;
+        if (yaSaltoEnFaseActual) return;
+        yaSaltoEnFaseActual = true;
         saltandoAlMinijuego = true;
         prologoCancelado = true;
         cancelarDialogoEnCurso = true;
-        estaManteniendoSkip = false;
 
-        if (corrutinaHoldSkip != null) { StopCoroutine(corrutinaHoldSkip); corrutinaHoldSkip = null; }
         if (corrutinaDialogoActual != null) { StopCoroutine(corrutinaDialogoActual); corrutinaDialogoActual = null; }
         if (corrutinaLuzCreciente != null) { StopCoroutine(corrutinaLuzCreciente); corrutinaLuzCreciente = null; }
         if (corrutinaTramoActual != null) { StopCoroutine(corrutinaTramoActual); corrutinaTramoActual = null; }
@@ -257,8 +308,7 @@ public class Prologo : MonoBehaviour
             corrutinaTemblar = null;
         }
 
-        if (botonSkip != null) botonSkip.interactable = false;
-        if (canvaSkip != null) canvaSkip.SetActive(false);
+        DesactivarBotonSkip();
 
         // Parar y ocultar textos al instante sin desactivar los Canvas
         LimpiarTodosLosTextos();
@@ -268,6 +318,29 @@ public class Prologo : MonoBehaviour
 
         // El movimiento en curso (movimientoActivo == true) no se detiene: terminará y encadenará el resto
         corrutinaPrincipal = StartCoroutine(SecuenciaMinijuegoYFinal(venimosDeSkip: true));
+    }
+
+    public void SaltarAlUltimoMensajeMc()
+    {
+        if (yaSaltoEnFaseActual) return;
+        yaSaltoEnFaseActual = true;
+        postMinigameCancelado = true;
+        cancelarDialogoEnCurso = true;
+
+        if (corrutinaDialogoActual != null) { StopCoroutine(corrutinaDialogoActual); corrutinaDialogoActual = null; }
+        if (corrutinaFundidoPostMinigame != null) { StopCoroutine(corrutinaFundidoPostMinigame); corrutinaFundidoPostMinigame = null; }
+        if (corrutinaTramoActual != null) { StopCoroutine(corrutinaTramoActual); corrutinaTramoActual = null; }
+        if (corrutinaPrincipal != null) { StopCoroutine(corrutinaPrincipal); corrutinaPrincipal = null; }
+
+        DesactivarBotonSkip();
+        LimpiarTodosLosTextos();
+
+        // Aseguramos que no quede ningún bloque de pantalla tapando la escena
+        if (cuadradoAmarillo != null) StartCoroutine(FundidoBloque(cuadradoAmarillo, 0f, 0f));
+        if (cuadradoNegro != null) StartCoroutine(FundidoBloque(cuadradoNegro, 0f, 0f));
+        if (cuadradoBlanco != null) StartCoroutine(FundidoBloque(cuadradoBlanco, 0f, 0f));
+
+        corrutinaPrincipal = StartCoroutine(SecuenciaFinalUltimoMensajeYActo1(venimosDeSkipPostMinigame: true));
     }
 
     private void LimpiarTodosLosTextos()
@@ -606,7 +679,7 @@ public class Prologo : MonoBehaviour
 
     private IEnumerator SecuenciaMinijuegoYFinal(bool venimosDeSkip)
     {
-        if (canvaSkip != null) canvaSkip.SetActive(false);
+        DesactivarBotonSkip();
 
         if (venimosDeSkip)
         {
@@ -685,19 +758,58 @@ public class Prologo : MonoBehaviour
 
         ToggleCamera();
         StartCoroutine(PulsoLuz(luzPostMinigame, 3f, 2f));
-        yield return StartCoroutine(FundidoBloque(cuadradoAmarillo, 0f, 1.5f));
+
+        // Reactivamos el botón de skip para saltar los diálogos post-minijuego hasta el último mensaje de MC
+        postMinigameCancelado = false;
+        ActivarBotonSkip(ModoSkip.HaciaFinalPostMinijuego);
+
+        corrutinaTramoActual = StartCoroutine(SecuenciaPostMinijuegoSkipeable());
+        yield return corrutinaTramoActual;
+        corrutinaTramoActual = null;
+
+        if (postMinigameCancelado) yield break;
+
+        corrutinaTramoActual = StartCoroutine(SecuenciaFinalUltimoMensajeYActo1(venimosDeSkipPostMinigame: false));
+        yield return corrutinaTramoActual;
+    }
+
+    private IEnumerator SecuenciaPostMinijuegoSkipeable()
+    {
+        corrutinaFundidoPostMinigame = StartCoroutine(FundidoBloque(cuadradoAmarillo, 0f, 1.5f));
+        yield return corrutinaFundidoPostMinigame;
+        corrutinaFundidoPostMinigame = null;
+        if (postMinigameCancelado) yield break;
 
         yield return Hablar(mc, CloseUp.Mc, false, 24); // mc [24]
+        if (postMinigameCancelado) yield break;
         yield return Hablar(ab, CloseUp.Ab, false, 14); // ab [14]
+        if (postMinigameCancelado) yield break;
         yield return Hablar(ab, CloseUp.Ab, false, 15); // ab [15]
+        if (postMinigameCancelado) yield break;
         yield return Hablar(mc, CloseUp.Mc, false, 25); // mc [25]
+        if (postMinigameCancelado) yield break;
         yield return Hablar(mc, CloseUp.Mc, false, 26); // mc [26]
+        if (postMinigameCancelado) yield break;
         yield return Hablar(mc, CloseUp.Mc, false, 27); // mc [27]
+        if (postMinigameCancelado) yield break;
 
-        animatorMc.BaseL();
+        if (animatorMc != null) animatorMc.BaseL();
 
         yield return Hablar(ab, CloseUp.Ab, false, 16); // ab [16]
-        yield return Hablar(mc, CloseUp.Mc, false, 28); // mc [28]
+    }
+
+    private IEnumerator SecuenciaFinalUltimoMensajeYActo1(bool venimosDeSkipPostMinigame)
+    {
+        DesactivarBotonSkip();
+
+        if (venimosDeSkipPostMinigame)
+        {
+            yield return null;
+        }
+
+        if (animatorMc != null) animatorMc.BaseL();
+
+        yield return Hablar(mc, CloseUp.Mc, false, 28); // mc [28] (último mensaje del mc)
 
         yield return LanzarMovimiento(AcercarMcAlAbueloParaIrse());
 
