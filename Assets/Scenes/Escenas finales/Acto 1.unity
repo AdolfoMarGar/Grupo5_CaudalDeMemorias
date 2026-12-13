@@ -755,7 +755,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &296861847
 Transform:
   m_ObjectHideFlags: 0
@@ -891,7 +891,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Npcs
   id: 4
   active: 1
-  textGroups: []
+  textGroups:
+  - lines:
+    - "\xBF...Mem? "
+  - lines:
+    - "\xA1\xBFQue yo-?! "
+  - lines:
+    - ...Un momento.
   selectedTextGroup: 0
   animarEscala: 1
   amplitudEscala: 0.03
@@ -2584,8 +2590,8 @@ Transform:
   m_GameObject: {fileID: 853175777}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -25.62, y: 2.04, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -25.641, y: 2.0765, z: 0}
+  m_LocalScale: {x: 1.1237, y: 1.1237, z: 1.1237}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 384277613}
@@ -3149,7 +3155,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1000286769
 Transform:
   m_ObjectHideFlags: 0
@@ -3159,8 +3165,8 @@ Transform:
   m_GameObject: {fileID: 1000286768}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -37.57, y: -1.91, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -37.595, y: -1.8114, z: 0}
+  m_LocalScale: {x: 1.221, y: 1.221, z: 1.221}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 384277613}
@@ -3199,7 +3205,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.11426544, y: -0.6850414}
+  m_Offset: {x: 0.052467346, y: -0.21124136}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -3209,7 +3215,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 4.155197, y: 4.0146523}
+  m_Size: {x: 2.4660006, y: 3.0670521}
   m_EdgeRadius: 0
 --- !u!212 &1000286771
 SpriteRenderer:
@@ -3288,6 +3294,21 @@ MonoBehaviour:
   textGroups:
   - lines:
     - Hm.
+  - lines:
+    - Habla.
+  - lines:
+    - 'Hola. Habla. '
+  - lines:
+    - '(No me pagan lo suficiente). '
+    - "Chavalita, mira arriba; esto es un bar. \xBFTe sirvo algo o me  dejas volver
+      a lo m\xEDo? "
+  - lines:
+    - "(J\xE9) "
+    - "Bueno, av\xEDsame si necesitas algo. J es mi nombre."
+  - lines:
+    - "No, \"jota\u201D porque me encanta ponerme a bailar."
+  - lines:
+    - No.
   selectedTextGroup: 0
   animarEscala: 1
   amplitudEscala: 0.03
@@ -3475,9 +3496,64 @@ MonoBehaviour:
     - "(Tambi\xE9n es verdad que hace a\xF1os que no nos vemos\u2026 Bah, Mem\xF2ria,
       \xBFen qu\xE9 est\xE1s pensando?)"
     - "(Supongo que tocar\xE1 hacerle caso y ya.)"
+  - lines:
+    - "Buenos d\xEDas, se\xF1or Ellut. "
+  - lines:
+    - "Es\u2026 grande, s\xED; aunque tambi\xE9n muy suya. No s\xE9. Creo que prefiero
+      el pueblo. "
+  - lines:
+    - "(Desde luego\u2026 El se\xF1or Ellut no ha cambiado nada.) "
+  - lines:
+    - "Bueno, disculpe, pero deber\xEDa ir-..."
+  - lines:
+    - "\u2026blablabla, y el caballo termin\xF3 siendo el padrino de su  primer hijo.
+      S\xED, ya me cont\xF3 esta historia. Perd\xF3neme, pero de  verdad que tengo
+      que irme. "
+  - lines:
+    - "Um\u2026 "
+  - lines:
+    - "\xBFBuenos\u2026 d\xEDas? "
+  - lines:
+    - "Ah-ha, buenas, s\xED\u2026 (ya pensaba que era de cart\xF3n-piedra) "
+  - lines:
+    - "\xA1Nada! Nada. Cosas m\xEDas. "
+    - "En fin, hm-jm. \xA1Buenos d\xEDas! Me llamo Mem\xF2ria. \xBFQui\xE9n es usted? "
+  - lines:
+    - "\xBF?"
+  - lines:
+    - "Bueno, nada, disculpe, si le he molestado. \xA1Una conversaci\xF3n interesant\xEDsima!
+      Pero me temo que me voy a tener que ir yendo\u2026 "
+  - lines:
+    - "\xBF...Perd\xF3n? "
+  - lines:
+    - "Ah, bueno. Es... ciertamente un mote. Creo. (\xA1Espero!) "
+    - "Y, le llaman as\xED porque\u2026 "
+  - lines:
+    - "Bueno, pues se quedar\xE1 en una historia para otro d\xEDa, \xBFno? "
+  - lines:
+    - "(Tierra, tr\xE1game). "
+  - lines:
+    - "\xBF? Hola a ti tambi\xE9n. "
+  - lines:
+    - "\xA1\xBF?! \xBFQu\xE9 hable qu\xE9 exactamente? "
+  - lines:
+    - '(Este tipo...) '
+    - "Servicio de diez, tan bueno que me he quedado sin ganas de  tomar nada, \xA1gracias! "
+  - lines:
+    - "Mem\xF2ria. "
+    - "Pero espera, \xBFJ? En plan, \xBFla letra? "
+  - lines:
+    - "Espera, \xBFde verdad? Y exactamente\u2026 "
+  - lines:
+    - "\xA1Lara! \xA1Qu\xE9 alegr\xEDa verte! "
+  - lines:
+    - "No te habr\xE1s olvidado ya de servidora, \xBFno? Al fin y al cabo, tu madre
+      dice que has estado preguntando por m\xED\u2026 jeje. "
+  - lines:
+    - "Pero cu\xE9ntame, \xBFqu\xE9 tal-"
   selectedTextGroup: 0
   animarEscala: 0
-  amplitudEscala: 0.07
+  amplitudEscala: 0.74
   velocidadEscala: 2
 --- !u!70 &1114281241
 CapsuleCollider2D:
@@ -3730,6 +3806,10 @@ MonoBehaviour:
   calleBarVista: 0
   entradoAlBarColores: 0
   habladoConMaiteInterior: 0
+  habladoConSrEllut: 0
+  habladoConElCepa: 0
+  habladoConJ: 0
+  habladoConLara: 0
   aljibePuebloVisto: 0
   mapaRecogido: 0
   enLaRuta: 0
@@ -3959,48 +4039,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 326528250}
     - target: {fileID: 1572988697074294171, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
-      propertyPath: Lens.OrthographicSize
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 1572988697074294171, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
       propertyPath: Target.TrackingTarget
       value: 
       objectReference: {fileID: 1114281248}
-    - target: {fileID: 1993799232765161223, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
+    - target: {fileID: 2175531367054780715, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 20.34
+      value: 137.9983
       objectReference: {fileID: 0}
-    - target: {fileID: 1993799232765161223, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
+    - target: {fileID: 2175531367054780715, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -5.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 1993799232765161223, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 1993799232765161223, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1993799232765161223, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1993799232765161223, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 1993799232765161223, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1993799232765161223, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1993799232765161223, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: -90
+      value: -5.204675
       objectReference: {fileID: 0}
     - target: {fileID: 2399006570647147836, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
       propertyPath: player
@@ -4014,29 +4062,25 @@ PrefabInstance:
       propertyPath: Target.TrackingTarget
       value: 
       objectReference: {fileID: 24584288}
+    - target: {fileID: 3326480015663573831, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -14.523078
+      objectReference: {fileID: 0}
+    - target: {fileID: 3326480015663573831, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -4.6132903
+      objectReference: {fileID: 0}
     - target: {fileID: 3500555125523763148, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
       propertyPath: Target.TrackingTarget
       value: 
       objectReference: {fileID: 24584288}
-    - target: {fileID: 3670019972994879615, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
+    - target: {fileID: 3908439820246485246, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -17.09
+      value: -47.901695
       objectReference: {fileID: 0}
-    - target: {fileID: 3670019972994879615, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
+    - target: {fileID: 3908439820246485246, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -5.67
-      objectReference: {fileID: 0}
-    - target: {fileID: 3670019972994879615, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 3670019972994879615, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 3670019972994879615, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 90
+      value: -5.204675
       objectReference: {fileID: 0}
     - target: {fileID: 3961180865928123110, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
       propertyPath: Target.TrackingTarget
@@ -4050,6 +4094,14 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 24584288}
+    - target: {fileID: 4743900851476071971, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 12.598306
+      objectReference: {fileID: 0}
+    - target: {fileID: 4743900851476071971, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -5.204675
+      objectReference: {fileID: 0}
     - target: {fileID: 5100123438006744646, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
       propertyPath: m_Name
       value: Escenarios
@@ -4067,6 +4119,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 24584288}
     - target: {fileID: 6118663624269064421, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
+      propertyPath: Priority.m_Value
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6118663624269064421, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
       propertyPath: Target.TrackingTarget
       value: 
       objectReference: {fileID: 24584288}
@@ -4081,6 +4137,14 @@ PrefabInstance:
     - target: {fileID: 6460067110845769104, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
       propertyPath: m_LocalPosition.y
       value: -4.6132903
+      objectReference: {fileID: 0}
+    - target: {fileID: 6770092335904406921, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -133.47168
+      objectReference: {fileID: 0}
+    - target: {fileID: 6770092335904406921, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -5.204675
       objectReference: {fileID: 0}
     - target: {fileID: 7040527436724028199, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4127,21 +4191,33 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 24584288}
     - target: {fileID: 7490462160078956764, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
+      propertyPath: Priority.m_Value
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7490462160078956764, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
       propertyPath: Target.TrackingTarget
       value: 
       objectReference: {fileID: 24584288}
+    - target: {fileID: 7925761250712168137, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 56.098305
+      objectReference: {fileID: 0}
+    - target: {fileID: 7925761250712168137, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -5.204675
+      objectReference: {fileID: 0}
+    - target: {fileID: 8258085613367677466, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 103.67692
+      objectReference: {fileID: 0}
+    - target: {fileID: 8258085613367677466, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -4.6132903
+      objectReference: {fileID: 0}
     - target: {fileID: 8372810541238343759, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
       propertyPath: Target.TrackingTarget
       value: 
       objectReference: {fileID: 24584288}
-    - target: {fileID: 8716543017170053474, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
-      propertyPath: lensObjetivo
-      value: 8.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8716543017170053474, guid: c3946929cddf03c45a25b71f511363c6, type: 3}
-      propertyPath: seguirAlturaJugadorEnPan
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5769,7 +5845,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Npcs
   id: 6
   active: 1
-  textGroups: []
+  textGroups:
+  - lines:
+    - "\xA1Oh-ho, que alguien me pellizque! \xBFMis ojos me enga\xF1an, o la chiquilla
+      m\xE1s revoltosa de la provincia ha decidido  reaparecer? "
+  - lines:
+    - "\xBFEh? Ah, s\xED. Buenos d\xEDas, y eso. Pero oye, cu\xE9ntame, \xBFqu\xE9
+      tal las cosas por la \u201Cgran ciudad\u201D? "
+  - lines:
+    - "Bueno, puede ser, s\xED, puede ser. En la ciudad pasan m\xE1s cosas,  \xA1pero
+      ojo!, tambi\xE9n es m\xE1s dif\xEDcil enterarse de ellas. No  sabr\xEDa decirte
+      si a m\xED personalmente me compensa, la verdad. "
+  - lines:
+    - "\xBFEh? Habla m\xE1s alto, chiquilla, que mis o\xEDdos ya no son lo que  eran.
+      Ay, \xA1ojal\xE1 volver treinta a\xF1os atr\xE1s! "
+  - lines:
+    - "En mi \xE9poca hab\xEDa tanta gente por aqu\xED que no hac\xEDa ni falta 
+      que me asomara para saber qu\xE9 pasaba por la zona. \xBFTe cont\xE9 la  an\xE9cdota
+      del caballo? Mira, un siete de julio, un joven entr\xF3  al pueblo\u2026 "
+  - lines:
+    - "\xBFEh? Ah, bueno. Supongo. Cu\xEDdate, chiquilla, y vuelve en alg\xFAn  momento
+      a contarme lo que has visto por ah\xED. O mejor, \xA1lo que  has o\xEDdo! \xA1J\xE1! "
   selectedTextGroup: 0
   animarEscala: 1
   amplitudEscala: 0.03
@@ -6086,8 +6182,8 @@ Transform:
   m_GameObject: {fileID: 2110597403}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.25, y: 0.35, z: 0}
-  m_LocalScale: {x: 1.2386, y: 1.2386, z: 1.2386}
+  m_LocalPosition: {x: 4.253, y: 0.38144, z: 0}
+  m_LocalScale: {x: 1.3809152, y: 1.3809152, z: 1.3809152}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 384277613}
@@ -6212,7 +6308,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Npcs
   id: 2
   active: 1
-  textGroups: []
+  textGroups:
+  - lines:
+    - '(...) '
+  - lines:
+    - '(...) '
+  - lines:
+    - '(...) '
+    - 'Buenas. '
+  - lines:
+    - "\xBF? "
+  - lines:
+    - "...Por qu\xE9. "
+  - lines:
+    - "\xBF?"
+  - lines:
+    - '...Cepa. '
+  - lines:
+    - "Me llaman\u2026 El Cepa. "
+  - lines:
+    - "A m\xED no me llama nadie. Pero me gusta. Cultivo. Mucho."
+  - lines:
+    - '(...) '
   selectedTextGroup: 0
   animarEscala: 1
   amplitudEscala: 0.03
