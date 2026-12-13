@@ -113,7 +113,61 @@ public class Acto1 : GameplayManager
     // =========================================================================
     // INTERACCIÓN DIRECTA DEL JUGADOR (CLICS EN NPCs, OBJETOS Y SALIDAS)
     // =========================================================================
+    private IEnumerator DesvanecerYDesactivarNpc(Npcs npc, float duracion = 0.8f)
+    {
+        if (npc == null) yield break;
 
+        // Desactivamos colliders al instante para evitar interacciones durante el desvanecimiento
+        Collider2D[] colliders = npc.GetComponentsInChildren<Collider2D>(true);
+        foreach (Collider2D col in colliders)
+        {
+            col.enabled = false;
+        }
+
+        SpriteRenderer[] renderers = npc.GetComponentsInChildren<SpriteRenderer>(true);
+        Color[] coloresOriginales = new Color[renderers.Length];
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            coloresOriginales[i] = renderers[i].color;
+        }
+
+        float tiempo = 0f;
+        while (tiempo < duracion)
+        {
+            tiempo += Time.deltaTime;
+            float t = Mathf.Clamp01(tiempo / duracion);
+
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                if (renderers[i] != null)
+                {
+                    Color c = coloresOriginales[i];
+                    renderers[i].color = new Color(c.r, c.g, c.b, Mathf.Lerp(c.a, 0f, t));
+                }
+            }
+            yield return null;
+        }
+
+        // Movemos el NPC fuera de plano un frame físico antes de desactivarlo
+        // para que Unity dispare OnTriggerExit2D limpiamente
+        npc.transform.position = new Vector3(9999f, 9999f, npc.transform.position.z);
+        yield return new WaitForFixedUpdate();
+
+        // Restauramos opacidad y colliders originales antes de ocultarlo por si se reutiliza en escena
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            if (renderers[i] != null)
+            {
+                renderers[i].color = coloresOriginales[i];
+            }
+        }
+        foreach (Collider2D col in colliders)
+        {
+            if (col != null) col.enabled = true;
+        }
+
+        npc.gameObject.SetActive(false);
+    }
     public override void ManejarInteractable(Interactable objetoClickeado)
     {
         if (!interactuable || objetoClickeado == null) return;
@@ -376,6 +430,7 @@ public class Acto1 : GameplayManager
 
     private IEnumerator Cinematica_CalleBar(Transform position, Transform position2 = null)
     {
+
         Debug.Log("[Acto1] Cinemática de Calle Bar iniciada.");
         calleBarVista = true;
         ActivarControlJugador(false);
@@ -432,6 +487,8 @@ public class Acto1 : GameplayManager
         yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 2);
         yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 3);
         yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 4);
+        yield return StartCoroutine(DesvanecerYDesactivarNpc(maite, 0.8f));
+
         yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 9);
         //aqui se me muestran textos de maite y memoria de posiciones mas hallá de la 9 de mc y de maite dentro del bar
         maite.gameObject.SetActive(false);
@@ -587,8 +644,9 @@ public class Acto1 : GameplayManager
         //if (extra != null) extra.SetSelectedTextGroup(4);
 
         // Fundido de salida de vuelta a la calle (desde la 11, que es la activa ahora)
-        yield return StartCoroutine(CambiarCamaraConFundido(11, 6));
         j.gameObject.SetActive(true);
+
+        yield return StartCoroutine(CambiarCamaraConFundido(11, 6));
         ActivarControlJugador(true);
     }
 
@@ -735,11 +793,11 @@ public class Acto1 : GameplayManager
         ActivarControlJugador(true);
     }
 
-    private IEnumerator MostrarTextoPlanoEnCanvas(string mensaje)
+    private IEnumerator MostrarTextoPlanoEnCanvas(string mensaje, bool gestionarControl = false)
     {
         if (textScreenPlano == null) yield break;
 
-        ActivarControlJugador(false);
+        if (gestionarControl) ActivarControlJugador(false);
 
         if (canvasPlano != null && !canvasPlano.gameObject.activeSelf)
         {
@@ -761,7 +819,7 @@ public class Acto1 : GameplayManager
         textScreenPlano.OnDialogosTerminados -= AlTerminar;
         textScreenPlano.OcultarTodo();
 
-        ActivarControlJugador(true);
+        if (gestionarControl) ActivarControlJugador(true);
     }
 
     private void EjecutarCambioCamara(int idExitTo, int idCamara, int idCamaraTo, Action alTerminar = null)
@@ -798,7 +856,7 @@ public class Acto1 : GameplayManager
     {
         Action alTerminar = null;
 
-        if ((id == 4 || id == 11 || id == 18) && !calleBarVista)
+        if ((id == 4 || id == 11 || id == 18) && habladoConAle && !calleBarVista)
         {
             Transform posDir = null;
             Transform posDir2 = null;
@@ -832,19 +890,20 @@ public class Acto1 : GameplayManager
         else if (id == 17) EjecutarCambioCamara(3, 7, 1);
         else if (id == 18) EjecutarCambioCamara(15, 8, 6, alTerminar);
         else if (id == 19)
-        {
-            if (!entradoAlBarColores)
-                StartCoroutine(Cinematica_EntrarBarColores());
-            else
-                //StartCoroutine(ConversacionExtraBar(GetNpc(8)));
-                StartCoroutine(MostrarTextoPlanoEnCanvas("Se escucha el ruido de varias voces en el bar, pero decides no entrar."));
-        }else if(id == 22)
-        {
-            yield return StartCoroutine(MostrarTextoPlanoEnCanvas("Ale y el Iaio siguen hablando..."));
-            yield return StartCoroutine(MostrarTextoPlanoEnCanvas("Les dejare tranquilos y buscare a alguien que pueda ayudarme."));
-
-        }
-        else if (id == 99)
+                {
+                    if (!entradoAlBarColores)
+                        StartCoroutine(Cinematica_EntrarBarColores());
+                    else
+                        StartCoroutine(MostrarTextoPlanoEnCanvas("Se escucha el ruido de varias voces en el bar, pero decides no entrar.", true));
+                }
+                else if (id == 22)
+                {
+                    ActivarControlJugador(false);
+                    yield return StartCoroutine(MostrarTextoPlanoEnCanvas("Ale y el Iaio siguen hablando..."));
+                    yield return StartCoroutine(MostrarTextoPlanoEnCanvas("Les dejare tranquilos y buscare a alguien que pueda ayudarme."));
+                    ActivarControlJugador(true);
+                }
+                else if (id == 99)
         {
             Debug.Log("[Acto1] Exit 22 activado: transición de escena pendiente.");
             // SceneManager.LoadScene("NombreEscena");
