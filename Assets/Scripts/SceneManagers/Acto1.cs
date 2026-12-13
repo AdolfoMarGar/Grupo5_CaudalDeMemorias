@@ -179,6 +179,49 @@ public class Acto1 : GameplayManager
         npc.gameObject.SetActive(false);
     }
 
+    private IEnumerator ActivarConFadeIn(GameObject objetivo, float duracion = 0.8f)
+    {
+        if (objetivo == null) yield break;
+
+        SpriteRenderer[] renderers = objetivo.GetComponentsInChildren<SpriteRenderer>(true);
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            if (renderers[i] != null)
+            {
+                Color c = renderers[i].color;
+                renderers[i].color = new Color(c.r, c.g, c.b, 0f);
+            }
+        }
+
+        objetivo.SetActive(true);
+
+        float tiempo = 0f;
+        while (tiempo < duracion)
+        {
+            tiempo += Time.deltaTime;
+            float t = Mathf.Clamp01(tiempo / duracion);
+
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                if (renderers[i] != null)
+                {
+                    Color c = renderers[i].color;
+                    renderers[i].color = new Color(c.r, c.g, c.b, Mathf.Lerp(0f, 1f, t));
+                }
+            }
+            yield return null;
+        }
+
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            if (renderers[i] != null)
+            {
+                Color c = renderers[i].color;
+                renderers[i].color = new Color(c.r, c.g, c.b, 1f);
+            }
+        }
+    }
+
     public override void ManejarInteractable(Interactable objetoClickeado)
     {
         if (!interactuable || objetoClickeado == null) return;
@@ -659,7 +702,7 @@ public class Acto1 : GameplayManager
         yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 9);
         //aqui se me muestran textos de maite y memoria de posiciones mas hallá de la 9 de mc y de maite dentro del bar
         maite.gameObject.SetActive(false);
-        exits[18].gameObject.SetActive(true); // Habilitamos la entrada del bar
+        yield return StartCoroutine(ActivarConFadeIn(exits[18].gameObject, 0.8f));
         //yield return StartCoroutine(Cinematica_EntrarBarColores());
 
         ActivarControlJugador(true);
