@@ -2182,7 +2182,7 @@ MonoBehaviour:
   perfectAngleWindow: 12
   goodAngleWindow: 25
   missPastAngle: 26
-  maxMisses: 5
+  maxMisses: 8
   wheelTransform: {fileID: 1327833111}
   approachRingTransform: {fileID: 410269061}
   bucketPrefab: {fileID: 8043131495597459877, guid: 899f8b9defabbcd47ab2435ec3270fcf, type: 3}
@@ -2327,8 +2327,8 @@ PrefabInstance:
         pulsando justo cuando cada cubo marcado pase por la zona superior. Cubos
         dorados: 1 toque. Cubos morados (x2): 2 toques r\xE1pidos.\n\n<color=#FFD166><b>CONTROLES</b></color>\nHaz
         clic o pulsa ESPACIO al ritmo de la noria y el anillo de aproximaci\xF3n.\n\n<color=#FF7B7B><b>DERROTA</b></color>\nSi
-        dejas escapar cubos, pulsas fuera de ritmo o tocas los cubos rojos sucios
-        (X) hasta acumular 5 fallos, pierdes la partida."
+        dejas escapar cubos o pulsas fuera de ritmo pierdes un 5% de agua, y si tocas
+        un cubo rojo sucio (X) pierdes un 10%. Si acumulas 8 fallos, pierdes la partida."
       objectReference: {fileID: 0}
     - target: {fileID: 5623848238077512069, guid: b2bb28f633347f64f98e55460761459e, type: 3}
       propertyPath: controlsText
@@ -2346,8 +2346,9 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5623848238077512069, guid: b2bb28f633347f64f98e55460761459e, type: 3}
       propertyPath: loseConditionText
-      value: Si dejas escapar cubos, pulsas fuera de ritmo o tocas los cubos rojos
-        sucios (X) hasta acumular 5 fallos, pierdes la partida.
+      value: Si dejas escapar cubos o pulsas fuera de ritmo pierdes un 5% de agua,
+        y si tocas un cubo rojo sucio (X) pierdes un 10%. Si acumulas 8 fallos, pierdes
+        la partida.
       objectReference: {fileID: 0}
     - target: {fileID: 7424546274064155057, guid: b2bb28f633347f64f98e55460761459e, type: 3}
       propertyPath: m_text

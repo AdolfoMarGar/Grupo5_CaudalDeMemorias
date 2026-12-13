@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b4e82a1a918478b4fa1f75ceb3ca00dc
+guid: 5d70a39fc4cce9c4bbdbb3731368abb8
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4829429710921193066
-    second: ALJIBE1_bg_0
+      213: -7261119779239163649
+    second: cuboNOT_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,9 +46,9 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ALJIBE1_bg_0
+      name: cuboNOT_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 900
-        height: 1080
+        x: 20
+        y: 16
+        width: 467
+        height: 445
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a66dc231cb4950340800000000000000
-      internalID: 4829429710921193066
+      spriteID: ff803e628025b3b90800000000000000
+      internalID: -7261119779239163649
       vertices: []
       indices: 
       edges: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ALJIBE1_bg_0: 4829429710921193066
+      cuboNOT_0: -7261119779239163649
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
