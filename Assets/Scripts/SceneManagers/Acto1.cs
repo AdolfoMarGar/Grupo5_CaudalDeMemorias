@@ -280,9 +280,20 @@ public class Acto1 : GameplayManager
             int closeUpExtra = ObtenerCloseUpNpc(8);
 
             yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 5);
-            yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 1);
-            yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 2);
-            yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 3);
+            var grupos = extra.GetTextGroups();
+            for (int i = 1; i <= 3 && i < grupos.Count; i++)
+            {
+                foreach (string linea in grupos[i].lines)
+                {
+                    if (!string.IsNullOrWhiteSpace(linea))
+                    {
+                        yield return StartCoroutine(MostrarTextoPlanoEnCanvas(linea));
+                    }
+                }
+            }
+            //yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 1);
+            //yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 2);
+            //yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 3);
             yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 6);
 
             extra.SetSelectedTextGroup(4);
@@ -601,9 +612,20 @@ public class Acto1 : GameplayManager
         yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 5);
 
         // Cortes directos en el interior (sin fundido)
-        yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 1);
-        yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 2);
-        yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 3);
+        var grupos = extra.GetTextGroups();
+        for (int i = 1; i <= 3 && i < grupos.Count; i++)
+        {
+            foreach (string linea in grupos[i].lines)
+            {
+                if (!string.IsNullOrWhiteSpace(linea))
+                {
+                    yield return StartCoroutine(MostrarTextoPlanoEnCanvas(linea));
+                }
+            }
+        }
+        //yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 1);
+        //yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 2);
+        //yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 3);
         yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 6);
 
         yield return HablarEnCanvas(memoria, textScreenMcAb, closeUpMemoria, 10);
