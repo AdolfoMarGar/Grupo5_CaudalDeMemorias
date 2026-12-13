@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b7dfa462deeb2f141b3c3c6db6d62cd3
+guid: ceca0d40787f248499e85f791767ca17
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8492046020669927577
-    second: bc calleagua_0
+      213: -4186046311011499172
+    second: bar 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -48,7 +48,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 0
+  spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 150
@@ -113,12 +113,12 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: bc calleagua_0
+      name: bar 1_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 6000
+        width: 4409
         height: 2480
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 76f03b11321362a80800000000000000
-      internalID: -8492046020669927577
+      spriteID: c5343da0f0d28e5c0800000000000000
+      internalID: -4186046311011499172
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      bc calleagua_0: -8492046020669927577
+      bar 1_0: -4186046311011499172
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

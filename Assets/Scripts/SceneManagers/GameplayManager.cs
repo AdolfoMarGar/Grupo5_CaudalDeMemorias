@@ -71,14 +71,14 @@ public class GameplayManager : MonoBehaviour
             Debug.LogError("¡No se encontró PlayerInteractable en la escena!");
         }
         //ponemos min y max scale del escenario actual al player depth scaling
-        if (playerMovementScript != null && scenarios.Count > 0)//el id 0 es el del puente
-        {
-            playerMovementScript.SetScaleValue(scenarios[0].maxScale, scenarios[0].minScale);
-        }
-        else
-        {
-            Debug.LogError("No se pudo establecer el valor de escala en PlayerDepthScaling. Asegúrate de que PlayerMovement y Scenarios estén correctamente asignados.");
-        }
+        //if (playerMovementScript != null && scenarios.Count > 0)//el id 0 es el del puente
+        //{
+        //    playerMovementScript.SetScaleValue(scenarios[0].maxScale, scenarios[0].minScale);
+        //}
+        //else
+        //{
+        //    Debug.LogError("No se pudo establecer el valor de escala en PlayerDepthScaling. Asegúrate de que PlayerMovement y Scenarios estén correctamente asignados.");
+        //}
 
 
         RegistrarInteractables();
@@ -160,5 +160,24 @@ public class GameplayManager : MonoBehaviour
         cameras[idCamara - 1].Priority.Value -= 1;
         cameras[idCamaraTo - 1].Priority.Value += 1;
 
+    }
+    public void CambiarPrioridadCamara(int idCamara, int idCamaraTo)
+    {
+        if (cameras == null || idCamara < 1 || idCamara > cameras.Count || idCamaraTo < 1 || idCamaraTo > cameras.Count)
+        {
+            Debug.LogWarning($"[GameplayManager] Índices de cámara fuera de rango: {idCamara} -> {idCamaraTo}");
+            return;
+        }
+
+        var camActual = cameras[idCamara - 1];
+        var camDestino = cameras[idCamaraTo - 1];
+
+        if (!camDestino.gameObject.activeSelf)
+            camDestino.gameObject.SetActive(true);
+
+        camActual.Priority = 0;
+        camDestino.Priority = 1;
+
+        Debug.Log($"[Camara] Bajada '{camActual.name}' (0) -> Subida '{camDestino.name}' (1)");
     }
 }

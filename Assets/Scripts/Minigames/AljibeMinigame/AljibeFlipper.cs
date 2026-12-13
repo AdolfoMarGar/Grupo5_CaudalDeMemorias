@@ -4,17 +4,14 @@ using UnityEngine.InputSystem;
 public class AljibeFlipper : MonoBehaviour
 {
     [SerializeField] private bool isRightFlipper;
-    [SerializeField] private float restAngle = -38f;
-    [SerializeField] private float activeAngle = 36f;
-    [SerializeField] private float flipSpeed = 1280f;
-    [SerializeField] private float returnSpeed = 760f;
-    [SerializeField] private float apexHoldDuration = 0.06f;
-    [SerializeField] private float swingCooldown = 0.22f;
+    [SerializeField] private float restAngle = 0f;
+    [SerializeField] private float activeAngle = 56f;
+    [SerializeField] private float flipSpeed = 1220f;
+    [SerializeField] private float returnSpeed = 920f;
 
     private Rigidbody2D rb;
-    private bool isSwingingUp;
-    private float apexHoldTimer;
-    private float cooldownTimer;
+    private bool pointerHeld;
+    private bool keyHeld;
 
     public bool IsRightFlipper
     {
@@ -34,6 +31,7 @@ public class AljibeFlipper : MonoBehaviour
         set => activeAngle = value;
     }
 
+    public bool IsOpen { get; private set; }
     public bool IsActivelySwinging { get; private set; }
 
     private void Awake()
@@ -50,68 +48,50 @@ public class AljibeFlipper : MonoBehaviour
 
     public void SetPressed(bool pressed)
     {
-        if (Time.timeScale == 0f || MinigameTutorialOverlay.IsInputBlocked) return;
-        if (pressed)
+        if (Time.timeScale == 0f || MinigameTutorialOverlay.IsInputBlocked)
         {
-            TriggerSwing();
+            pointerHeld = false;
+            return;
         }
-    }
-
-    private void TriggerSwing()
-    {
-        if (isSwingingUp || cooldownTimer > 0f) return;
-
-        isSwingingUp = true;
-        apexHoldTimer = apexHoldDuration;
-        cooldownTimer = swingCooldown;
+        pointerHeld = pressed;
     }
 
     private void Update()
     {
-        if (Time.timeScale == 0f || MinigameTutorialOverlay.IsInputBlocked) return;
-
-        if (cooldownTimer > 0f)
+        if (Time.timeScale == 0f || MinigameTutorialOverlay.IsInputBlocked)
         {
-            cooldownTimer = Mathf.Max(0f, cooldownTimer - Time.deltaTime);
+            keyHeld = false;
+            return;
         }
 
         Keyboard kb = Keyboard.current;
-        if (kb == null) return;
-
-        bool keyDown = isRightFlipper
-            ? (kb.dKey.wasPressedThisFrame || kb.rightArrowKey.wasPressedThisFrame)
-            : (kb.aKey.wasPressedThisFrame || kb.leftArrowKey.wasPressedThisFrame);
-
-        if (keyDown)
+        if (kb == null)
         {
-            TriggerSwing();
+            keyHeld = false;
+            return;
         }
+
+        keyHeld = isRightFlipper
+            ? (kb.dKey.isPressed || kb.rightArrowKey.isPressed)
+            : (kb.aKey.isPressed || kb.leftArrowKey.isPressed);
     }
 
     private void FixedUpdate()
     {
         if (rb == null) return;
 
-        if (isSwingingUp)
-        {
-            float nextAngle = Mathf.MoveTowardsAngle(rb.rotation, activeAngle, flipSpeed * Time.fixedDeltaTime);
-            rb.MoveRotation(nextAngle);
+        bool wantOpen = pointerHeld || keyHeld;
+        float target = wantOpen ? activeAngle : restAngle;
+        float speed = wantOpen ? flipSpeed : returnSpeed;
 
-            if (Mathf.Abs(Mathf.DeltaAngle(nextAngle, activeAngle)) < 1.5f)
-            {
-                apexHoldTimer -= Time.fixedDeltaTime;
-                if (apexHoldTimer <= 0f)
-                {
-                    isSwingingUp = false;
-                }
-            }
-        }
-        else
-        {
-            float nextAngle = Mathf.MoveTowardsAngle(rb.rotation, restAngle, returnSpeed * Time.fixedDeltaTime);
-            rb.MoveRotation(nextAngle);
-        }
+        float currentAngle = rb.rotation;
+        float nextAngle = Mathf.MoveTowardsAngle(currentAngle, target, speed * Time.fixedDeltaTime);
+        rb.MoveRotation(nextAngle);
 
-        IsActivelySwinging = isSwingingUp && apexHoldTimer >= apexHoldDuration * 0.5f;
+        float distFromRest = Mathf.Abs(Mathf.DeltaAngle(nextAngle, restAngle));
+        float distToActive = Mathf.Abs(Mathf.DeltaAngle(currentAngle, activeAngle));
+
+        IsOpen = distFromRest > 14f;
+        IsActivelySwinging = wantOpen && distToActive > 3f;
     }
 }

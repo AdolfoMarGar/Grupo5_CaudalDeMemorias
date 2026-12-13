@@ -416,9 +416,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AljibeFishingHook
   swingMaxAngle: 66
   swingSpeed: 1.9
-  extendSpeed: 9.5
-  emptyRetractSpeed: 12
-  baseRetractSpeed: 7.5
+  extendSpeed: 10.5
+  emptyRetractSpeed: 13.5
+  baseRetractSpeed: 8.5
   maxLineLength: 9.5
   minX: -4.15
   maxX: 4.15
@@ -1592,23 +1592,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85218afdb245ef64186cfc98492394de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Aljibe3GameController
-  targetScore: 200
-  timeLimit: 60
-  freezeDuration: 5
-  speedBoostDuration: 6
+  timeLimit: 42
+  coinTimeBonus: 5
+  speedBoostDuration: 5.5
   speedBoostMultiplier: 1.75
-  slowDebuffDuration: 5
-  slowDebuffMultiplier: 0.55
-  hazardTimePenalty: 4
-  initialItemCount: 12
-  initialHazardCount: 2
-  bonusSpawnInterval: 9
+  slowDebuffDuration: 3.5
+  slowDebuffMultiplier: 0.6
+  hazardTimePenalty: 2
   fishingHook: {fileID: 103429431}
   leafPrefab: {fileID: 801040449506366789, guid: 3299efc9119cb604f8d254332a329a98, type: 3}
   trashPrefab: {fileID: 7171747724608877750, guid: 13d598e37a17dea46891db6bad807c00, type: 3}
   coinPrefab: {fileID: 4654954125282136110, guid: 0ac79dbf329b55646b422b66f4fe31ec, type: 3}
-  bonusFreezePrefab: {fileID: 7762227655266674954, guid: feada977c733c2546a7391bbc2fccf65, type: 3}
-  bonusSpeedPrefab: {fileID: 419071245542954418, guid: d86ac935132072947b0258d137a443a1, type: 3}
   hazardSlowPrefab: {fileID: 6006028908627985908, guid: 7f2d2fca6cb51e84397809460ab1b745, type: 3}
   hazardTimePrefab: {fileID: 3998534457757217940, guid: 80d20ae3c02ae3644825d1af3dd9a47b, type: 3}
   trashSprites:
@@ -4276,12 +4270,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3661527507663113120, guid: b2bb28f633347f64f98e55460761459e, type: 3}
       propertyPath: m_text
-      value: "<color=#FFD166><b>C\xD3MO JUGAR</b></color>\nAlcanza 200 puntos en
-        60 segundos pescando algas (+5), basura (+10), monedas de deseos (+20 a +40,
-        +2s y x2 en la siguiente captura) y bonificadores de tiempo o velocidad.\n\n<color=#FFD166><b>CONTROLES</b></color>\nHaz
+      value: "<color=#FFD166><b>C\xD3MO JUGAR</b></color>\nPesca todas las latas,
+        conservas, algas y pesetas del pozo antes de que se acabe el tiempo. Cada
+        peseta te da +5s y Ca\xF1a Veloz durante 5.5s.\n\n<color=#FFD166><b>CONTROLES</b></color>\nHaz
         clic o pulsa ESPACIO cuando el gancho apunte al objeto que quieras recoger.\n\n<color=#FF7B7B><b>DERROTA</b></color>\nSi
-        el reloj llega a 0 antes de alcanzar los 200 puntos, pierdes. Evita las trampas
-        que restan puntos, tiempo o frenan la ca\xF1a."
+        el reloj llega a 0 y todav\xEDa quedan objetos por sacar, pierdes. Evita
+        el musgo espeso (frena la ca\xF1a) y las rocas (pesan mucho y restan 2s)."
       objectReference: {fileID: 0}
     - target: {fileID: 5623848238077512069, guid: b2bb28f633347f64f98e55460761459e, type: 3}
       propertyPath: controlsText
@@ -4290,9 +4284,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5623848238077512069, guid: b2bb28f633347f64f98e55460761459e, type: 3}
       propertyPath: howToPlayText
-      value: Alcanza 200 puntos en 60 segundos pescando algas (+5), basura (+10),
-        monedas de deseos (+20 a +40, +2s y x2 en la siguiente captura) y bonificadores
-        de tiempo o velocidad.
+      value: "Pesca todas las latas, conservas, algas y pesetas del pozo antes de
+        que se acabe el tiempo. Cada peseta te da +5s y Ca\xF1a Veloz durante 5.5s."
       objectReference: {fileID: 0}
     - target: {fileID: 5623848238077512069, guid: b2bb28f633347f64f98e55460761459e, type: 3}
       propertyPath: minigameTitle
@@ -4300,8 +4293,9 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5623848238077512069, guid: b2bb28f633347f64f98e55460761459e, type: 3}
       propertyPath: loseConditionText
-      value: "Si el reloj llega a 0 antes de alcanzar los 200 puntos, pierdes. Evita
-        las trampas que restan puntos, tiempo o frenan la ca\xF1a."
+      value: "Si el reloj llega a 0 y todav\xEDa quedan objetos por sacar, pierdes.
+        Evita el musgo espeso (frena la ca\xF1a) y las rocas (pesan mucho y restan
+        2s)."
       objectReference: {fileID: 0}
     - target: {fileID: 7424546274064155057, guid: b2bb28f633347f64f98e55460761459e, type: 3}
       propertyPath: m_text
@@ -4313,7 +4307,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9096055325657336054, guid: b2bb28f633347f64f98e55460761459e, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

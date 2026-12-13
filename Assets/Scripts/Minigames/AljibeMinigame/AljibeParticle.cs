@@ -9,18 +9,20 @@ public enum AljibeParticleType
 public class AljibeParticle : MonoBehaviour
 {
     [SerializeField] private AljibeParticleType particleType = AljibeParticleType.Trash;
-    [SerializeField] private int maxHitsToBreak = 2;
+    [SerializeField] private int maxHitsToBreak = 3;
     [SerializeField] private int contaminationValue = 1;
-    [SerializeField] private float fillReward = 5f;
-    [SerializeField] private float maxBounceSpeed = 11.5f;
-    [SerializeField] private float flowSpeed = 2.85f;
-    [SerializeField] private float swayAmplitude = 0.45f;
+    [SerializeField] private float fillReward = 2f;
+    [SerializeField] private float maxBounceSpeed = 12f;
+    [SerializeField] private float flowSpeed = 2.65f;
+    [SerializeField] private float swayAmplitude = 0.42f;
     [SerializeField] private float swayFrequency = 1.6f;
-    [SerializeField] private float swatRecoveryTime = 0.55f;
+    [SerializeField] private float swatRecoveryTime = 0.65f;
 
     private int hitCount;
     private float lastHitTime = -1f;
     private float swatTimer;
+    private float entryTimer;
+    private float entryPushX;
     private bool wasSwatted;
     private bool resolved;
     private float swayPhase;
@@ -44,6 +46,7 @@ public class AljibeParticle : MonoBehaviour
 
     public int ContaminationValue => contaminationValue;
     public float FillReward => fillReward;
+    public bool WasSwatted => wasSwatted;
     public bool IsResolved => resolved;
 
     private void Awake()
@@ -61,7 +64,8 @@ public class AljibeParticle : MonoBehaviour
         float swayAmp,
         int hitsToBreak,
         int contamination,
-        float reward)
+        float reward,
+        float initialPushX)
     {
         gameController = controller;
         particleType = AljibeParticleType.Trash;
@@ -69,7 +73,9 @@ public class AljibeParticle : MonoBehaviour
         swayAmplitude = swayAmp;
         maxHitsToBreak = Mathf.Max(1, hitsToBreak);
         contaminationValue = Mathf.Max(1, contamination);
-        fillReward = Mathf.Max(1f, reward);
+        fillReward = Mathf.Max(0.5f, reward);
+        entryPushX = initialPushX;
+        entryTimer = Mathf.Abs(initialPushX) > 0.01f ? 0.55f : 0f;
         swayPhase = Random.Range(0f, Mathf.PI * 2f);
         spinSpeed = Random.Range(-45f, 45f);
         transform.localScale = Vector3.one * scale;
@@ -112,8 +118,18 @@ public class AljibeParticle : MonoBehaviour
         }
 
         float targetVx = Mathf.Cos(Time.time * swayFrequency + swayPhase) * swayAmplitude;
+        if (entryTimer > 0f)
+        {
+            entryTimer -= Time.fixedDeltaTime;
+            targetVx = entryPushX;
+        }
+        else if (Mathf.Abs(transform.position.x) > 3.15f)
+        {
+            targetVx = -Mathf.Sign(transform.position.x) * 1.15f;
+        }
+
         float targetVy = -flowSpeed;
-        rb.linearVelocity = Vector2.Lerp(rb.linearVelocity, new Vector2(targetVx, targetVy), 6f * Time.fixedDeltaTime);
+        rb.linearVelocity = Vector2.Lerp(rb.linearVelocity, new Vector2(targetVx, targetVy), 5.5f * Time.fixedDeltaTime);
         rb.angularVelocity = spinSpeed;
     }
 
@@ -122,7 +138,7 @@ public class AljibeParticle : MonoBehaviour
         if (resolved) return;
 
         Vector3 pos = transform.position;
-        if (wasSwatted && (pos.y > 5.0f || Mathf.Abs(pos.x) > 4.35f))
+        if (wasSwatted && (pos.y > 5.2f || Mathf.Abs(pos.x) > 4.6f))
         {
             if (TryMarkResolved() && gameController != null)
             {
@@ -140,45 +156,38 @@ public class AljibeParticle : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        HandleFlipperContact(collision);
+    }
+
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        HandleFlipperContact(collision);
+    }
+
+    private void HandleFlipperContact(Collision2D collision)
+    {
         if (resolved) return;
 
         AljibeFlipper flipper = collision.collider.GetComponentInParent<AljibeFlipper>();
-        if (flipper == null) return;
+        if (flipper == null || !flipper.IsActivelySwinging) return;
 
-        if (!flipper.IsActivelySwinging)
-        {
-            if (rb != null)
-            {
-                float centerDir = transform.position.x >= 0f ? -1f : 1f;
-                rb.linearVelocity = new Vector2(centerDir * 1.4f, -flowSpeed);
-            }
-            return;
-        }
+        if (Time.time - lastHitTime < 0.15f) return;
 
+        lastHitTime = Time.time;
         wasSwatted = true;
         swatTimer = swatRecoveryTime;
+        hitCount++;
 
         if (rb != null)
         {
-            float side = Mathf.Abs(transform.position.x) > 0.15f
-                ? Mathf.Sign(transform.position.x)
-                : (Random.value < 0.5f ? -1f : 1f);
-            Vector2 vel = rb.linearVelocity;
-            if (vel.y < 7.8f)
+            float aimToBasketX = Mathf.Clamp(-transform.position.x * 0.85f + Random.Range(-1.1f, 1.1f), -3.2f, 3.2f);
+            Vector2 launchVel = new Vector2(aimToBasketX, Random.Range(9.2f, 11.4f));
+            if (launchVel.magnitude > maxBounceSpeed)
             {
-                vel = new Vector2(side * Random.Range(2.4f, 4.4f), Random.Range(7.8f, 10.0f));
+                launchVel = launchVel.normalized * maxBounceSpeed;
             }
-            if (vel.magnitude > maxBounceSpeed)
-            {
-                vel = vel.normalized * maxBounceSpeed;
-            }
-            rb.linearVelocity = vel;
+            rb.linearVelocity = launchVel;
         }
-
-        if (Time.time - lastHitTime < 0.08f) return;
-
-        lastHitTime = Time.time;
-        hitCount++;
 
         if (hitCount >= maxHitsToBreak)
         {
@@ -190,11 +199,11 @@ public class AljibeParticle : MonoBehaviour
             return;
         }
 
-        float scaleFactor = 1f - (hitCount * 0.14f);
+        float scaleFactor = 1f - (hitCount * 0.12f);
         transform.localScale = initialScale * scaleFactor;
         if (spriteRenderer != null)
         {
-            spriteRenderer.color = Color.Lerp(Color.white, new Color(1f, 0.6f, 0.4f, 1f), (float)hitCount / maxHitsToBreak);
+            spriteRenderer.color = Color.Lerp(Color.white, new Color(1f, 0.55f, 0.35f, 1f), (float)hitCount / maxHitsToBreak);
         }
     }
 }

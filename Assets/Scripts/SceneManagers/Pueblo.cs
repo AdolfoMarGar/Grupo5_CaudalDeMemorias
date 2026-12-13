@@ -40,6 +40,7 @@ public class Pueblo : GameplayManager
         Debug.Log("Manejando interactuable: " + objetoClickeado.name);
         if (objetoClickeado is Npcs npc)
         {
+            //ids npc:1=ale, 2=cepa 3=J 4 =lara 5 =Maite 6 =ellut 7 = extras 0 =player
             if (!TieneTextoValido(npc))
             {
                 Debug.LogWarning($"El NPC {npc.name} (ID: {npc.GetId()}) no tiene texto asignado en el grupo seleccionado.");

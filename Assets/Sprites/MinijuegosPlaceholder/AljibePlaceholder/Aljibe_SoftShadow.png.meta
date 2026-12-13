@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 5540a61f82f236a4d9d0695f1aede916
+guid: 233fd9d7c4300474cae6051944d83d9d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2150394787444143111
-    second: bc aljibe_0
+      213: -8484124538189833376
+    second: Aljibe_SoftShadow_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -48,10 +48,10 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 0
+  spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 150
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -96,30 +96,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: bc aljibe_0
+      name: Aljibe_SoftShadow_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 8818
-        height: 2480
+        x: 2
+        y: 2
+        width: 124
+        height: 60
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9fb4a8785534822e0800000000000000
-      internalID: -2150394787444143111
+      spriteID: 06b150feea5524a80800000000000000
+      internalID: -8484124538189833376
       vertices: []
       indices: 
       edges: []
@@ -148,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      bc aljibe_0: -2150394787444143111
+      Aljibe_SoftShadow_0: -8484124538189833376
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
