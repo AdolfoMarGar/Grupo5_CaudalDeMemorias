@@ -128,17 +128,17 @@ public class Acto1 : GameplayManager
 
             if (id == 1) // ALE
             {
-                StartCoroutine(ConversacionAle(npc));
+                //StartCoroutine(ConversacionAle(npc));
                 return;
             }
             if (id == 5) // MAITE
             {
-                StartCoroutine(ConversacionMaite(npc));
+                //StartCoroutine(ConversacionMaite(npc));
                 return;
             }
             if (id == 8) // EXTRAS / PATRONES DEL BAR
             {
-                StartCoroutine(ConversacionExtraBar(npc));
+                //StartCoroutine(ConversacionExtraBar(npc));
                 return;
             }
 
@@ -188,8 +188,6 @@ public class Acto1 : GameplayManager
         if (objetoClickeado is Exits exit)
         {
             int exitId = exit.GetId();
-
-            // TODO: Descomentar cuando estén montadas las salidas de La Ruta y poner sus IDs reales
             /*
             if (exitId == 99) // Salida hacia La Ruta
             {
@@ -218,7 +216,7 @@ public class Acto1 : GameplayManager
             */
 
             if (sonidoExit != null) sonidoExit.ReproducirUnaVez();
-            ProcesarSalidasNormales(exitId);
+            StartCoroutine(ProcesarSalidasNormales(exitId));
         }
     }
 
@@ -266,115 +264,8 @@ public class Acto1 : GameplayManager
         ActivarControlJugador(true);
     }
 
-    private IEnumerator ConversacionExtraBar(Npcs extra)
-    {
-        ActivarControlJugador(false);
-        if (sonidoNpc != null) sonidoNpc.ReproducirUnaVez();
+    
 
-        Npcs maite = GetNpc(5);
-
-        if (calleBarVista && !entradoAlBarColores && !habladoConMaiteInterior)
-        {
-            entradoAlBarColores = true;
-            int closeUpMaite = ObtenerCloseUpNpc(5);
-            int closeUpExtra = ObtenerCloseUpNpc(8);
-
-            yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 5);
-            var grupos = extra.GetTextGroups();
-            for (int i = 1; i <= 3 && i < grupos.Count; i++)
-            {
-                foreach (string linea in grupos[i].lines)
-                {
-                    if (!string.IsNullOrWhiteSpace(linea))
-                    {
-                        yield return StartCoroutine(MostrarTextoPlanoEnCanvas(linea));
-                    }
-                }
-            }
-            //yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 1);
-            //yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 2);
-            //yield return HablarEnCanvas(extra, textScreen, closeUpExtra, 3);
-            yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 6);
-
-            extra.SetSelectedTextGroup(4);
-        }
-        else
-        {
-            yield return HablarEnCanvas(extra, textScreen, ObtenerCloseUpNpc(8), null);
-        }
-
-        ActivarControlJugador(true);
-    }
-
-    private IEnumerator ConversacionMaite(Npcs maite)
-    {
-        ActivarControlJugador(false);
-        if (sonidoNpc != null) sonidoNpc.ReproducirUnaVez();
-
-        Npcs memoria = GetNpc(0);
-        Npcs j = GetNpc(3);
-        int closeUpMaite = ObtenerCloseUpNpc(5);
-
-        if (calleBarVista && !habladoConMaiteInterior)
-        {
-            habladoConMaiteInterior = true;
-
-            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 10);
-            yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 7);
-            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 11);
-            yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 8);
-            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 12);
-            yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 9);
-            yield return HablarEnCanvas(j, textScreen, ObtenerCloseUpNpc(3), 1);
-
-            yield return StartCoroutine(FundidoBloque(cuadradoNegro, 1f, 0.4f));
-            // TODO: Mover posiciones a la Esquina de Juego si procede
-            yield return StartCoroutine(FundidoBloque(cuadradoNegro, 0f, 0.4f));
-
-            yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 10);
-            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 13);
-            yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 11);
-            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 14);
-            yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 12);
-            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 15);
-            yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 13);
-            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 16);
-            yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 14);
-            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 17);
-            yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 15);
-            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 18);
-            yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 16);
-            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 19);
-            yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 17);
-            yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 18);
-            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 20);
-            yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 19);
-            yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 20);
-            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 21);
-            yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 21);
-
-            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 22);
-            yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 22);
-            yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 23);
-            yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 24);
-            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 23);
-            yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 25);
-            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 24);
-            yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 26);
-            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 25);
-            yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 26);
-
-            maite.SetSelectedTextGroup(27);
-            if (memoria != null) memoria.SetSelectedTextGroup(27);
-            if (j != null) j.SetSelectedTextGroup(2);
-        }
-        else
-        {
-            yield return HablarEnCanvas(maite, textScreen, closeUpMaite, null);
-        }
-
-        ActivarControlJugador(true);
-    }
 
     // =========================================================================
     // INTERACCIONES CON ALJIBES Y MAPA (SceneObject Nulleables)
@@ -525,11 +416,24 @@ public class Acto1 : GameplayManager
         yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 7);
         yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 1);
         yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 8);
-        yield return HablarEnCanvas(extra, textScreen, ObtenerCloseUpNpc(8), 0);
+
+        var grupos = extra.GetTextGroups();
+        
+            foreach (string linea in grupos[0].lines)
+            {
+                if (!string.IsNullOrWhiteSpace(linea))
+                {
+                    yield return StartCoroutine(MostrarTextoPlanoEnCanvas(linea));
+                }
+            }
+        
+        //yield return HablarEnCanvas(extra, textScreen, ObtenerCloseUpNpc(8), 0);
+
         yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 2);
         yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 3);
         yield return HablarEnCanvas(maite, textScreen, closeUpMaite, 4);
         yield return HablarEnCanvas(memoria, textScreenMcAb, 0, 9);
+        //aqui se me muestran textos de maite y memoria de posiciones mas hallá de la 9 de mc y de maite dentro del bar
         maite.gameObject.SetActive(false);
         exits[18].gameObject.SetActive(true); // Habilitamos la entrada del bar
         //yield return StartCoroutine(Cinematica_EntrarBarColores());
@@ -594,6 +498,7 @@ public class Acto1 : GameplayManager
 
     private IEnumerator Cinematica_EntrarBarColores()
     {
+        Debug.Log("[Acto1] Cinemática de entrada al Bar Colores iniciada.");
         entradoAlBarColores = true;
         ActivarControlJugador(false);
 
@@ -683,7 +588,7 @@ public class Acto1 : GameplayManager
 
         // Fundido de salida de vuelta a la calle (desde la 11, que es la activa ahora)
         yield return StartCoroutine(CambiarCamaraConFundido(11, 6));
-
+        j.gameObject.SetActive(true);
         ActivarControlJugador(true);
     }
 
@@ -889,7 +794,7 @@ public class Acto1 : GameplayManager
         yield return StartCoroutine(FundidoBloque(cuadradoNegro, 0f, duracion));
     }
 
-    private void ProcesarSalidasNormales(int id)
+    IEnumerator ProcesarSalidasNormales(int id)
     {
         Action alTerminar = null;
 
@@ -933,8 +838,13 @@ public class Acto1 : GameplayManager
             else
                 //StartCoroutine(ConversacionExtraBar(GetNpc(8)));
                 StartCoroutine(MostrarTextoPlanoEnCanvas("Se escucha el ruido de varias voces en el bar, pero decides no entrar."));
+        }else if(id == 22)
+        {
+            yield return StartCoroutine(MostrarTextoPlanoEnCanvas("Ale y el Iaio siguen hablando..."));
+            yield return StartCoroutine(MostrarTextoPlanoEnCanvas("Les dejare tranquilos y buscare a alguien que pueda ayudarme."));
+
         }
-        else if (id == 22)
+        else if (id == 99)
         {
             Debug.Log("[Acto1] Exit 22 activado: transición de escena pendiente.");
             // SceneManager.LoadScene("NombreEscena");
