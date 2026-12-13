@@ -230,12 +230,12 @@ public class Aljibe3GameController : MonoBehaviour
     {
         if (prefab == null) return;
 
-        Vector2 chosenPos = new Vector2(Random.Range(-3.65f, 3.65f), Random.Range(-3.25f, 1.30f));
+        Vector2 chosenPos = new Vector2(Random.Range(-3.65f, 3.65f), Random.Range(-3.40f, 0.85f));
         const float minDistance = 0.78f;
 
         for (int attempt = 0; attempt < 30; attempt++)
         {
-            Vector2 candidate = new Vector2(Random.Range(-3.65f, 3.65f), Random.Range(-3.25f, 1.30f));
+            Vector2 candidate = new Vector2(Random.Range(-3.65f, 3.65f), Random.Range(-3.40f, 0.85f));
             bool tooClose = false;
             for (int i = 0; i < usedPositions.Count; i++)
             {
@@ -272,7 +272,7 @@ public class Aljibe3GameController : MonoBehaviour
                 float maxDim = Mathf.Max(chosen.bounds.size.x, chosen.bounds.size.y);
                 if (maxDim > 0.01f)
                 {
-                    float scale = 0.68f / maxDim;
+                    float scale = 0.84f / maxDim;
                     instance.transform.localScale = new Vector3(scale, scale, 1f);
                 }
 

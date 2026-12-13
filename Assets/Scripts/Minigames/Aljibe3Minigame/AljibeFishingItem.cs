@@ -17,13 +17,18 @@ public class AljibeFishingItem : MonoBehaviour
     [SerializeField] private float retractSpeedMultiplier = 1f;
     [SerializeField] private float bobAmplitude = 0.09f;
     [SerializeField] private float bobSpeed = 1.9f;
+    [SerializeField] private float rotBobAmplitude = 5f;
+    [SerializeField] private float rotBobSpeed = 1.15f;
+    [SerializeField] private float initialTiltRange = 180f;
     [SerializeField] private float driftSpeed = 0.45f;
     [SerializeField] private float driftLimitX = 3.85f;
     [SerializeField] private float fadeInDuration = 0.45f;
 
     private bool isCaught;
     private float baseY;
+    private float baseRotationZ;
     private float phaseOffset;
+    private float rotPhaseOffset;
     private float currentDriftSpeed;
     private float fadeElapsed;
     private SpriteRenderer spriteRenderer;
@@ -56,9 +61,12 @@ public class AljibeFishingItem : MonoBehaviour
     private void Start()
     {
         baseY = transform.position.y;
+        baseRotationZ = Random.Range(-initialTiltRange, initialTiltRange);
         phaseOffset = Random.Range(0f, Mathf.PI * 2f);
+        rotPhaseOffset = Random.Range(0f, Mathf.PI * 2f);
         float dir = Random.value < 0.5f ? -1f : 1f;
         currentDriftSpeed = dir * driftSpeed * Random.Range(0.4f, 1.25f);
+        transform.rotation = Quaternion.Euler(0f, 0f, baseRotationZ);
     }
 
     private void Update()
@@ -88,6 +96,9 @@ public class AljibeFishingItem : MonoBehaviour
 
         pos.y = baseY + Mathf.Sin(Time.time * bobSpeed + phaseOffset) * bobAmplitude;
         transform.position = pos;
+
+        float rotZ = baseRotationZ + Mathf.Sin(Time.time * rotBobSpeed + rotPhaseOffset) * rotBobAmplitude;
+        transform.rotation = Quaternion.Euler(0f, 0f, rotZ);
     }
 
     public void MarkCaught(Transform hookTransform)

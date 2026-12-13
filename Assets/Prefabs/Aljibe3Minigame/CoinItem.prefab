@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.08928572, y: 0.08928572, z: 1}
+  m_LocalScale: {x: 0.073214285, y: 0.073214285, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -81,7 +81,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 4
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1205956508467736528, guid: 211ec2ba795976548add6be6084ca9a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -129,7 +129,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 2.52
+  m_Radius: 2.688
 --- !u!114 &226574105678477625
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146,6 +146,9 @@ MonoBehaviour:
   retractSpeedMultiplier: 1
   bobAmplitude: 0.08
   bobSpeed: 1.8
+  rotBobAmplitude: 5
+  rotBobSpeed: 1.15
+  initialTiltRange: 180
   driftSpeed: 0.45
   driftLimitX: 3.85
   fadeInDuration: 0.45

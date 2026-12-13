@@ -81,7 +81,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 4
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: -7533543496227113545, guid: a10d196a71a3ce047bdfae60d86d1661, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -143,10 +143,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AljibeFishingItem
   itemKind: 0
-  points: 5
   retractSpeedMultiplier: 1.15
   bobAmplitude: 0.08
   bobSpeed: 1.8
+  rotBobAmplitude: 5
+  rotBobSpeed: 1.15
+  initialTiltRange: 180
   driftSpeed: 0.45
   driftLimitX: 3.85
   fadeInDuration: 0.45
