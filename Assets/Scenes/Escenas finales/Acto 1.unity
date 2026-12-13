@@ -6053,6 +6053,26 @@ PrefabInstance:
       propertyPath: Target.TrackingTarget
       value: 
       objectReference: {fileID: 1114281248}
+    - target: {fileID: 1504728013798589587, guid: 84c2069541b76bb49b92c97408d86d83, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -11.42
+      objectReference: {fileID: 0}
+    - target: {fileID: 1504728013798589587, guid: 84c2069541b76bb49b92c97408d86d83, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 1504728013798589587, guid: 84c2069541b76bb49b92c97408d86d83, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1504728013798589587, guid: 84c2069541b76bb49b92c97408d86d83, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1504728013798589587, guid: 84c2069541b76bb49b92c97408d86d83, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2086246576983553366, guid: 84c2069541b76bb49b92c97408d86d83, type: 3}
       propertyPath: 'npcs.Array.data[0]'
       value: 
