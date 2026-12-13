@@ -14,7 +14,6 @@ public enum FishingItemKind
 public class AljibeFishingItem : MonoBehaviour
 {
     [SerializeField] private FishingItemKind itemKind = FishingItemKind.Leaf;
-    [SerializeField] private int points = 5;
     [SerializeField] private float retractSpeedMultiplier = 1f;
     [SerializeField] private float bobAmplitude = 0.09f;
     [SerializeField] private float bobSpeed = 1.9f;
@@ -33,12 +32,6 @@ public class AljibeFishingItem : MonoBehaviour
     {
         get => itemKind;
         set => itemKind = value;
-    }
-
-    public int Points
-    {
-        get => points;
-        set => points = value;
     }
 
     public float RetractSpeedMultiplier

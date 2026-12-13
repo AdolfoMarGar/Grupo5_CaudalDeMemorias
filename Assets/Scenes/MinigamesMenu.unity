@@ -450,8 +450,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Lanza el gancho y alcanza 200 puntos antes de que acabe el tiempo recogiendo
-    objetos y monedas.
+  m_text: Lanza el gancho y limpia toda la basura del pozo antes de que se acabe
+    el tiempo evitando rocas y musgo.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
   m_sharedMaterial: {fileID: -7028297388143769059, guid: 1252846b985e5d94d85802cdc5a45d04, type: 2}
@@ -3156,8 +3156,8 @@ MonoBehaviour:
     isUnlocked: 1
   - id: aljibe_3
     title: Limpieza en el Pozo
-    description: Lanza el gancho y alcanza 200 puntos antes de que acabe el tiempo
-      recogiendo objetos y monedas.
+    description: Lanza el gancho y limpia toda la basura del pozo antes de que se
+      acabe el tiempo evitando rocas y musgo.
     sceneName: AljibeFishingMinigame
     thumbnail: {fileID: 21300000, guid: 729614bc84b46e640b783711a6b07078, type: 3}
     isUnlocked: 1
