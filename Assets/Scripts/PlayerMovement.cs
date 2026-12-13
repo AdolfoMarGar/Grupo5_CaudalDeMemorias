@@ -80,17 +80,35 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 ReadMovementInput()
     {
         Vector2 input = Vector2.zero;
+        bool isVertical;
         bool isDown;
+        bool isLeft;
 
         if (Keyboard.current != null)
         {
-            if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) input.x -= 1f;
-            if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed) input.x += 1f;
+            if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
+            {
+                input.x -= 1f;
+                isLeft = true;
+                animator.SetBool("isLeft", isLeft);
+                isVertical = false;
+                animator.SetBool("isVertical", isVertical);
+            }
+            if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed)
+            {
+                input.x += 1f;
+                isLeft = false;
+                animator.SetBool("isLeft", isLeft);
+                isVertical = false;
+                animator.SetBool("isVertical", isVertical);
+            }
             if (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed)
             {
                 input.y -= 1f;
                 isDown = true;
                 animator.SetBool("isDown", isDown);
+                isVertical = true;
+                animator.SetBool("isVertical", isVertical);
 
             }
             if (Keyboard.current.wKey.isPressed || Keyboard.current.upArrowKey.isPressed)
@@ -98,6 +116,8 @@ public class PlayerMovement : MonoBehaviour
                 input.y += 1f;
                 isDown = false;
                 animator.SetBool("isDown", isDown);
+                isVertical = true;
+                animator.SetBool("isVertical", isVertical);
             }
         }
 
