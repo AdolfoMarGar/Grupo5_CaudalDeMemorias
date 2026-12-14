@@ -16,7 +16,7 @@ public class SeniaGameController : MonoBehaviour
     [SerializeField] private float perfectAngleWindow = 10f;
     [SerializeField] private float goodAngleWindow = 21f;
     [SerializeField] private float missPastAngle = 23f;
-    [SerializeField] private int maxMisses = 5;
+    [SerializeField] private int maxMisses = 8;
 
     [SerializeField] private Transform wheelTransform;
     [SerializeField] private Transform approachRingTransform;
@@ -182,7 +182,7 @@ public class SeniaGameController : MonoBehaviour
             buckets[i].SetSequenceType(SeniaBucket.BucketSequenceType.None);
         }
 
-        UpdateBucketPositions();
+        UpdateBucketPositions(false);
         StartNextSequence();
         UpdateHUD();
         SetStatus("Pulsa <b>clic</b> o <b>ESPACIO</b> con los cubos dorados, <b>x2</b> en los morados y <b>NO pulses</b> los rojos.");
@@ -271,7 +271,7 @@ public class SeniaGameController : MonoBehaviour
             wheelTransform.rotation = Quaternion.Euler(0f, 0f, -wheelAngle);
         }
 
-        UpdateBucketPositions();
+        UpdateBucketPositions(true);
         CheckMissedBuckets();
         UpdateApproachRing();
 
@@ -281,13 +281,17 @@ public class SeniaGameController : MonoBehaviour
         }
     }
 
-    private void UpdateBucketPositions()
+    private void UpdateBucketPositions(bool spawnRefillSplash)
     {
         float step = 360f / Mathf.Max(1, buckets.Count);
         for (int i = 0; i < buckets.Count; i++)
         {
             float angle = i * step - wheelAngle;
-            buckets[i].UpdatePositionOnWheel(wheelCenter, wheelRadius, angle);
+            bool justRefilled = buckets[i].UpdatePositionOnWheel(wheelCenter, wheelRadius, angle);
+            if (spawnRefillSplash && justRefilled)
+            {
+                SpawnWaterSplash(buckets[i].transform.position);
+            }
         }
     }
 
@@ -309,7 +313,7 @@ public class SeniaGameController : MonoBehaviour
 
                 b.MarkJudged();
                 remainingTargetsInSequence--;
-                RegisterMiss("<color=#FF5555>¡Se escapó un cubo!</color> Ritmo perdido.");
+                RegisterMiss("<color=#FF5555>¡Se escapó un cubo!</color> Ritmo perdido (-5% agua).");
             }
         }
 
@@ -391,8 +395,7 @@ public class SeniaGameController : MonoBehaviour
         if (trap != null)
         {
             trap.MarkJudged();
-            waterProgress = Mathf.Max(0f, waterProgress - 8f);
-            RegisterMiss("<color=#FF5555>¡CUBO SUCIO!</color> Contaminaste la acequia (-8% agua).");
+            RegisterMiss("<color=#FF5555>¡CUBO SUCIO!</color> Contaminaste la acequia (-10% agua).", 10f);
             return;
         }
 
@@ -402,7 +405,7 @@ public class SeniaGameController : MonoBehaviour
         float distDeg = Mathf.Abs(Mathf.DeltaAngle(target.AngleDeg, 90f));
         if (distDeg > goodAngleWindow)
         {
-            RegisterMiss("<color=#FF5555>¡Fuera de ritmo!</color> Espera a que el cubo entre en la zona.");
+            RegisterMiss("<color=#FF5555>¡Fuera de ritmo!</color> Espera a que el cubo entre en la zona (-5% agua).");
             return;
         }
 
@@ -419,7 +422,7 @@ public class SeniaGameController : MonoBehaviour
         hitsInCurrentSequence++;
         combo++;
         bool isPerfect = distDeg <= perfectAngleWindow;
-        float gain = isDouble ? (isPerfect ? 14f : 11f) : (isPerfect ? 10f : 7f);
+        float gain = isDouble ? 10f : 5f;
         AddWater(gain);
         SpawnWaterSplash(target.transform.position);
 
@@ -472,10 +475,11 @@ public class SeniaGameController : MonoBehaviour
         }
     }
 
-    private void RegisterMiss(string msg)
+    private void RegisterMiss(string msg, float waterPenalty = 5f)
     {
         combo = 0;
         misses++;
+        waterProgress = Mathf.Max(0f, waterProgress - waterPenalty);
         UpdateHUD();
         SetStatus(msg);
 

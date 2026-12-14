@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b4e82a1a918478b4fa1f75ceb3ca00dc
+guid: a335ae18f3b54b041aaa01e1233694c0
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4829429710921193066
-    second: ALJIBE1_bg_0
+      213: -2596693727100448362
+    second: SENIA_bg_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,12 +100,12 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ALJIBE1_bg_0
+      name: SENIA_bg_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 900
+        width: 1920
         height: 1080
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a66dc231cb4950340800000000000000
-      internalID: 4829429710921193066
+      spriteID: 69151b520d0b6fbd0800000000000000
+      internalID: -2596693727100448362
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ALJIBE1_bg_0: 4829429710921193066
+      SENIA_bg_0: -2596693727100448362
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

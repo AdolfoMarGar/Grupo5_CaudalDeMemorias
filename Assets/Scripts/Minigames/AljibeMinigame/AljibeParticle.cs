@@ -123,9 +123,9 @@ public class AljibeParticle : MonoBehaviour
             entryTimer -= Time.fixedDeltaTime;
             targetVx = entryPushX;
         }
-        else if (Mathf.Abs(transform.position.x) > 3.15f)
+        else if (Mathf.Abs(transform.position.x) > 2.65f && transform.position.y < -1.5f)
         {
-            targetVx = -Mathf.Sign(transform.position.x) * 1.15f;
+            targetVx = -Mathf.Sign(transform.position.x) * 1.45f;
         }
 
         float targetVy = -flowSpeed;

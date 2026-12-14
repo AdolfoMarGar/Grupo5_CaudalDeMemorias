@@ -81,7 +81,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 4
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: -8233970594122635398, guid: c9d1fb199da16ff419a417ca8d95b8f5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -146,6 +146,9 @@ MonoBehaviour:
   retractSpeedMultiplier: 0.72
   bobAmplitude: 0.09
   bobSpeed: 1.9
+  rotBobAmplitude: 5
+  rotBobSpeed: 1.15
+  initialTiltRange: 180
   driftSpeed: 0.45
   driftLimitX: 3.85
   fadeInDuration: 0.45

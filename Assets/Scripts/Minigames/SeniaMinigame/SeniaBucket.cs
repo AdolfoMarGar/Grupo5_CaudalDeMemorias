@@ -12,6 +12,8 @@ public class SeniaBucket : MonoBehaviour
     }
 
     [SerializeField] private SpriteRenderer bodyRenderer;
+    [SerializeField] private SpriteRenderer frontRenderer;
+    [SerializeField] private float frontAlpha = 0.72f;
     [SerializeField] private SpriteRenderer waterRenderer;
     [SerializeField] private SpriteRenderer highlightRenderer;
     [SerializeField] private TextMeshPro badgeText;
@@ -20,6 +22,7 @@ public class SeniaBucket : MonoBehaviour
     private BucketSequenceType sequenceType = BucketSequenceType.None;
     private int remainingTaps;
     private bool wasJudged;
+    private bool isWaterVisible;
 
     public float AngleDeg
     {
@@ -35,6 +38,12 @@ public class SeniaBucket : MonoBehaviour
     {
         get => bodyRenderer;
         set => bodyRenderer = value;
+    }
+
+    public SpriteRenderer FrontRenderer
+    {
+        get => frontRenderer;
+        set => frontRenderer = value;
     }
 
     public SpriteRenderer WaterRenderer
@@ -86,13 +95,14 @@ public class SeniaBucket : MonoBehaviour
 
     public void SetWaterVisible(bool hasWater)
     {
+        isWaterVisible = hasWater;
         if (waterRenderer != null)
         {
             waterRenderer.enabled = hasWater;
         }
     }
 
-    public void UpdatePositionOnWheel(Vector3 center, float radius, float currentAngleDeg)
+    public bool UpdatePositionOnWheel(Vector3 center, float radius, float currentAngleDeg)
     {
         angleDeg = Mathf.Repeat(currentAngleDeg, 360f);
         float rad = angleDeg * Mathf.Deg2Rad;
@@ -104,10 +114,21 @@ public class SeniaBucket : MonoBehaviour
         {
             tipAmount = Mathf.Lerp(45f, 0f, distFromTop / 28f);
         }
+        else
+        {
+            float distFromBottom = Mathf.Abs(Mathf.DeltaAngle(angleDeg, 270f));
+            if (distFromBottom < 32f)
+            {
+                tipAmount = Mathf.Lerp(42f, 0f, distFromBottom / 32f);
+            }
+        }
         transform.rotation = Quaternion.Euler(0f, 0f, tipAmount);
 
         bool hasWater = angleDeg > 85f && angleDeg < 270f;
-        SetWaterVisible(hasWater && !wasJudged && sequenceType != BucketSequenceType.DirtyTrap);
+        bool shouldHaveWater = hasWater && !wasJudged && sequenceType != BucketSequenceType.DirtyTrap;
+        bool justRefilled = !isWaterVisible && shouldHaveWater;
+        SetWaterVisible(shouldHaveWater);
+        return justRefilled;
     }
 
     private void UpdateVisuals()
@@ -129,24 +150,28 @@ public class SeniaBucket : MonoBehaviour
             }
         }
 
+        Color bodyTint = Color.white;
+        if (sequenceType == BucketSequenceType.Single)
+        {
+            bodyTint = new Color(1f, 0.92f, 0.45f, 1f);
+        }
+        else if (sequenceType == BucketSequenceType.DoubleTap)
+        {
+            bodyTint = new Color(0.82f, 0.62f, 1f, 1f);
+        }
+        else if (sequenceType == BucketSequenceType.DirtyTrap)
+        {
+            bodyTint = new Color(0.52f, 0.22f, 0.22f, 1f);
+        }
+
         if (bodyRenderer != null)
         {
-            if (sequenceType == BucketSequenceType.Single)
-            {
-                bodyRenderer.color = new Color(1f, 0.92f, 0.45f, 1f);
-            }
-            else if (sequenceType == BucketSequenceType.DoubleTap)
-            {
-                bodyRenderer.color = new Color(0.82f, 0.62f, 1f, 1f);
-            }
-            else if (sequenceType == BucketSequenceType.DirtyTrap)
-            {
-                bodyRenderer.color = new Color(0.52f, 0.22f, 0.22f, 1f);
-            }
-            else
-            {
-                bodyRenderer.color = new Color(0.68f, 0.54f, 0.38f, 1f);
-            }
+            bodyRenderer.color = bodyTint;
+        }
+
+        if (frontRenderer != null)
+        {
+            frontRenderer.color = new Color(bodyTint.r, bodyTint.g, bodyTint.b, frontAlpha);
         }
 
         if (badgeText != null)
