@@ -44,6 +44,8 @@ public class Acto1 : GameplayManager
     [SerializeField] private Transform pos14;
     [SerializeField] private Transform pos15;
     [SerializeField] private Transform pos16;
+    [SerializeField] private Sprite spriteBase;
+    [SerializeField] private Sprite spriteUp;
 
     private Npcs GetNpc(int id)
     {
@@ -507,6 +509,13 @@ public class Acto1 : GameplayManager
         Npcs memoria = GetNpc(0);
         int closeUpEllut = ObtenerCloseUpNpc(6);
 
+        SpriteRenderer srMemoria = memoria != null ? memoria.GetComponentInChildren<SpriteRenderer>() : null;
+        Animator animMemoria = memoria != null ? memoria.GetComponentInChildren<Animator>() : null;
+        bool animEstabaActivo = animMemoria != null && animMemoria.enabled;
+
+        if (animMemoria != null) animMemoria.enabled = false;
+        if (srMemoria != null) srMemoria.sprite = spriteUp;
+
         if (!habladoConSrEllut)
         {
             yield return HablarEnCanvas(srEllut, textScreen, closeUpEllut, 0);
@@ -528,6 +537,9 @@ public class Acto1 : GameplayManager
         {
             yield return HablarEnCanvas(srEllut, textScreen, closeUpEllut, 5);
         }
+
+        if (srMemoria != null) srMemoria.sprite = spriteBase;
+        if (animMemoria != null) animMemoria.enabled = animEstabaActivo;
 
         ActivarControlJugador(true);
     }
