@@ -114,6 +114,14 @@ public class SeniaBucket : MonoBehaviour
         {
             tipAmount = Mathf.Lerp(45f, 0f, distFromTop / 28f);
         }
+        else
+        {
+            float distFromBottom = Mathf.Abs(Mathf.DeltaAngle(angleDeg, 270f));
+            if (distFromBottom < 32f)
+            {
+                tipAmount = Mathf.Lerp(42f, 0f, distFromBottom / 32f);
+            }
+        }
         transform.rotation = Quaternion.Euler(0f, 0f, tipAmount);
 
         bool hasWater = angleDeg > 85f && angleDeg < 270f;
